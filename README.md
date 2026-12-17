@@ -2,6 +2,8 @@
 
 AgriClaim AI is a full-stack agricultural decision-support platform that combines **three specialized PyTorch computer vision models (Models A, B, and C)** with a **Gemini + pgvector Retrieval-Augmented Generation (RAG) Insurance Policy Assistant**, backed by **FastAPI**, **React + Vite + Tailwind CSS**, and **Supabase** (PostgreSQL, Auth, Row Level Security, and Private Storage).
 
+**Live Demo:** [https://agri-claim-ai.vercel.app](https://agri-claim-ai.vercel.app)
+
 > **Important Notice:** AgriClaim AI provides preliminary AI-generated crop-condition insights and document-grounded policy explanations to help farmers prepare for consultations with agricultural experts or insurance officers. It does **not** produce verified diagnoses, automated claim approvals, or compensation guarantees.
 
 ---
