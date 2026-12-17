@@ -1,0 +1,289 @@
+{
+  "checkpoint": "D:\\main\\all_projects\\Resume_Project1\\AgriClaim-AI\\ml\\crop_damage\\artifacts\\checkpoints\\best_model.pt",
+  "selected_arm": "arm_a_include_inconsistent",
+  "mask_inconsistent_extent_during_training": false,
+  "test_samples": 3237,
+  "damage_classification": {
+    "num_samples": 3237,
+    "accuracy": 0.7019,
+    "balanced_accuracy": 0.4144,
+    "macro_precision": 0.4298,
+    "macro_recall": 0.4144,
+    "macro_f1": 0.4192,
+    "binary_any_damage": {
+      "accuracy": 0.7668,
+      "precision": 0.8,
+      "recall": 0.8004,
+      "f1": 0.8002
+    },
+    "per_class": {
+      "G": {
+        "precision": 0.7201,
+        "recall": 0.7196,
+        "f1_score": 0.7199,
+        "support": 1348
+      },
+      "WD": {
+        "precision": 0.6976,
+        "recall": 0.714,
+        "f1_score": 0.7057,
+        "support": 1189
+      },
+      "DR": {
+        "precision": 0.7416,
+        "recall": 0.7416,
+        "f1_score": 0.7416,
+        "support": 592
+      },
+      "ND": {
+        "precision": 0.2037,
+        "recall": 0.2,
+        "f1_score": 0.2018,
+        "support": 55
+      },
+      "PS": {
+        "precision": 0.125,
+        "recall": 0.0714,
+        "f1_score": 0.0909,
+        "support": 28
+      },
+      "DS": {
+        "precision": 0.0909,
+        "recall": 0.04,
+        "f1_score": 0.0556,
+        "support": 25
+      }
+    }
+  },
+  "extent_overall": {
+    "num_samples": 3237,
+    "mae": 9.391,
+    "rmse": 14.008,
+    "exact_decile_acc": 0.4251,
+    "within_10_pct_acc": 0.6574,
+    "within_20_pct_acc": 0.8662,
+    "mean_true": 17.36,
+    "mean_pred": 15.98,
+    "mean_ordinal_threshold_acc": 0.9081,
+    "per_threshold_acc": {
+      ">=10%": 0.7742,
+      ">=20%": 0.7868,
+      ">=30%": 0.8313,
+      ">=40%": 0.8845,
+      ">=50%": 0.9286,
+      ">=60%": 0.9564,
+      ">=70%": 0.9651,
+      ">=80%": 0.9722,
+      ">=90%": 0.9818,
+      ">=100%": 1.0
+    }
+  },
+  "extent_damaged_only": {
+    "num_samples": 1889,
+    "mae": 12.21,
+    "rmse": 16.225,
+    "exact_decile_acc": 0.2483,
+    "within_10_pct_acc": 0.5511,
+    "within_20_pct_acc": 0.8152,
+    "mean_true": 29.59,
+    "mean_pred": 23.53,
+    "mean_ordinal_threshold_acc": 0.8744,
+    "per_threshold_acc": {
+      ">=10%": 0.8205,
+      ">=20%": 0.6956,
+      ">=30%": 0.739,
+      ">=40%": 0.8147,
+      ">=50%": 0.8825,
+      ">=60%": 0.9269,
+      ">=70%": 0.9418,
+      ">=80%": 0.9534,
+      ">=90%": 0.9693,
+      ">=100%": 1.0
+    }
+  },
+  "extent_consistent_only": {
+    "num_samples": 3221,
+    "mae": 9.341,
+    "rmse": 13.899,
+    "exact_decile_acc": 0.4263,
+    "within_10_pct_acc": 0.6588,
+    "within_20_pct_acc": 0.8671,
+    "mean_true": 17.35,
+    "mean_pred": 15.98,
+    "mean_ordinal_threshold_acc": 0.9086,
+    "per_threshold_acc": {
+      ">=10%": 0.7758,
+      ">=20%": 0.788,
+      ">=30%": 0.8317,
+      ">=40%": 0.8848,
+      ">=50%": 0.9289,
+      ">=60%": 0.9568,
+      ">=70%": 0.9655,
+      ">=80%": 0.9724,
+      ">=90%": 0.982,
+      ">=100%": 1.0
+    }
+  },
+  "extent_per_class": {
+    "G": {
+      "num_samples": 1348,
+      "mae": 5.442,
+      "rmse": 10.115,
+      "exact_decile_acc": 0.6728,
+      "within_10_pct_acc": 0.8064,
+      "within_20_pct_acc": 0.9377,
+      "mean_true": 0.21,
+      "mean_pred": 5.4,
+      "mean_ordinal_threshold_acc": 0.9553,
+      "per_threshold_acc": {
+        ">=10%": 0.7092,
+        ">=20%": 0.9147,
+        ">=30%": 0.9607,
+        ">=40%": 0.9822,
+        ">=50%": 0.9933,
+        ">=60%": 0.9978,
+        ">=70%": 0.9978,
+        ">=80%": 0.9985,
+        ">=90%": 0.9993,
+        ">=100%": 1.0
+      }
+    },
+    "WD": {
+      "num_samples": 1189,
+      "mae": 10.897,
+      "rmse": 14.273,
+      "exact_decile_acc": 0.2759,
+      "within_10_pct_acc": 0.5963,
+      "within_20_pct_acc": 0.8562,
+      "mean_true": 22.52,
+      "mean_pred": 16.47,
+      "mean_ordinal_threshold_acc": 0.8858,
+      "per_threshold_acc": {
+        ">=10%": 0.783,
+        ">=20%": 0.6526,
+        ">=30%": 0.714,
+        ">=40%": 0.831,
+        ">=50%": 0.926,
+        ">=60%": 0.9664,
+        ">=70%": 0.9882,
+        ">=80%": 0.9966,
+        ">=90%": 1.0,
+        ">=100%": 1.0
+      }
+    },
+    "DR": {
+      "num_samples": 592,
+      "mae": 14.845,
+      "rmse": 19.659,
+      "exact_decile_acc": 0.1993,
+      "within_10_pct_acc": 0.4645,
+      "within_20_pct_acc": 0.7264,
+      "mean_true": 45.91,
+      "mean_pred": 38.51,
+      "mean_ordinal_threshold_acc": 0.85,
+      "per_threshold_acc": {
+        ">=10%": 0.9155,
+        ">=20%": 0.7939,
+        ">=30%": 0.7703,
+        ">=40%": 0.7753,
+        ">=50%": 0.7905,
+        ">=60%": 0.8463,
+        ">=70%": 0.8429,
+        ">=80%": 0.8615,
+        ">=90%": 0.9037,
+        ">=100%": 1.0
+      }
+    },
+    "ND": {
+      "num_samples": 55,
+      "mae": 15.157,
+      "rmse": 19.045,
+      "exact_decile_acc": 0.1273,
+      "within_10_pct_acc": 0.3818,
+      "within_20_pct_acc": 0.7455,
+      "mean_true": 22.55,
+      "mean_pred": 27.6,
+      "mean_ordinal_threshold_acc": 0.8545,
+      "per_threshold_acc": {
+        ">=10%": 0.8545,
+        ">=20%": 0.6364,
+        ">=30%": 0.7273,
+        ">=40%": 0.7455,
+        ">=50%": 0.8182,
+        ">=60%": 0.8727,
+        ">=70%": 0.9455,
+        ">=80%": 0.9636,
+        ">=90%": 0.9818,
+        ">=100%": 1.0
+      }
+    },
+    "PS": {
+      "num_samples": 28,
+      "mae": 8.886,
+      "rmse": 10.219,
+      "exact_decile_acc": 0.2857,
+      "within_10_pct_acc": 0.7143,
+      "within_20_pct_acc": 0.9643,
+      "mean_true": 12.86,
+      "mean_pred": 8.91,
+      "mean_ordinal_threshold_acc": 0.9143,
+      "per_threshold_acc": {
+        ">=10%": 0.5,
+        ">=20%": 0.6786,
+        ">=30%": 0.9643,
+        ">=40%": 1.0,
+        ">=50%": 1.0,
+        ">=60%": 1.0,
+        ">=70%": 1.0,
+        ">=80%": 1.0,
+        ">=90%": 1.0,
+        ">=100%": 1.0
+      }
+    },
+    "DS": {
+      "num_samples": 25,
+      "mae": 9.446,
+      "rmse": 11.64,
+      "exact_decile_acc": 0.32,
+      "within_10_pct_acc": 0.64,
+      "within_20_pct_acc": 0.96,
+      "mean_true": 13.6,
+      "mean_pred": 12.19,
+      "mean_ordinal_threshold_acc": 0.908,
+      "per_threshold_acc": {
+        ">=10%": 0.64,
+        ">=20%": 0.56,
+        ">=30%": 0.96,
+        ">=40%": 0.92,
+        ">=50%": 1.0,
+        ">=60%": 1.0,
+        ">=70%": 1.0,
+        ">=80%": 1.0,
+        ">=90%": 1.0,
+        ">=100%": 1.0
+      }
+    }
+  },
+  "per_crop_test_breakdown": {
+    "green gram": {
+      "count": 16,
+      "damage_acc": 0.625,
+      "extent_mae": 17.864
+    },
+    "maize": {
+      "count": 3193,
+      "damage_acc": 0.7009,
+      "extent_mae": 9.394
+    },
+    "sorghum": {
+      "count": 25,
+      "damage_acc": 0.88,
+      "extent_mae": 3.568
+    },
+    "soybean": {
+      "count": 3,
+      "damage_acc": 0.6667,
+      "extent_mae": 9.904
+    }
+  }
+}

@@ -1,0 +1,30 @@
+# Environment secrets (never commit)
+.env
+.env.local
+backend/.env
+frontend/.env.local
+# Keep non-secret template .env.example tracked; exclude local .env containing keys
+frontend/.env
+
+# Virtualenv & build artifacts
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+frontend/node_modules/
+frontend/dist/
+backend/tmp_uploads/
+
+# Exclude heavy raw/processed datasets while retaining ONLY the 19 KB runtime taxonomy mapping CSV required by Model A and data scripts
+Datasets/*
+!Datasets/scripts/
+Datasets/scripts/*
+!Datasets/scripts/*.py
+!Datasets/reports/
+Datasets/reports/*
+!Datasets/reports/final_disease_class_mapping.csv
+
+# Exclude intermediate/ablation checkpoints while keeping ONLY the 3 production best_model.pt checkpoints
+ml/*/artifacts/checkpoints/*.pt
+!ml/*/artifacts/checkpoints/best_model.pt
+/reports/

@@ -1,0 +1,16 @@
+2026-12-16 19:31:56,663 [INFO] Model C Device: cuda | AMP: True | Epochs: 8 | Batch: 48 | ML-Proxy: False | GPU telemetry: {'torch_alloc_mib': 0.0, 'torch_peak_mib': 0.0, 'cuda_used_mib': 1060.5, 'cuda_total_mib': 6140.5, 'temp_c': 49.0, 'smi_mem_used_mib': 73.0, 'smi_mem_total_mib': 6141.0, 'gpu_util_pct': 0.0, 'power_w': 7.17}
+2026-12-16 19:31:57,057 [INFO] Manual GT splits: train=15060 (DR severity eligible=2757) | val=3242 | growth_w=[1.74, 0.653, 0.785, 0.822] | drought_pos_w=4.45 | dist_pos_w=[1.39, 1.71, 4.45, 15.0]
+2026-12-16 19:35:57,783 [INFO] E1/8 | tr_loss=2.2831 | val_loss=2.1993 | growth_f1=0.7603 (acc=0.7822) | drought_f1=0.6637 (pr_auc=0.7258 sev_mae=13.21) | dist_f1=0.5433 (pr_auc=0.5528) | score=0.6686 | GPU temp=54.0C peak_vram=2856.2MiB used=4822.5/6140.5MiB
+2026-12-16 19:35:58,363 [INFO]   -> New best Model C checkpoint saved (val_score=0.6686)
+2026-12-16 19:39:11,231 [INFO] E2/8 | tr_loss=1.7927 | val_loss=1.8984 | growth_f1=0.7760 (acc=0.7983) | drought_f1=0.7209 (pr_auc=0.7824 sev_mae=12.89) | dist_f1=0.5580 (pr_auc=0.5779) | score=0.6934 | GPU temp=58.0C peak_vram=2856.2MiB used=4822.5/6140.5MiB
+2026-12-16 19:39:12,014 [INFO]   -> New best Model C checkpoint saved (val_score=0.6934)
+2026-12-16 19:42:20,347 [INFO] E3/8 | tr_loss=1.5867 | val_loss=2.1304 | growth_f1=0.7820 (acc=0.8001) | drought_f1=0.6991 (pr_auc=0.7546 sev_mae=12.20) | dist_f1=0.5423 (pr_auc=0.5667) | score=0.6868 | GPU temp=59.0C peak_vram=2856.2MiB used=4822.5/6140.5MiB
+2026-12-16 19:45:23,689 [INFO] E4/8 | tr_loss=1.3769 | val_loss=2.0156 | growth_f1=0.7942 (acc=0.8106) | drought_f1=0.7275 (pr_auc=0.7974 sev_mae=12.34) | dist_f1=0.5453 (pr_auc=0.5759) | score=0.6988 | GPU temp=61.0C peak_vram=2856.2MiB used=4822.5/6140.5MiB
+2026-12-16 19:45:24,432 [INFO]   -> New best Model C checkpoint saved (val_score=0.6988)
+2026-12-16 19:48:24,319 [INFO] E5/8 | tr_loss=1.2097 | val_loss=2.1190 | growth_f1=0.7766 (acc=0.8054) | drought_f1=0.7200 (pr_auc=0.7589 sev_mae=12.49) | dist_f1=0.5473 (pr_auc=0.5757) | score=0.6910 | GPU temp=62.0C peak_vram=2856.2MiB used=4822.5/6140.5MiB
+2026-12-16 19:51:28,194 [INFO] E6/8 | tr_loss=1.0498 | val_loss=2.2677 | growth_f1=0.7928 (acc=0.8094) | drought_f1=0.7159 (pr_auc=0.7726 sev_mae=12.30) | dist_f1=0.5597 (pr_auc=0.5871) | score=0.6998 | GPU temp=59.0C peak_vram=2856.2MiB used=4822.5/6140.5MiB
+2026-12-16 19:51:28,909 [INFO]   -> New best Model C checkpoint saved (val_score=0.6998)
+2026-12-16 19:54:28,559 [INFO] E7/8 | tr_loss=0.9769 | val_loss=2.3888 | growth_f1=0.7938 (acc=0.8106) | drought_f1=0.7425 (pr_auc=0.7903 sev_mae=12.38) | dist_f1=0.5626 (pr_auc=0.5873) | score=0.7075 | GPU temp=59.0C peak_vram=2856.2MiB used=4822.5/6140.5MiB
+2026-12-16 19:54:29,378 [INFO]   -> New best Model C checkpoint saved (val_score=0.7075)
+2026-12-16 19:57:37,639 [INFO] E8/8 | tr_loss=0.9439 | val_loss=2.3616 | growth_f1=0.7856 (acc=0.8060) | drought_f1=0.7376 (pr_auc=0.7871 sev_mae=12.46) | dist_f1=0.5610 (pr_auc=0.5861) | score=0.7027 | GPU temp=59.0C peak_vram=2856.2MiB used=4822.5/6140.5MiB
+2026-12-16 19:57:40,092 [INFO] Model C training complete. Best val_score=0.7075 | best=D:\main\all_projects\Resume_Project1\AgriClaim-AI\ml\crop_condition\artifacts\checkpoints\best_model.pt | last=D:\main\all_projects\Resume_Project1\AgriClaim-AI\ml\crop_condition\artifacts\checkpoints\last_model.pt

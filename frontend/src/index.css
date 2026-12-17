@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Lora", Georgia, "Times New Roman", serif;
+  --font-sans: "DM Sans", "Inter", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  :root {
+    --sage-primary: #87977A;
+    --sage-secondary: #A9B69A;
+    --sage-button: #75896B;
+    --ivory-bg: #FAF8F1;
+    --card-bg: #FFFFFF;
+    --beige-soft: #E9E8DC;
+    --text-main: #344536;
+    --text-secondary: #65705F;
+    --border-warm: #E7E4D9;
+    --terracotta: #B9785E;
+  }
+
+  html {
+    font-family: "DM Sans", "Inter", system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+    color: #344536;
+    background-color: #FAF8F1;
+  }
+
+  body {
+    background-color: #FAF8F1;
+    color: #344536;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, .font-heading {
+    font-family: "Lora", Georgia, serif;
+  }
+}

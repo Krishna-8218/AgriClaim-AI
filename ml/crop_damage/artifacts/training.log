@@ -1,0 +1,28 @@
+2026-12-16 16:55:41,358 [INFO] Model B Device: cuda | AMP: True | Epochs: 8 | Batch: 64
+2026-12-16 16:55:41,749 [INFO] [arm_a_include_inconsistent] mask_inconsistent_extent=False | train=15046 (extent_valid=15046) | val=3239
+2026-12-16 17:01:36,624 [INFO] [arm_a_include_inconsistent] E1/8 | tr_loss=1.3689 | val_loss=1.2003 | dmg_acc=0.6468 dmg_f1=0.3940 | mae_all=9.68 mae_dmg=11.20 w10_dmg=0.5854 | score=0.5086
+2026-12-16 17:01:37,145 [INFO]   -> New best [arm_a_include_inconsistent] checkpoint (val_score=0.5086)
+2026-12-16 17:05:32,974 [INFO] [arm_a_include_inconsistent] E2/8 | tr_loss=1.0777 | val_loss=1.1579 | dmg_acc=0.6669 dmg_f1=0.3877 | mae_all=9.31 mae_dmg=10.93 w10_dmg=0.5875 | score=0.5058
+2026-12-16 17:09:12,759 [INFO] [arm_a_include_inconsistent] E3/8 | tr_loss=0.9317 | val_loss=1.1920 | dmg_acc=0.6718 dmg_f1=0.3913 | mae_all=8.80 mae_dmg=11.26 w10_dmg=0.5880 | score=0.5064
+2026-12-16 18:05:29,834 [INFO] Model B Device: cuda | AMP: True | Epochs: 8 | Batch: 64 | GPU telemetry: {'torch_alloc_mib': 0.0, 'torch_peak_mib': 0.0, 'cuda_used_mib': 1060.5, 'cuda_total_mib': 6140.5, 'temp_c': 53.0, 'smi_mem_used_mib': 73.0, 'smi_mem_total_mib': 6141.0, 'gpu_util_pct': 0.0, 'power_w': 10.33}
+2026-12-16 18:05:30,014 [INFO] [arm_a_include_inconsistent] mask_inconsistent_extent=False | train=15046 (extent_valid=15046) | val=3239
+2026-12-16 18:05:30,292 [INFO] [arm_a_include_inconsistent] Resuming from epoch 4 (best_val_score=0.5086)
+2026-12-16 18:08:48,510 [INFO] [arm_a_include_inconsistent] E4/8 | tr_loss=0.7257 | val_loss=1.2319 | dmg_acc=0.6734 dmg_f1=0.4147 | mae_all=8.86 mae_dmg=10.79 w10_dmg=0.6044 | score=0.5255 | GPU temp=57.0C peak_vram=3802.6MiB used=5974.5/6140.5MiB
+2026-12-16 18:08:48,888 [INFO]   -> New best [arm_a_include_inconsistent] checkpoint (val_score=0.5255)
+2026-12-16 18:11:04,482 [INFO] [arm_a_include_inconsistent] E5/8 | tr_loss=0.5835 | val_loss=1.3068 | dmg_acc=0.6792 dmg_f1=0.4279 | mae_all=8.76 mae_dmg=11.16 w10_dmg=0.5955 | score=0.5326 | GPU temp=61.0C peak_vram=3800.3MiB used=5974.5/6140.5MiB
+2026-12-16 18:11:04,941 [INFO]   -> New best [arm_a_include_inconsistent] checkpoint (val_score=0.5326)
+2026-12-16 18:14:04,455 [INFO] [arm_a_include_inconsistent] E6/8 | tr_loss=0.5106 | val_loss=1.3593 | dmg_acc=0.6681 dmg_f1=0.4080 | mae_all=8.69 mae_dmg=11.14 w10_dmg=0.6177 | score=0.5187 | GPU temp=60.0C peak_vram=3800.3MiB used=5974.5/6140.5MiB
+2026-12-16 18:16:42,572 [INFO] [arm_a_include_inconsistent] E7/8 | tr_loss=0.7275 | val_loss=1.2167 | dmg_acc=0.6835 dmg_f1=0.3939 | mae_all=8.67 mae_dmg=10.80 w10_dmg=0.6208 | score=0.5109 | GPU temp=60.0C peak_vram=3800.3MiB used=5974.5/6140.5MiB
+2026-12-16 18:19:44,329 [INFO] [arm_a_include_inconsistent] E8/8 | tr_loss=0.6951 | val_loss=1.2334 | dmg_acc=0.6820 dmg_f1=0.3784 | mae_all=8.78 mae_dmg=10.97 w10_dmg=0.6087 | score=0.4990 | GPU temp=62.0C peak_vram=3800.3MiB used=5974.5/6140.5MiB
+2026-12-16 18:19:46,746 [INFO] [arm_b_mask_inconsistent_extent] mask_inconsistent_extent=True | train=15046 (extent_valid=14917) | val=3239
+2026-12-16 18:23:14,604 [INFO] [arm_b_mask_inconsistent_extent] E1/8 | tr_loss=1.3684 | val_loss=1.1979 | dmg_acc=0.6474 dmg_f1=0.3911 | mae_all=9.69 mae_dmg=11.14 w10_dmg=0.5859 | score=0.5070 | GPU temp=59.0C peak_vram=3782.1MiB used=5938.5/6140.5MiB
+2026-12-16 18:23:15,107 [INFO]   -> New best [arm_b_mask_inconsistent_extent] checkpoint (val_score=0.5070)
+2026-12-16 18:26:18,630 [INFO] [arm_b_mask_inconsistent_extent] E2/8 | tr_loss=1.0776 | val_loss=1.1605 | dmg_acc=0.6656 dmg_f1=0.3919 | mae_all=9.30 mae_dmg=11.07 w10_dmg=0.5838 | score=0.5079 | GPU temp=59.0C peak_vram=3782.1MiB used=5938.5/6140.5MiB
+2026-12-16 18:26:19,125 [INFO]   -> New best [arm_b_mask_inconsistent_extent] checkpoint (val_score=0.5079)
+2026-12-16 18:29:25,770 [INFO] [arm_b_mask_inconsistent_extent] E3/8 | tr_loss=0.9321 | val_loss=1.1928 | dmg_acc=0.6697 dmg_f1=0.3921 | mae_all=8.82 mae_dmg=11.18 w10_dmg=0.5865 | score=0.5074 | GPU temp=59.0C peak_vram=3782.1MiB used=5938.5/6140.5MiB
+2026-12-16 18:32:19,937 [INFO] [arm_b_mask_inconsistent_extent] E4/8 | tr_loss=0.8452 | val_loss=1.1739 | dmg_acc=0.6727 dmg_f1=0.3687 | mae_all=8.95 mae_dmg=10.74 w10_dmg=0.6150 | score=0.4936 | GPU temp=61.0C peak_vram=3782.1MiB used=5938.5/6140.5MiB
+2026-12-16 18:35:26,026 [INFO] [arm_b_mask_inconsistent_extent] E5/8 | tr_loss=0.7805 | val_loss=1.2255 | dmg_acc=0.6820 dmg_f1=0.3757 | mae_all=8.84 mae_dmg=11.20 w10_dmg=0.5896 | score=0.4958 | GPU temp=63.0C peak_vram=3782.1MiB used=5938.5/6140.5MiB
+2026-12-16 18:38:29,228 [INFO] [arm_b_mask_inconsistent_extent] E6/8 | tr_loss=0.7159 | val_loss=1.2177 | dmg_acc=0.6835 dmg_f1=0.3678 | mae_all=8.79 mae_dmg=10.88 w10_dmg=0.6076 | score=0.4922 | GPU temp=59.0C peak_vram=3782.1MiB used=5938.5/6140.5MiB
+2026-12-16 18:41:23,892 [INFO] [arm_b_mask_inconsistent_extent] E7/8 | tr_loss=0.6815 | val_loss=1.2224 | dmg_acc=0.6857 dmg_f1=0.3564 | mae_all=8.61 mae_dmg=11.06 w10_dmg=0.6034 | score=0.4831 | GPU temp=61.0C peak_vram=3782.1MiB used=5938.5/6140.5MiB
+2026-12-16 18:44:22,040 [INFO] [arm_b_mask_inconsistent_extent] E8/8 | tr_loss=0.6653 | val_loss=1.2209 | dmg_acc=0.6885 dmg_f1=0.3655 | mae_all=8.61 mae_dmg=11.12 w10_dmg=0.6066 | score=0.4891 | GPU temp=61.0C peak_vram=3782.1MiB used=5938.5/6140.5MiB
+2026-12-16 18:44:23,571 [INFO] Ablation complete. Winner=arm_a_include_inconsistent copied to D:\main\all_projects\Resume_Project1\AgriClaim-AI\ml\crop_damage\artifacts\checkpoints\best_model.pt

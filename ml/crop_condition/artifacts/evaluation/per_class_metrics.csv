@@ -1,0 +1,10 @@
+task,class,label,precision,recall,f1_score,support,pr_auc,roc_auc
+growth_stage,S,Sowing,0.7939,0.8189,0.8062,127,,
+growth_stage,V,Vegetative,0.9104,0.866,0.8877,1291,,
+growth_stage,F,Flowering,0.6914,0.7267,0.7086,922,,
+growth_stage,M,Maturity,0.7763,0.7867,0.7815,900,,
+disturbance_multilabel,is_good_condition,None / Good Condition,0.7267,0.7693,0.7474,1348,0.8016,0.853
+disturbance_multilabel,is_weed_disturbance,Weed Disturbance,0.6376,0.8301,0.7212,1189,0.7636,0.8575
+disturbance_multilabel,is_drought_disturbance,Drought Disturbance,0.7423,0.7736,0.7577,592,0.8091,0.9516
+disturbance_multilabel,is_nutrient_deficient,Nutrient Deficit,0.114,0.2364,0.1538,55,0.0912,0.855
+drought_detection_binary,DR,Manual Drought (DR),0.7347,0.772,0.7529,592,0.8046,0.951

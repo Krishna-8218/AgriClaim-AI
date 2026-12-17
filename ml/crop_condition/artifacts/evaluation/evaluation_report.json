@@ -1,0 +1,550 @@
+{
+  "checkpoint": "D:\\main\\all_projects\\Resume_Project1\\AgriClaim-AI\\ml\\crop_condition\\artifacts\\checkpoints\\best_model.pt",
+  "best_epoch": 7,
+  "label_provenance": "manual_ground_truth_only",
+  "test_samples": 3240,
+  "maize_samples": 3196,
+  "non_maize_samples": 44,
+  "non_maize_crop_breakdown": {
+    "sorghum": 25,
+    "green gram": 16,
+    "soybean": 3
+  },
+  "overall": {
+    "num_samples": 3240,
+    "growth_stage": {
+      "num_samples": 3240,
+      "accuracy": 0.8025,
+      "balanced_accuracy": 0.7996,
+      "macro_precision": 0.793,
+      "macro_recall": 0.7996,
+      "macro_f1": 0.796,
+      "adjacent_stage_accuracy": 0.9855,
+      "per_class": {
+        "S": {
+          "precision": 0.7939,
+          "recall": 0.8189,
+          "f1_score": 0.8062,
+          "support": 127
+        },
+        "V": {
+          "precision": 0.9104,
+          "recall": 0.866,
+          "f1_score": 0.8877,
+          "support": 1291
+        },
+        "F": {
+          "precision": 0.6914,
+          "recall": 0.7267,
+          "f1_score": 0.7086,
+          "support": 922
+        },
+        "M": {
+          "precision": 0.7763,
+          "recall": 0.7867,
+          "f1_score": 0.7815,
+          "support": 900
+        }
+      },
+      "confusion_matrix": [
+        [
+          104,
+          18,
+          3,
+          2
+        ],
+        [
+          27,
+          1118,
+          115,
+          31
+        ],
+        [
+          0,
+          81,
+          670,
+          171
+        ],
+        [
+          0,
+          11,
+          181,
+          708
+        ]
+      ]
+    },
+    "drought_detection": {
+      "num_samples": 3240,
+      "positive_support": 592,
+      "threshold": 0.5,
+      "accuracy": 0.9074,
+      "balanced_accuracy": 0.8548,
+      "precision": 0.7347,
+      "recall": 0.772,
+      "f1": 0.7529,
+      "roc_auc": 0.951,
+      "pr_auc": 0.8046,
+      "confusion_matrix": [
+        [
+          2483,
+          165
+        ],
+        [
+          135,
+          457
+        ]
+      ]
+    },
+    "drought_severity_eligible_dr_pos_extent": {
+      "num_samples": 592,
+      "mae": 12.263,
+      "rmse": 16.534,
+      "exact_decile_acc": 0.228,
+      "within_10_pct_acc": 0.5372,
+      "within_20_pct_acc": 0.8007,
+      "mean_true": 45.91,
+      "mean_pred": 44.77,
+      "mean_ordinal_threshold_acc": 0.8792,
+      "per_threshold_acc": {
+        ">=10%": 1.0,
+        ">=20%": 0.853,
+        ">=30%": 0.8277,
+        ">=40%": 0.8226,
+        ">=50%": 0.8108,
+        ">=60%": 0.8361,
+        ">=70%": 0.8666,
+        ">=80%": 0.8851,
+        ">=90%": 0.8902,
+        ">=100%": 1.0
+      }
+    },
+    "drought_severity_all_dr": {
+      "num_samples": 592,
+      "mae": 12.263,
+      "rmse": 16.534,
+      "exact_decile_acc": 0.228,
+      "within_10_pct_acc": 0.5372,
+      "within_20_pct_acc": 0.8007,
+      "mean_true": 45.91,
+      "mean_pred": 44.77,
+      "mean_ordinal_threshold_acc": 0.8792,
+      "per_threshold_acc": {
+        ">=10%": 1.0,
+        ">=20%": 0.853,
+        ">=30%": 0.8277,
+        ">=40%": 0.8226,
+        ">=50%": 0.8108,
+        ">=60%": 0.8361,
+        ">=70%": 0.8666,
+        ">=80%": 0.8851,
+        ">=90%": 0.8902,
+        ">=100%": 1.0
+      }
+    },
+    "disturbance_multilabel": {
+      "num_samples": 3240,
+      "threshold": 0.5,
+      "macro_precision": 0.5552,
+      "macro_recall": 0.6524,
+      "macro_f1": 0.595,
+      "macro_pr_auc": 0.6164,
+      "hamming_accuracy": 0.8534,
+      "exact_subset_match_accuracy": 0.6358,
+      "other_damage_all_zero_exact_acc": 0.0,
+      "other_damage_all_zero_support": 56,
+      "multi_positive_prediction_rate": 0.1475,
+      "per_label": {
+        "is_good_condition": {
+          "support": 1348,
+          "precision": 0.7267,
+          "recall": 0.7693,
+          "f1_score": 0.7474,
+          "pr_auc": 0.8016,
+          "roc_auc": 0.853
+        },
+        "is_weed_disturbance": {
+          "support": 1189,
+          "precision": 0.6376,
+          "recall": 0.8301,
+          "f1_score": 0.7212,
+          "pr_auc": 0.7636,
+          "roc_auc": 0.8575
+        },
+        "is_drought_disturbance": {
+          "support": 592,
+          "precision": 0.7423,
+          "recall": 0.7736,
+          "f1_score": 0.7577,
+          "pr_auc": 0.8091,
+          "roc_auc": 0.9516
+        },
+        "is_nutrient_deficient": {
+          "support": 55,
+          "precision": 0.114,
+          "recall": 0.2364,
+          "f1_score": 0.1538,
+          "pr_auc": 0.0912,
+          "roc_auc": 0.855
+        }
+      }
+    }
+  },
+  "maize_only": {
+    "num_samples": 3196,
+    "growth_stage": {
+      "num_samples": 3196,
+      "accuracy": 0.8038,
+      "balanced_accuracy": 0.7978,
+      "macro_precision": 0.7911,
+      "macro_recall": 0.7978,
+      "macro_f1": 0.7941,
+      "adjacent_stage_accuracy": 0.9859,
+      "per_class": {
+        "S": {
+          "precision": 0.7787,
+          "recall": 0.8051,
+          "f1_score": 0.7917,
+          "support": 118
+        },
+        "V": {
+          "precision": 0.9093,
+          "recall": 0.8665,
+          "f1_score": 0.8874,
+          "support": 1273
+        },
+        "F": {
+          "precision": 0.6941,
+          "recall": 0.7306,
+          "f1_score": 0.7118,
+          "support": 913
+        },
+        "M": {
+          "precision": 0.7822,
+          "recall": 0.7892,
+          "f1_score": 0.7857,
+          "support": 892
+        }
+      },
+      "confusion_matrix": [
+        [
+          95,
+          18,
+          3,
+          2
+        ],
+        [
+          27,
+          1103,
+          114,
+          29
+        ],
+        [
+          0,
+          81,
+          667,
+          165
+        ],
+        [
+          0,
+          11,
+          177,
+          704
+        ]
+      ]
+    },
+    "drought_detection": {
+      "num_samples": 3196,
+      "positive_support": 586,
+      "threshold": 0.5,
+      "accuracy": 0.9071,
+      "balanced_accuracy": 0.8544,
+      "precision": 0.735,
+      "recall": 0.7713,
+      "f1": 0.7527,
+      "roc_auc": 0.9508,
+      "pr_auc": 0.8043,
+      "confusion_matrix": [
+        [
+          2447,
+          163
+        ],
+        [
+          134,
+          452
+        ]
+      ]
+    },
+    "drought_severity_eligible_dr_pos_extent": {
+      "num_samples": 586,
+      "mae": 12.314,
+      "rmse": 16.578,
+      "exact_decile_acc": 0.2253,
+      "within_10_pct_acc": 0.5341,
+      "within_20_pct_acc": 0.8003,
+      "mean_true": 45.82,
+      "mean_pred": 44.74,
+      "mean_ordinal_threshold_acc": 0.8787,
+      "per_threshold_acc": {
+        ">=10%": 1.0,
+        ">=20%": 0.8515,
+        ">=30%": 0.8259,
+        ">=40%": 0.8225,
+        ">=50%": 0.8123,
+        ">=60%": 0.8362,
+        ">=70%": 0.8652,
+        ">=80%": 0.884,
+        ">=90%": 0.8891,
+        ">=100%": 1.0
+      }
+    },
+    "drought_severity_all_dr": {
+      "num_samples": 586,
+      "mae": 12.314,
+      "rmse": 16.578,
+      "exact_decile_acc": 0.2253,
+      "within_10_pct_acc": 0.5341,
+      "within_20_pct_acc": 0.8003,
+      "mean_true": 45.82,
+      "mean_pred": 44.74,
+      "mean_ordinal_threshold_acc": 0.8787,
+      "per_threshold_acc": {
+        ">=10%": 1.0,
+        ">=20%": 0.8515,
+        ">=30%": 0.8259,
+        ">=40%": 0.8225,
+        ">=50%": 0.8123,
+        ">=60%": 0.8362,
+        ">=70%": 0.8652,
+        ">=80%": 0.884,
+        ">=90%": 0.8891,
+        ">=100%": 1.0
+      }
+    },
+    "disturbance_multilabel": {
+      "num_samples": 3196,
+      "threshold": 0.5,
+      "macro_precision": 0.5554,
+      "macro_recall": 0.6528,
+      "macro_f1": 0.5954,
+      "macro_pr_auc": 0.6166,
+      "hamming_accuracy": 0.8533,
+      "exact_subset_match_accuracy": 0.6352,
+      "other_damage_all_zero_exact_acc": 0.0,
+      "other_damage_all_zero_support": 56,
+      "multi_positive_prediction_rate": 0.1489,
+      "per_label": {
+        "is_good_condition": {
+          "support": 1323,
+          "precision": 0.7251,
+          "recall": 0.7695,
+          "f1_score": 0.7466,
+          "pr_auc": 0.7984,
+          "roc_auc": 0.8531
+        },
+        "is_weed_disturbance": {
+          "support": 1176,
+          "precision": 0.6378,
+          "recall": 0.8325,
+          "f1_score": 0.7222,
+          "pr_auc": 0.7674,
+          "roc_auc": 0.8584
+        },
+        "is_drought_disturbance": {
+          "support": 586,
+          "precision": 0.7438,
+          "recall": 0.773,
+          "f1_score": 0.7582,
+          "pr_auc": 0.8089,
+          "roc_auc": 0.9514
+        },
+        "is_nutrient_deficient": {
+          "support": 55,
+          "precision": 0.115,
+          "recall": 0.2364,
+          "f1_score": 0.1548,
+          "pr_auc": 0.0915,
+          "roc_auc": 0.8539
+        }
+      }
+    }
+  },
+  "non_maize_only": {
+    "num_samples": 44,
+    "growth_stage": {
+      "num_samples": 44,
+      "accuracy": 0.7045,
+      "balanced_accuracy": 0.6667,
+      "macro_precision": 0.6771,
+      "macro_recall": 0.6667,
+      "macro_f1": 0.6655,
+      "adjacent_stage_accuracy": 0.9545,
+      "per_class": {
+        "S": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "support": 9
+        },
+        "V": {
+          "precision": 1.0,
+          "recall": 0.8333,
+          "f1_score": 0.9091,
+          "support": 18
+        },
+        "F": {
+          "precision": 0.375,
+          "recall": 0.3333,
+          "f1_score": 0.3529,
+          "support": 9
+        },
+        "M": {
+          "precision": 0.3333,
+          "recall": 0.5,
+          "f1_score": 0.4,
+          "support": 8
+        }
+      },
+      "confusion_matrix": [
+        [
+          9,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          15,
+          1,
+          2
+        ],
+        [
+          0,
+          0,
+          3,
+          6
+        ],
+        [
+          0,
+          0,
+          4,
+          4
+        ]
+      ]
+    },
+    "drought_detection": {
+      "num_samples": 44,
+      "positive_support": 6,
+      "threshold": 0.5,
+      "accuracy": 0.9318,
+      "balanced_accuracy": 0.8904,
+      "precision": 0.7143,
+      "recall": 0.8333,
+      "f1": 0.7692,
+      "roc_auc": 0.9825,
+      "pr_auc": 0.8972,
+      "confusion_matrix": [
+        [
+          36,
+          2
+        ],
+        [
+          1,
+          5
+        ]
+      ]
+    },
+    "drought_severity_eligible_dr_pos_extent": {
+      "num_samples": 6,
+      "mae": 7.278,
+      "rmse": 11.455,
+      "exact_decile_acc": 0.5,
+      "within_10_pct_acc": 0.8333,
+      "within_20_pct_acc": 0.8333,
+      "mean_true": 55.0,
+      "mean_pred": 47.72,
+      "mean_ordinal_threshold_acc": 0.9333,
+      "per_threshold_acc": {
+        ">=10%": 1.0,
+        ">=20%": 1.0,
+        ">=30%": 1.0,
+        ">=40%": 0.8333,
+        ">=50%": 0.6667,
+        ">=60%": 0.8333,
+        ">=70%": 1.0,
+        ">=80%": 1.0,
+        ">=90%": 1.0,
+        ">=100%": 1.0
+      }
+    },
+    "drought_severity_all_dr": {
+      "num_samples": 6,
+      "mae": 7.278,
+      "rmse": 11.455,
+      "exact_decile_acc": 0.5,
+      "within_10_pct_acc": 0.8333,
+      "within_20_pct_acc": 0.8333,
+      "mean_true": 55.0,
+      "mean_pred": 47.72,
+      "mean_ordinal_threshold_acc": 0.9333,
+      "per_threshold_acc": {
+        ">=10%": 1.0,
+        ">=20%": 1.0,
+        ">=30%": 1.0,
+        ">=40%": 0.8333,
+        ">=50%": 0.6667,
+        ">=60%": 0.8333,
+        ">=70%": 1.0,
+        ">=80%": 1.0,
+        ">=90%": 1.0,
+        ">=100%": 1.0
+      }
+    },
+    "disturbance_multilabel": {
+      "num_samples": 44,
+      "threshold": 0.5,
+      "macro_precision": 0.5166,
+      "macro_recall": 0.5522,
+      "macro_f1": 0.5303,
+      "macro_pr_auc": 0.5779,
+      "hamming_accuracy": 0.858,
+      "exact_subset_match_accuracy": 0.6818,
+      "other_damage_all_zero_exact_acc": 0.0,
+      "other_damage_all_zero_support": 0,
+      "multi_positive_prediction_rate": 0.0455,
+      "per_label": {
+        "is_good_condition": {
+          "support": 25,
+          "precision": 0.8261,
+          "recall": 0.76,
+          "f1_score": 0.7917,
+          "pr_auc": 0.9047,
+          "roc_auc": 0.8295
+        },
+        "is_weed_disturbance": {
+          "support": 13,
+          "precision": 0.6154,
+          "recall": 0.6154,
+          "f1_score": 0.6154,
+          "pr_auc": 0.5236,
+          "roc_auc": 0.804
+        },
+        "is_drought_disturbance": {
+          "support": 6,
+          "precision": 0.625,
+          "recall": 0.8333,
+          "f1_score": 0.7143,
+          "pr_auc": 0.8833,
+          "roc_auc": 0.9781
+        },
+        "is_nutrient_deficient": {
+          "support": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "pr_auc": 0.0,
+          "roc_auc": 0.0
+        }
+      }
+    }
+  }
+}

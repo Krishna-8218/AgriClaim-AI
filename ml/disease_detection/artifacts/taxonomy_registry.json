@@ -1,0 +1,787 @@
+{
+  "crops": [
+    "apple",
+    "bell_pepper",
+    "blueberry",
+    "cherry",
+    "grape",
+    "maize",
+    "orange",
+    "peach",
+    "potato",
+    "raspberry",
+    "rice",
+    "soybean",
+    "squash",
+    "strawberry",
+    "tomato"
+  ],
+  "crop_to_idx": {
+    "apple": 0,
+    "bell_pepper": 1,
+    "blueberry": 2,
+    "cherry": 3,
+    "grape": 4,
+    "maize": 5,
+    "orange": 6,
+    "peach": 7,
+    "potato": 8,
+    "raspberry": 9,
+    "rice": 10,
+    "soybean": 11,
+    "squash": 12,
+    "strawberry": 13,
+    "tomato": 14
+  },
+  "conditions": [
+    "apple__apple_scab",
+    "apple__black_rot",
+    "apple__cedar_apple_rust",
+    "apple__healthy",
+    "bell_pepper__bacterial_spot",
+    "bell_pepper__healthy",
+    "blueberry__healthy",
+    "cherry__healthy",
+    "cherry__powdery_mildew",
+    "grape__black_rot",
+    "grape__esca_black_measles",
+    "grape__healthy",
+    "grape__leaf_blight_isariopsis",
+    "maize__common_rust",
+    "maize__curvularia_leaf_spot",
+    "maize__gray_leaf_spot",
+    "maize__healthy",
+    "maize__northern_leaf_blight",
+    "maize__pest_aphid",
+    "maize__pest_fall_armyworm",
+    "maize__pest_faw_symptoms",
+    "maize__sorghum_downy_mildew",
+    "maize__southern_leaf_blight",
+    "orange__huanglongbing_citrus_greening",
+    "peach__bacterial_spot",
+    "peach__healthy",
+    "potato__early_blight",
+    "potato__healthy",
+    "potato__late_blight",
+    "raspberry__healthy",
+    "rice__bacterial_leaf_blight",
+    "rice__brown_spot",
+    "rice__false_smut",
+    "rice__healthy",
+    "rice__leaf_sheath_blight",
+    "rice__pest_leaf_folder",
+    "rice__pest_rice_skipper",
+    "rice__pest_white_stem_borer",
+    "rice__pest_yellow_stem_borer",
+    "soybean__healthy",
+    "squash__powdery_mildew",
+    "strawberry__healthy",
+    "strawberry__leaf_scorch",
+    "tomato__bacterial_spot",
+    "tomato__early_blight",
+    "tomato__healthy",
+    "tomato__late_blight",
+    "tomato__leaf_mold",
+    "tomato__mosaic_virus",
+    "tomato__septoria_leaf_spot",
+    "tomato__target_spot",
+    "tomato__two_spotted_spider_mite",
+    "tomato__yellow_leaf_curl_virus"
+  ],
+  "cond_to_idx": {
+    "apple__apple_scab": 0,
+    "apple__black_rot": 1,
+    "apple__cedar_apple_rust": 2,
+    "apple__healthy": 3,
+    "bell_pepper__bacterial_spot": 4,
+    "bell_pepper__healthy": 5,
+    "blueberry__healthy": 6,
+    "cherry__healthy": 7,
+    "cherry__powdery_mildew": 8,
+    "grape__black_rot": 9,
+    "grape__esca_black_measles": 10,
+    "grape__healthy": 11,
+    "grape__leaf_blight_isariopsis": 12,
+    "maize__common_rust": 13,
+    "maize__curvularia_leaf_spot": 14,
+    "maize__gray_leaf_spot": 15,
+    "maize__healthy": 16,
+    "maize__northern_leaf_blight": 17,
+    "maize__pest_aphid": 18,
+    "maize__pest_fall_armyworm": 19,
+    "maize__pest_faw_symptoms": 20,
+    "maize__sorghum_downy_mildew": 21,
+    "maize__southern_leaf_blight": 22,
+    "orange__huanglongbing_citrus_greening": 23,
+    "peach__bacterial_spot": 24,
+    "peach__healthy": 25,
+    "potato__early_blight": 26,
+    "potato__healthy": 27,
+    "potato__late_blight": 28,
+    "raspberry__healthy": 29,
+    "rice__bacterial_leaf_blight": 30,
+    "rice__brown_spot": 31,
+    "rice__false_smut": 32,
+    "rice__healthy": 33,
+    "rice__leaf_sheath_blight": 34,
+    "rice__pest_leaf_folder": 35,
+    "rice__pest_rice_skipper": 36,
+    "rice__pest_white_stem_borer": 37,
+    "rice__pest_yellow_stem_borer": 38,
+    "soybean__healthy": 39,
+    "squash__powdery_mildew": 40,
+    "strawberry__healthy": 41,
+    "strawberry__leaf_scorch": 42,
+    "tomato__bacterial_spot": 43,
+    "tomato__early_blight": 44,
+    "tomato__healthy": 45,
+    "tomato__late_blight": 46,
+    "tomato__leaf_mold": 47,
+    "tomato__mosaic_virus": 48,
+    "tomato__septoria_leaf_spot": 49,
+    "tomato__target_spot": 50,
+    "tomato__two_spotted_spider_mite": 51,
+    "tomato__yellow_leaf_curl_virus": 52
+  },
+  "condition_meta": {
+    "apple__apple_scab": {
+      "cond_idx": 0,
+      "crop": "apple",
+      "crop_idx": 0,
+      "disease_or_condition": "apple_scab",
+      "pathogen_or_agent": "Venturia inaequalis (fungus)",
+      "category": "disease",
+      "sources": [
+        "PlantVillage",
+        "PlantDoc"
+      ]
+    },
+    "apple__black_rot": {
+      "cond_idx": 1,
+      "crop": "apple",
+      "crop_idx": 0,
+      "disease_or_condition": "black_rot",
+      "pathogen_or_agent": "Botryosphaeria obtusa (fungus)",
+      "category": "disease",
+      "sources": [
+        "PlantVillage"
+      ]
+    },
+    "apple__cedar_apple_rust": {
+      "cond_idx": 2,
+      "crop": "apple",
+      "crop_idx": 0,
+      "disease_or_condition": "cedar_apple_rust",
+      "pathogen_or_agent": "Gymnosporangium juniperi-virginianae (fungus)",
+      "category": "disease",
+      "sources": [
+        "PlantVillage"
+      ]
+    },
+    "apple__healthy": {
+      "cond_idx": 3,
+      "crop": "apple",
+      "crop_idx": 0,
+      "disease_or_condition": "healthy",
+      "pathogen_or_agent": "nan",
+      "category": "healthy",
+      "sources": [
+        "PlantVillage",
+        "PlantDoc"
+      ]
+    },
+    "bell_pepper__bacterial_spot": {
+      "cond_idx": 4,
+      "crop": "bell_pepper",
+      "crop_idx": 1,
+      "disease_or_condition": "bacterial_spot",
+      "pathogen_or_agent": "Xanthomonas campestris pv. vesicatoria (bacterium)",
+      "category": "disease",
+      "sources": [
+        "PlantVillage"
+      ]
+    },
+    "bell_pepper__healthy": {
+      "cond_idx": 5,
+      "crop": "bell_pepper",
+      "crop_idx": 1,
+      "disease_or_condition": "healthy",
+      "pathogen_or_agent": "nan",
+      "category": "healthy",
+      "sources": [
+        "PlantVillage",
+        "PlantDoc"
+      ]
+    },
+    "blueberry__healthy": {
+      "cond_idx": 6,
+      "crop": "blueberry",
+      "crop_idx": 2,
+      "disease_or_condition": "healthy",
+      "pathogen_or_agent": "nan",
+      "category": "healthy",
+      "sources": [
+        "PlantVillage",
+        "PlantDoc"
+      ]
+    },
+    "cherry__healthy": {
+      "cond_idx": 7,
+      "crop": "cherry",
+      "crop_idx": 3,
+      "disease_or_condition": "healthy",
+      "pathogen_or_agent": "nan",
+      "category": "healthy",
+      "sources": [
+        "PlantVillage",
+        "PlantDoc"
+      ]
+    },
+    "cherry__powdery_mildew": {
+      "cond_idx": 8,
+      "crop": "cherry",
+      "crop_idx": 3,
+      "disease_or_condition": "powdery_mildew",
+      "pathogen_or_agent": "Podosphaera clandestina (fungus)",
+      "category": "disease",
+      "sources": [
+        "PlantVillage"
+      ]
+    },
+    "grape__black_rot": {
+      "cond_idx": 9,
+      "crop": "grape",
+      "crop_idx": 4,
+      "disease_or_condition": "black_rot",
+      "pathogen_or_agent": "Guignardia bidwellii (fungus)",
+      "category": "disease",
+      "sources": [
+        "PlantVillage",
+        "PlantDoc"
+      ]
+    },
+    "grape__esca_black_measles": {
+      "cond_idx": 10,
+      "crop": "grape",
+      "crop_idx": 4,
+      "disease_or_condition": "esca_black_measles",
+      "pathogen_or_agent": "Phaeomoniella/Phaeoacremonium complex (fungi)",
+      "category": "disease",
+      "sources": [
+        "PlantVillage"
+      ]
+    },
+    "grape__healthy": {
+      "cond_idx": 11,
+      "crop": "grape",
+      "crop_idx": 4,
+      "disease_or_condition": "healthy",
+      "pathogen_or_agent": "nan",
+      "category": "healthy",
+      "sources": [
+        "PlantVillage",
+        "PlantDoc"
+      ]
+    },
+    "grape__leaf_blight_isariopsis": {
+      "cond_idx": 12,
+      "crop": "grape",
+      "crop_idx": 4,
+      "disease_or_condition": "leaf_blight_isariopsis",
+      "pathogen_or_agent": "Pseudocercospora vitis (fungus)",
+      "category": "disease",
+      "sources": [
+        "PlantVillage"
+      ]
+    },
+    "maize__common_rust": {
+      "cond_idx": 13,
+      "crop": "maize",
+      "crop_idx": 5,
+      "disease_or_condition": "common_rust",
+      "pathogen_or_agent": "Puccinia sorghi (fungus)",
+      "category": "disease",
+      "sources": [
+        "PlantVillage"
+      ]
+    },
+    "maize__curvularia_leaf_spot": {
+      "cond_idx": 14,
+      "crop": "maize",
+      "crop_idx": 5,
+      "disease_or_condition": "curvularia_leaf_spot",
+      "pathogen_or_agent": "Curvularia lunata (fungus)",
+      "category": "disease",
+      "sources": [
+        "Rice_and_Maize"
+      ]
+    },
+    "maize__gray_leaf_spot": {
+      "cond_idx": 15,
+      "crop": "maize",
+      "crop_idx": 5,
+      "disease_or_condition": "gray_leaf_spot",
+      "pathogen_or_agent": "Cercospora zeae-maydis (fungus)",
+      "category": "disease",
+      "sources": [
+        "PlantVillage",
+        "PlantDoc"
+      ]
+    },
+    "maize__healthy": {
+      "cond_idx": 16,
+      "crop": "maize",
+      "crop_idx": 5,
+      "disease_or_condition": "healthy",
+      "pathogen_or_agent": "nan",
+      "category": "healthy",
+      "sources": [
+        "PlantVillage",
+        "Rice_and_Maize"
+      ]
+    },
+    "maize__northern_leaf_blight": {
+      "cond_idx": 17,
+      "crop": "maize",
+      "crop_idx": 5,
+      "disease_or_condition": "northern_leaf_blight",
+      "pathogen_or_agent": "Exserohilum turcicum (fungus)",
+      "category": "disease",
+      "sources": [
+        "PlantVillage",
+        "Rice_and_Maize"
+      ]
+    },
+    "maize__pest_aphid": {
+      "cond_idx": 18,
+      "crop": "maize",
+      "crop_idx": 5,
+      "disease_or_condition": "pest_aphid",
+      "pathogen_or_agent": "Rhopalosiphum maidis / aphids (insect pest)",
+      "category": "insect_pest",
+      "sources": [
+        "Rice_and_Maize"
+      ]
+    },
+    "maize__pest_fall_armyworm": {
+      "cond_idx": 19,
+      "crop": "maize",
+      "crop_idx": 5,
+      "disease_or_condition": "pest_fall_armyworm",
+      "pathogen_or_agent": "Spodoptera frugiperda (insect larva)",
+      "category": "insect_pest",
+      "sources": [
+        "Rice_and_Maize"
+      ]
+    },
+    "maize__pest_faw_symptoms": {
+      "cond_idx": 20,
+      "crop": "maize",
+      "crop_idx": 5,
+      "disease_or_condition": "pest_faw_symptoms",
+      "pathogen_or_agent": "Spodoptera frugiperda (foliar feeding damage)",
+      "category": "insect_pest",
+      "sources": [
+        "Rice_and_Maize"
+      ]
+    },
+    "maize__sorghum_downy_mildew": {
+      "cond_idx": 21,
+      "crop": "maize",
+      "crop_idx": 5,
+      "disease_or_condition": "sorghum_downy_mildew",
+      "pathogen_or_agent": "Peronosclerospora sorghi (oomycete)",
+      "category": "disease",
+      "sources": [
+        "Rice_and_Maize"
+      ]
+    },
+    "maize__southern_leaf_blight": {
+      "cond_idx": 22,
+      "crop": "maize",
+      "crop_idx": 5,
+      "disease_or_condition": "southern_leaf_blight",
+      "pathogen_or_agent": "Bipolaris maydis (fungus)",
+      "category": "disease",
+      "sources": [
+        "Rice_and_Maize"
+      ]
+    },
+    "orange__huanglongbing_citrus_greening": {
+      "cond_idx": 23,
+      "crop": "orange",
+      "crop_idx": 6,
+      "disease_or_condition": "huanglongbing_citrus_greening",
+      "pathogen_or_agent": "Candidatus Liberibacter spp. (bacterium)",
+      "category": "disease",
+      "sources": [
+        "PlantVillage"
+      ]
+    },
+    "peach__bacterial_spot": {
+      "cond_idx": 24,
+      "crop": "peach",
+      "crop_idx": 7,
+      "disease_or_condition": "bacterial_spot",
+      "pathogen_or_agent": "Xanthomonas arboricola pv. pruni (bacterium)",
+      "category": "disease",
+      "sources": [
+        "PlantVillage"
+      ]
+    },
+    "peach__healthy": {
+      "cond_idx": 25,
+      "crop": "peach",
+      "crop_idx": 7,
+      "disease_or_condition": "healthy",
+      "pathogen_or_agent": "nan",
+      "category": "healthy",
+      "sources": [
+        "PlantVillage",
+        "PlantDoc"
+      ]
+    },
+    "potato__early_blight": {
+      "cond_idx": 26,
+      "crop": "potato",
+      "crop_idx": 8,
+      "disease_or_condition": "early_blight",
+      "pathogen_or_agent": "Alternaria solani (fungus)",
+      "category": "disease",
+      "sources": [
+        "PlantVillage",
+        "PlantDoc"
+      ]
+    },
+    "potato__healthy": {
+      "cond_idx": 27,
+      "crop": "potato",
+      "crop_idx": 8,
+      "disease_or_condition": "healthy",
+      "pathogen_or_agent": "nan",
+      "category": "healthy",
+      "sources": [
+        "PlantVillage"
+      ]
+    },
+    "potato__late_blight": {
+      "cond_idx": 28,
+      "crop": "potato",
+      "crop_idx": 8,
+      "disease_or_condition": "late_blight",
+      "pathogen_or_agent": "Phytophthora infestans (oomycete)",
+      "category": "disease",
+      "sources": [
+        "PlantVillage",
+        "PlantDoc"
+      ]
+    },
+    "raspberry__healthy": {
+      "cond_idx": 29,
+      "crop": "raspberry",
+      "crop_idx": 9,
+      "disease_or_condition": "healthy",
+      "pathogen_or_agent": "nan",
+      "category": "healthy",
+      "sources": [
+        "PlantVillage",
+        "PlantDoc"
+      ]
+    },
+    "rice__bacterial_leaf_blight": {
+      "cond_idx": 30,
+      "crop": "rice",
+      "crop_idx": 10,
+      "disease_or_condition": "bacterial_leaf_blight",
+      "pathogen_or_agent": "Xanthomonas oryzae pv. oryzae (bacterium)",
+      "category": "disease",
+      "sources": [
+        "Rice_and_Maize"
+      ]
+    },
+    "rice__brown_spot": {
+      "cond_idx": 31,
+      "crop": "rice",
+      "crop_idx": 10,
+      "disease_or_condition": "brown_spot",
+      "pathogen_or_agent": "Bipolaris oryzae (fungus)",
+      "category": "disease",
+      "sources": [
+        "Rice_and_Maize"
+      ]
+    },
+    "rice__false_smut": {
+      "cond_idx": 32,
+      "crop": "rice",
+      "crop_idx": 10,
+      "disease_or_condition": "false_smut",
+      "pathogen_or_agent": "Ustilaginoidea virens (fungus)",
+      "category": "disease",
+      "sources": [
+        "Rice_and_Maize"
+      ]
+    },
+    "rice__healthy": {
+      "cond_idx": 33,
+      "crop": "rice",
+      "crop_idx": 10,
+      "disease_or_condition": "healthy",
+      "pathogen_or_agent": "nan",
+      "category": "healthy",
+      "sources": [
+        "Rice_and_Maize"
+      ]
+    },
+    "rice__leaf_sheath_blight": {
+      "cond_idx": 34,
+      "crop": "rice",
+      "crop_idx": 10,
+      "disease_or_condition": "leaf_sheath_blight",
+      "pathogen_or_agent": "Rhizoctonia solani (fungus)",
+      "category": "disease",
+      "sources": [
+        "Rice_and_Maize"
+      ]
+    },
+    "rice__pest_leaf_folder": {
+      "cond_idx": 35,
+      "crop": "rice",
+      "crop_idx": 10,
+      "disease_or_condition": "pest_leaf_folder",
+      "pathogen_or_agent": "Cnaphalocrocis medinalis (insect pest)",
+      "category": "insect_pest",
+      "sources": [
+        "Rice_and_Maize"
+      ]
+    },
+    "rice__pest_rice_skipper": {
+      "cond_idx": 36,
+      "crop": "rice",
+      "crop_idx": 10,
+      "disease_or_condition": "pest_rice_skipper",
+      "pathogen_or_agent": "Pelopidas mathias / Parnara guttata (insect pest)",
+      "category": "insect_pest",
+      "sources": [
+        "Rice_and_Maize"
+      ]
+    },
+    "rice__pest_white_stem_borer": {
+      "cond_idx": 37,
+      "crop": "rice",
+      "crop_idx": 10,
+      "disease_or_condition": "pest_white_stem_borer",
+      "pathogen_or_agent": "Scirpophaga innotata (insect pest)",
+      "category": "insect_pest",
+      "sources": [
+        "Rice_and_Maize"
+      ]
+    },
+    "rice__pest_yellow_stem_borer": {
+      "cond_idx": 38,
+      "crop": "rice",
+      "crop_idx": 10,
+      "disease_or_condition": "pest_yellow_stem_borer",
+      "pathogen_or_agent": "Scirpophaga incertulas (insect pest)",
+      "category": "insect_pest",
+      "sources": [
+        "Rice_and_Maize"
+      ]
+    },
+    "soybean__healthy": {
+      "cond_idx": 39,
+      "crop": "soybean",
+      "crop_idx": 11,
+      "disease_or_condition": "healthy",
+      "pathogen_or_agent": "nan",
+      "category": "healthy",
+      "sources": [
+        "PlantVillage",
+        "PlantDoc"
+      ]
+    },
+    "squash__powdery_mildew": {
+      "cond_idx": 40,
+      "crop": "squash",
+      "crop_idx": 12,
+      "disease_or_condition": "powdery_mildew",
+      "pathogen_or_agent": "Podosphaera xanthii / Erysiphe cichoracearum (fungus)",
+      "category": "disease",
+      "sources": [
+        "PlantVillage",
+        "PlantDoc"
+      ]
+    },
+    "strawberry__healthy": {
+      "cond_idx": 41,
+      "crop": "strawberry",
+      "crop_idx": 13,
+      "disease_or_condition": "healthy",
+      "pathogen_or_agent": "nan",
+      "category": "healthy",
+      "sources": [
+        "PlantVillage",
+        "PlantDoc"
+      ]
+    },
+    "strawberry__leaf_scorch": {
+      "cond_idx": 42,
+      "crop": "strawberry",
+      "crop_idx": 13,
+      "disease_or_condition": "leaf_scorch",
+      "pathogen_or_agent": "Diplocarpon earliana (fungus)",
+      "category": "disease",
+      "sources": [
+        "PlantVillage"
+      ]
+    },
+    "tomato__bacterial_spot": {
+      "cond_idx": 43,
+      "crop": "tomato",
+      "crop_idx": 14,
+      "disease_or_condition": "bacterial_spot",
+      "pathogen_or_agent": "Xanthomonas spp. (bacterium)",
+      "category": "disease",
+      "sources": [
+        "PlantVillage"
+      ]
+    },
+    "tomato__early_blight": {
+      "cond_idx": 44,
+      "crop": "tomato",
+      "crop_idx": 14,
+      "disease_or_condition": "early_blight",
+      "pathogen_or_agent": "Alternaria solani (fungus)",
+      "category": "disease",
+      "sources": [
+        "PlantVillage",
+        "PlantDoc"
+      ]
+    },
+    "tomato__healthy": {
+      "cond_idx": 45,
+      "crop": "tomato",
+      "crop_idx": 14,
+      "disease_or_condition": "healthy",
+      "pathogen_or_agent": "nan",
+      "category": "healthy",
+      "sources": [
+        "PlantVillage",
+        "PlantDoc"
+      ]
+    },
+    "tomato__late_blight": {
+      "cond_idx": 46,
+      "crop": "tomato",
+      "crop_idx": 14,
+      "disease_or_condition": "late_blight",
+      "pathogen_or_agent": "Phytophthora infestans (oomycete)",
+      "category": "disease",
+      "sources": [
+        "PlantVillage",
+        "PlantDoc"
+      ]
+    },
+    "tomato__leaf_mold": {
+      "cond_idx": 47,
+      "crop": "tomato",
+      "crop_idx": 14,
+      "disease_or_condition": "leaf_mold",
+      "pathogen_or_agent": "Passalora fulva / Cladosporium fulvum (fungus)",
+      "category": "disease",
+      "sources": [
+        "PlantVillage",
+        "PlantDoc"
+      ]
+    },
+    "tomato__mosaic_virus": {
+      "cond_idx": 48,
+      "crop": "tomato",
+      "crop_idx": 14,
+      "disease_or_condition": "mosaic_virus",
+      "pathogen_or_agent": "Tomato mosaic virus (ToMV)",
+      "category": "disease",
+      "sources": [
+        "PlantVillage",
+        "PlantDoc"
+      ]
+    },
+    "tomato__septoria_leaf_spot": {
+      "cond_idx": 49,
+      "crop": "tomato",
+      "crop_idx": 14,
+      "disease_or_condition": "septoria_leaf_spot",
+      "pathogen_or_agent": "Septoria lycopersici (fungus)",
+      "category": "disease",
+      "sources": [
+        "PlantVillage",
+        "PlantDoc"
+      ]
+    },
+    "tomato__target_spot": {
+      "cond_idx": 50,
+      "crop": "tomato",
+      "crop_idx": 14,
+      "disease_or_condition": "target_spot",
+      "pathogen_or_agent": "Corynespora cassiicola (fungus)",
+      "category": "disease",
+      "sources": [
+        "PlantVillage"
+      ]
+    },
+    "tomato__two_spotted_spider_mite": {
+      "cond_idx": 51,
+      "crop": "tomato",
+      "crop_idx": 14,
+      "disease_or_condition": "two_spotted_spider_mite",
+      "pathogen_or_agent": "Tetranychus urticae (arachnid pest)",
+      "category": "disease",
+      "sources": [
+        "PlantVillage"
+      ]
+    },
+    "tomato__yellow_leaf_curl_virus": {
+      "cond_idx": 52,
+      "crop": "tomato",
+      "crop_idx": 14,
+      "disease_or_condition": "yellow_leaf_curl_virus",
+      "pathogen_or_agent": "Tomato yellow leaf curl virus (TYLCV)",
+      "category": "disease",
+      "sources": [
+        "PlantVillage",
+        "PlantDoc"
+      ]
+    }
+  },
+  "quarantined_classes": [
+    {
+      "source_dataset": "PlantDoc",
+      "original_class": "Apple rust leaf",
+      "audit_status": "uncertain_keep_separate"
+    },
+    {
+      "source_dataset": "PlantDoc",
+      "original_class": "Bell_pepper leaf spot",
+      "audit_status": "uncertain_keep_separate"
+    },
+    {
+      "source_dataset": "PlantDoc",
+      "original_class": "Corn leaf blight",
+      "audit_status": "uncertain_keep_separate"
+    },
+    {
+      "source_dataset": "PlantDoc",
+      "original_class": "Corn rust leaf",
+      "audit_status": "uncertain_keep_separate"
+    },
+    {
+      "source_dataset": "PlantDoc",
+      "original_class": "Tomato leaf bacterial spot",
+      "audit_status": "uncertain_keep_separate"
+    },
+    {
+      "source_dataset": "PlantDoc",
+      "original_class": "Tomato two spotted spider mites leaf",
+      "audit_status": "excluded_insufficient_or_noisy"
+    }
+  ]
+}

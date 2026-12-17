@@ -1,0 +1,55 @@
+{
+  "n_folds": 5,
+  "rm_pool_size": 710,
+  "mean_val_acc": 0.738,
+  "std_val_acc": 0.0163,
+  "mean_val_macro_f1": 0.747,
+  "std_val_macro_f1": 0.0195,
+  "folds": [
+    {
+      "fold": 0,
+      "train_n": 567,
+      "val_n": 143,
+      "best_val_acc": 0.7413,
+      "best_val_macro_f1": 0.7538,
+      "best_val_crop_acc": 0.979,
+      "checkpoint": "D:\\main\\all_projects\\Resume_Project1\\AgriClaim-AI\\ml\\disease_detection\\artifacts\\checkpoints\\stage2_rm_cv_fold0.pt"
+    },
+    {
+      "fold": 1,
+      "train_n": 567,
+      "val_n": 143,
+      "best_val_acc": 0.7343,
+      "best_val_macro_f1": 0.7454,
+      "best_val_crop_acc": 0.986,
+      "checkpoint": "D:\\main\\all_projects\\Resume_Project1\\AgriClaim-AI\\ml\\disease_detection\\artifacts\\checkpoints\\stage2_rm_cv_fold1.pt"
+    },
+    {
+      "fold": 2,
+      "train_n": 569,
+      "val_n": 141,
+      "best_val_acc": 0.7234,
+      "best_val_macro_f1": 0.7319,
+      "best_val_crop_acc": 0.9787,
+      "checkpoint": "D:\\main\\all_projects\\Resume_Project1\\AgriClaim-AI\\ml\\disease_detection\\artifacts\\checkpoints\\stage2_rm_cv_fold2.pt"
+    },
+    {
+      "fold": 3,
+      "train_n": 569,
+      "val_n": 141,
+      "best_val_acc": 0.7234,
+      "best_val_macro_f1": 0.724,
+      "best_val_crop_acc": 0.9787,
+      "checkpoint": "D:\\main\\all_projects\\Resume_Project1\\AgriClaim-AI\\ml\\disease_detection\\artifacts\\checkpoints\\stage2_rm_cv_fold3.pt"
+    },
+    {
+      "fold": 4,
+      "train_n": 568,
+      "val_n": 142,
+      "best_val_acc": 0.7676,
+      "best_val_macro_f1": 0.7801,
+      "best_val_crop_acc": 0.9718,
+      "checkpoint": "D:\\main\\all_projects\\Resume_Project1\\AgriClaim-AI\\ml\\disease_detection\\artifacts\\checkpoints\\stage2_rm_cv_fold4.pt"
+    }
+  ]
+}

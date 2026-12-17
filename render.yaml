@@ -1,0 +1,41 @@
+# AgriClaim AI — Production Deployment Blueprint (Render + Vercel + Supabase)
+# Designed with AgriClaim-AI/ as the Git repository root.
+# IMPORTANT: Do NOT set Render Root Directory to `backend/` because `backend/` imports
+# `ml/` (models + checkpoints) and `Datasets/reports/final_disease_class_mapping.csv`.
+
+services:
+  - type: web
+    name: agriclaim-ai-backend
+    runtime: python
+    plan: standard # 2 GB RAM, 1 CPU (512 MB Free/Starter tiers will OOM loading 3 PyTorch models)
+    region: oregon
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: cd backend && uvicorn app.main:app --host 0.0.0.0 --port $PORT --workers 1
+    healthCheckPath: /api/assessment/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.8"
+      - key: AGRICLAIM_DEVICE
+        value: cpu
+      - key: CORS_ORIGINS
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_ANON_KEY
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: SUPABASE_STORAGE_BUCKET
+        value: crop-evidence
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: GEMINI_EMBEDDING_MODEL
+        value: gemini-embedding-001
+      - key: GEMINI_EMBEDDING_DIM
+        value: "768"
+      - key: RAG_TOP_K
+        value: "5"
+      - key: RAG_MIN_SIMILARITY
+        value: "0.45"

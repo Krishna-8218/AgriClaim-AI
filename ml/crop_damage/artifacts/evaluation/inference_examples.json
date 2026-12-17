@@ -1,0 +1,409 @@
+[
+  {
+    "true_code": "G",
+    "true_extent": 0.0,
+    "true_crop": "maize",
+    "prediction": {
+      "image_path": "D:\\main\\all_projects\\Resume_Project1\\AgriClaim-AI\\Datasets\\processed\\crop_damage\\test\\G\\101_initial_1_1309_1309.jpg",
+      "predicted_class": "G",
+      "damage_label": "Good (Healthy / No Damage)",
+      "is_damage": false,
+      "confidence": 0.6111,
+      "estimated_extent_pct": 4.58,
+      "rounded_decile_extent_pct": 0,
+      "extent_severity_tier": "none_0",
+      "top_3_predictions": [
+        {
+          "code": "G",
+          "label": "Good (Healthy / No Damage)",
+          "is_damage": false,
+          "confidence": 0.6111
+        },
+        {
+          "code": "PS",
+          "label": "Pest Damage",
+          "is_damage": true,
+          "confidence": 0.2337
+        },
+        {
+          "code": "WD",
+          "label": "Weed Disturbance",
+          "is_damage": true,
+          "confidence": 0.0923
+        }
+      ],
+      "warnings": [],
+      "unsupported_classes_notice": "Model covers 6 primary classes (G, WD, DR, ND, PS, DS). Wind (WN) and Flood (FD) are excluded due to insufficient training samples (n=17, n=3); suspected wind or flood damage requires manual adjuster assessment.",
+      "note": "Classification confidence reflects class probability only, while estimated_extent_pct estimates affected plot area (10% decile scale).",
+      "ordinal_threshold_probabilities": {
+        ">=10%": 0.4358,
+        ">=20%": 0.019,
+        ">=30%": 0.0027,
+        ">=40%": 0.0008,
+        ">=50%": 0.0001,
+        ">=60%": 0.0,
+        ">=70%": 0.0,
+        ">=80%": 0.0,
+        ">=90%": 0.0,
+        ">=100%": 0.0001
+      }
+    }
+  },
+  {
+    "true_code": "WD",
+    "true_extent": 10.0,
+    "true_crop": "maize",
+    "prediction": {
+      "image_path": "D:\\main\\all_projects\\Resume_Project1\\AgriClaim-AI\\Datasets\\processed\\crop_damage\\test\\WD\\10_repeat_2_1294_1190_894.jpg",
+      "predicted_class": "WD",
+      "damage_label": "Weed Disturbance",
+      "is_damage": true,
+      "confidence": 0.9724,
+      "estimated_extent_pct": 19.24,
+      "rounded_decile_extent_pct": 20,
+      "extent_severity_tier": "low_10_20",
+      "top_3_predictions": [
+        {
+          "code": "WD",
+          "label": "Weed Disturbance",
+          "is_damage": true,
+          "confidence": 0.9724
+        },
+        {
+          "code": "G",
+          "label": "Good (Healthy / No Damage)",
+          "is_damage": false,
+          "confidence": 0.0116
+        },
+        {
+          "code": "DS",
+          "label": "Disease Damage",
+          "is_damage": true,
+          "confidence": 0.0046
+        }
+      ],
+      "warnings": [],
+      "unsupported_classes_notice": "Model covers 6 primary classes (G, WD, DR, ND, PS, DS). Wind (WN) and Flood (FD) are excluded due to insufficient training samples (n=17, n=3); suspected wind or flood damage requires manual adjuster assessment.",
+      "note": "Classification confidence reflects class probability only, while estimated_extent_pct estimates affected plot area (10% decile scale).",
+      "ordinal_threshold_probabilities": {
+        ">=10%": 0.9892,
+        ">=20%": 0.6678,
+        ">=30%": 0.2177,
+        ">=40%": 0.0409,
+        ">=50%": 0.006,
+        ">=60%": 0.002,
+        ">=70%": 0.0004,
+        ">=80%": 0.0001,
+        ">=90%": 0.0,
+        ">=100%": 0.0
+      }
+    }
+  },
+  {
+    "true_code": "DR",
+    "true_extent": 10.0,
+    "true_crop": "maize",
+    "prediction": {
+      "image_path": "D:\\main\\all_projects\\Resume_Project1\\AgriClaim-AI\\Datasets\\processed\\crop_damage\\test\\DR\\101_repeat_2_1309_5365_3739.jpg",
+      "predicted_class": "ND",
+      "damage_label": "Nutrient Deficient",
+      "is_damage": true,
+      "confidence": 0.3705,
+      "estimated_extent_pct": 21.88,
+      "rounded_decile_extent_pct": 20,
+      "extent_severity_tier": "low_10_20",
+      "top_3_predictions": [
+        {
+          "code": "ND",
+          "label": "Nutrient Deficient",
+          "is_damage": true,
+          "confidence": 0.3705
+        },
+        {
+          "code": "DS",
+          "label": "Disease Damage",
+          "is_damage": true,
+          "confidence": 0.1994
+        },
+        {
+          "code": "PS",
+          "label": "Pest Damage",
+          "is_damage": true,
+          "confidence": 0.1455
+        }
+      ],
+      "warnings": [
+        "Low classification confidence (0.370 < 0.55); image may reflect an unsupported/rare damage class (such as Wind [WN] or Flood [FD]) or ambiguous field stress. Route to human adjuster review."
+      ],
+      "unsupported_classes_notice": "Model covers 6 primary classes (G, WD, DR, ND, PS, DS). Wind (WN) and Flood (FD) are excluded due to insufficient training samples (n=17, n=3); suspected wind or flood damage requires manual adjuster assessment.",
+      "note": "Classification confidence reflects class probability only, while estimated_extent_pct estimates affected plot area (10% decile scale).",
+      "ordinal_threshold_probabilities": {
+        ">=10%": 0.9685,
+        ">=20%": 0.7396,
+        ">=30%": 0.2806,
+        ">=40%": 0.1108,
+        ">=50%": 0.06,
+        ">=60%": 0.0206,
+        ">=70%": 0.0033,
+        ">=80%": 0.0025,
+        ">=90%": 0.0013,
+        ">=100%": 0.0006
+      }
+    }
+  },
+  {
+    "true_code": "ND",
+    "true_extent": 10.0,
+    "true_crop": "maize",
+    "prediction": {
+      "image_path": "D:\\main\\all_projects\\Resume_Project1\\AgriClaim-AI\\Datasets\\processed\\crop_damage\\test\\ND\\126_repeat_2_2248_3568_2317.jpg",
+      "predicted_class": "DR",
+      "damage_label": "Drought Stress",
+      "is_damage": true,
+      "confidence": 0.9848,
+      "estimated_extent_pct": 33.92,
+      "rounded_decile_extent_pct": 30,
+      "extent_severity_tier": "moderate_30_50",
+      "top_3_predictions": [
+        {
+          "code": "DR",
+          "label": "Drought Stress",
+          "is_damage": true,
+          "confidence": 0.9848
+        },
+        {
+          "code": "G",
+          "label": "Good (Healthy / No Damage)",
+          "is_damage": false,
+          "confidence": 0.0042
+        },
+        {
+          "code": "DS",
+          "label": "Disease Damage",
+          "is_damage": true,
+          "confidence": 0.0031
+        }
+      ],
+      "warnings": [],
+      "unsupported_classes_notice": "Model covers 6 primary classes (G, WD, DR, ND, PS, DS). Wind (WN) and Flood (FD) are excluded due to insufficient training samples (n=17, n=3); suspected wind or flood damage requires manual adjuster assessment.",
+      "note": "Classification confidence reflects class probability only, while estimated_extent_pct estimates affected plot area (10% decile scale).",
+      "ordinal_threshold_probabilities": {
+        ">=10%": 0.9939,
+        ">=20%": 0.9381,
+        ">=30%": 0.7501,
+        ">=40%": 0.4552,
+        ">=50%": 0.1878,
+        ">=60%": 0.0538,
+        ">=70%": 0.0071,
+        ">=80%": 0.0044,
+        ">=90%": 0.0013,
+        ">=100%": 0.0
+      }
+    }
+  },
+  {
+    "true_code": "PS",
+    "true_extent": 10.0,
+    "true_crop": "maize",
+    "prediction": {
+      "image_path": "D:\\main\\all_projects\\Resume_Project1\\AgriClaim-AI\\Datasets\\processed\\crop_damage\\test\\PS\\10_repeat_2_1294_2726_1708.jpg",
+      "predicted_class": "G",
+      "damage_label": "Good (Healthy / No Damage)",
+      "is_damage": false,
+      "confidence": 0.4813,
+      "estimated_extent_pct": 5.94,
+      "rounded_decile_extent_pct": 10,
+      "extent_severity_tier": "low_10_20",
+      "top_3_predictions": [
+        {
+          "code": "G",
+          "label": "Good (Healthy / No Damage)",
+          "is_damage": false,
+          "confidence": 0.4813
+        },
+        {
+          "code": "WD",
+          "label": "Weed Disturbance",
+          "is_damage": true,
+          "confidence": 0.4668
+        },
+        {
+          "code": "PS",
+          "label": "Pest Damage",
+          "is_damage": true,
+          "confidence": 0.0141
+        }
+      ],
+      "warnings": [
+        "Low classification confidence (0.481 < 0.55); image may reflect an unsupported/rare damage class (such as Wind [WN] or Flood [FD]) or ambiguous field stress. Route to human adjuster review."
+      ],
+      "unsupported_classes_notice": "Model covers 6 primary classes (G, WD, DR, ND, PS, DS). Wind (WN) and Flood (FD) are excluded due to insufficient training samples (n=17, n=3); suspected wind or flood damage requires manual adjuster assessment.",
+      "note": "Classification confidence reflects class probability only, while estimated_extent_pct estimates affected plot area (10% decile scale).",
+      "ordinal_threshold_probabilities": {
+        ">=10%": 0.4031,
+        ">=20%": 0.1599,
+        ">=30%": 0.0254,
+        ">=40%": 0.0053,
+        ">=50%": 0.0005,
+        ">=60%": 0.0001,
+        ">=70%": 0.0,
+        ">=80%": 0.0,
+        ">=90%": 0.0,
+        ">=100%": 0.0
+      }
+    }
+  },
+  {
+    "true_code": "DS",
+    "true_extent": 20.0,
+    "true_crop": "maize",
+    "prediction": {
+      "image_path": "D:\\main\\all_projects\\Resume_Project1\\AgriClaim-AI\\Datasets\\processed\\crop_damage\\test\\DS\\199_repeat_2_1050_4945_3322.jpg",
+      "predicted_class": "G",
+      "damage_label": "Good (Healthy / No Damage)",
+      "is_damage": false,
+      "confidence": 0.5618,
+      "estimated_extent_pct": 5.29,
+      "rounded_decile_extent_pct": 10,
+      "extent_severity_tier": "low_10_20",
+      "top_3_predictions": [
+        {
+          "code": "G",
+          "label": "Good (Healthy / No Damage)",
+          "is_damage": false,
+          "confidence": 0.5618
+        },
+        {
+          "code": "DR",
+          "label": "Drought Stress",
+          "is_damage": true,
+          "confidence": 0.2311
+        },
+        {
+          "code": "WD",
+          "label": "Weed Disturbance",
+          "is_damage": true,
+          "confidence": 0.1206
+        }
+      ],
+      "warnings": [],
+      "unsupported_classes_notice": "Model covers 6 primary classes (G, WD, DR, ND, PS, DS). Wind (WN) and Flood (FD) are excluded due to insufficient training samples (n=17, n=3); suspected wind or flood damage requires manual adjuster assessment.",
+      "note": "Classification confidence reflects class probability only, while estimated_extent_pct estimates affected plot area (10% decile scale).",
+      "ordinal_threshold_probabilities": {
+        ">=10%": 0.4914,
+        ">=20%": 0.0349,
+        ">=30%": 0.002,
+        ">=40%": 0.0004,
+        ">=50%": 0.0002,
+        ">=60%": 0.0,
+        ">=70%": 0.0,
+        ">=80%": 0.0,
+        ">=90%": 0.0,
+        ">=100%": 0.0
+      }
+    }
+  },
+  {
+    "true_code": "WN",
+    "true_extent": 20.0,
+    "true_crop": "maize",
+    "prediction": {
+      "image_path": "D:\\main\\all_projects\\Resume_Project1\\AgriClaim-AI\\Datasets\\processed\\crop_damage\\test\\WN\\L354F03913C01S09853Rp22354.jpg",
+      "predicted_class": "WD",
+      "damage_label": "Weed Disturbance",
+      "is_damage": true,
+      "confidence": 0.9808,
+      "estimated_extent_pct": 24.1,
+      "rounded_decile_extent_pct": 20,
+      "extent_severity_tier": "low_10_20",
+      "top_3_predictions": [
+        {
+          "code": "WD",
+          "label": "Weed Disturbance",
+          "is_damage": true,
+          "confidence": 0.9808
+        },
+        {
+          "code": "G",
+          "label": "Good (Healthy / No Damage)",
+          "is_damage": false,
+          "confidence": 0.0076
+        },
+        {
+          "code": "DS",
+          "label": "Disease Damage",
+          "is_damage": true,
+          "confidence": 0.004
+        }
+      ],
+      "warnings": [],
+      "unsupported_classes_notice": "Model covers 6 primary classes (G, WD, DR, ND, PS, DS). Wind (WN) and Flood (FD) are excluded due to insufficient training samples (n=17, n=3); suspected wind or flood damage requires manual adjuster assessment.",
+      "note": "Classification confidence reflects class probability only, while estimated_extent_pct estimates affected plot area (10% decile scale).",
+      "ordinal_threshold_probabilities": {
+        ">=10%": 0.9883,
+        ">=20%": 0.7657,
+        ">=30%": 0.3855,
+        ">=40%": 0.1813,
+        ">=50%": 0.0648,
+        ">=60%": 0.0181,
+        ">=70%": 0.0053,
+        ">=80%": 0.0009,
+        ">=90%": 0.0003,
+        ">=100%": 0.0001
+      }
+    }
+  },
+  {
+    "true_code": "FD (rare excluded, n=3 train-only)",
+    "true_extent": 20.0,
+    "true_crop": "maize",
+    "prediction": {
+      "image_path": "D:\\main\\all_projects\\Resume_Project1\\AgriClaim-AI\\Datasets\\processed\\crop_damage\\train\\FD\\L1155F04249C01S07812Rp18595.jpg",
+      "predicted_class": "G",
+      "damage_label": "Good (Healthy / No Damage)",
+      "is_damage": false,
+      "confidence": 0.3045,
+      "estimated_extent_pct": 35.04,
+      "rounded_decile_extent_pct": 40,
+      "extent_severity_tier": "moderate_30_50",
+      "top_3_predictions": [
+        {
+          "code": "G",
+          "label": "Good (Healthy / No Damage)",
+          "is_damage": false,
+          "confidence": 0.3045
+        },
+        {
+          "code": "DR",
+          "label": "Drought Stress",
+          "is_damage": true,
+          "confidence": 0.3024
+        },
+        {
+          "code": "WD",
+          "label": "Weed Disturbance",
+          "is_damage": true,
+          "confidence": 0.2291
+        }
+      ],
+      "warnings": [
+        "Low classification confidence (0.304 < 0.55); image may reflect an unsupported/rare damage class (such as Wind [WN] or Flood [FD]) or ambiguous field stress. Route to human adjuster review.",
+        "Healthy ('G') predicted alongside elevated extent estimate (35.0%); inspect image for early/subtle damage."
+      ],
+      "unsupported_classes_notice": "Model covers 6 primary classes (G, WD, DR, ND, PS, DS). Wind (WN) and Flood (FD) are excluded due to insufficient training samples (n=17, n=3); suspected wind or flood damage requires manual adjuster assessment.",
+      "note": "Classification confidence reflects class probability only, while estimated_extent_pct estimates affected plot area (10% decile scale).",
+      "ordinal_threshold_probabilities": {
+        ">=10%": 0.9144,
+        ">=20%": 0.907,
+        ">=30%": 0.7833,
+        ">=40%": 0.6448,
+        ">=50%": 0.2002,
+        ">=60%": 0.0479,
+        ">=70%": 0.0043,
+        ">=80%": 0.0013,
+        ">=90%": 0.0006,
+        ">=100%": 0.0001
+      }
+    }
+  }
+]

@@ -1,0 +1,7 @@
+class_code,meaning,support,precision,recall,f1_score,extent_mae,extent_rmse,extent_within_10_pct_acc
+G,Good (Healthy / No Damage),1348,0.7201,0.7196,0.7199,5.442,10.115,0.8064
+WD,Weed Disturbance,1189,0.6976,0.714,0.7057,10.897,14.273,0.5963
+DR,Drought Stress,592,0.7416,0.7416,0.7416,14.845,19.659,0.4645
+ND,Nutrient Deficient,55,0.2037,0.2,0.2018,15.157,19.045,0.3818
+PS,Pest Damage,28,0.125,0.0714,0.0909,8.886,10.219,0.7143
+DS,Disease Damage,25,0.0909,0.04,0.0556,9.446,11.64,0.64

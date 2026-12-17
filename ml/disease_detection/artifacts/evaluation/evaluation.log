@@ -1,0 +1,2 @@
+2026-12-16 14:26:40,519 [INFO] Evaluating checkpoint D:\main\all_projects\Resume_Project1\AgriClaim-AI\ml\disease_detection\artifacts\checkpoints\best_model.pt (image_size=256) on device=cuda
+2026-12-16 14:30:38,917 [INFO] Saved evaluation report to D:\main\all_projects\Resume_Project1\AgriClaim-AI\ml\disease_detection\artifacts\evaluation\evaluation_report.json

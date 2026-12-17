@@ -1,0 +1,268 @@
+[
+  {
+    "case": "1. Unseen PlantVillage Test (tomato__late_blight, no crop_name)",
+    "result": {
+      "image_path": "D:\\main\\all_projects\\Resume_Project1\\AgriClaim-AI\\Datasets\\processed\\crop_disease\\plantvillage_color\\test\\tomato_late_blight\\00355ec2-f12c-4015-b8f9-94354f69ce22___RS_Late.B 5311.jpg",
+      "predicted_crop": "tomato",
+      "predicted_crop_confidence": 0.9354,
+      "declared_crop": null,
+      "conditioning_crop_used": "tomato",
+      "crop_disagreement": false,
+      "predicted_condition": "tomato__late_blight",
+      "confidence": 0.9823,
+      "category": "disease",
+      "pathogen_or_agent": "Phytophthora infestans (oomycete)",
+      "top_3_predictions": [
+        {
+          "condition": "tomato__late_blight",
+          "category": "disease",
+          "pathogen_or_agent": "Phytophthora infestans (oomycete)",
+          "confidence": 0.9823
+        },
+        {
+          "condition": "tomato__leaf_mold",
+          "category": "disease",
+          "pathogen_or_agent": "Passalora fulva / Cladosporium fulvum (fungus)",
+          "confidence": 0.0101
+        },
+        {
+          "condition": "tomato__healthy",
+          "category": "healthy",
+          "pathogen_or_agent": "nan",
+          "confidence": 0.0013
+        }
+      ],
+      "warnings": [],
+      "note": "Confidence reflects model classification probability only, not disease severity."
+    }
+  },
+  {
+    "case": "2. Unseen PlantDoc Test (potato__early_blight, crop_name='potato')",
+    "result": {
+      "image_path": "D:\\main\\all_projects\\Resume_Project1\\AgriClaim-AI\\Datasets\\processed\\crop_disease\\plantdoc\\test\\potato_leaf_early_blight\\00001_1155_3023.jpg",
+      "predicted_crop": "potato",
+      "predicted_crop_confidence": 0.9102,
+      "declared_crop": "potato",
+      "conditioning_crop_used": "potato",
+      "crop_disagreement": false,
+      "predicted_condition": "potato__late_blight",
+      "confidence": 0.6646,
+      "category": "disease",
+      "pathogen_or_agent": "Phytophthora infestans (oomycete)",
+      "top_3_predictions": [
+        {
+          "condition": "potato__late_blight",
+          "category": "disease",
+          "pathogen_or_agent": "Phytophthora infestans (oomycete)",
+          "confidence": 0.6646
+        },
+        {
+          "condition": "potato__early_blight",
+          "category": "disease",
+          "pathogen_or_agent": "Alternaria solani (fungus)",
+          "confidence": 0.3265
+        },
+        {
+          "condition": "potato__healthy",
+          "category": "healthy",
+          "pathogen_or_agent": "nan",
+          "confidence": 0.0088
+        }
+      ],
+      "warnings": [],
+      "note": "Confidence reflects model classification probability only, not disease severity."
+    }
+  },
+  {
+    "case": "3. Unseen Rice&Maize Test (rice__brown_spot, crop_name='rice')",
+    "result": {
+      "image_path": "D:\\main\\all_projects\\Resume_Project1\\AgriClaim-AI\\Datasets\\processed\\crop_disease\\rice_and_maize\\test\\rice__brown_spot\\02_Brown_spot_018_0449.jpg",
+      "predicted_crop": "rice",
+      "predicted_crop_confidence": 0.9083,
+      "declared_crop": "rice",
+      "conditioning_crop_used": "rice",
+      "crop_disagreement": false,
+      "predicted_condition": "rice__brown_spot",
+      "confidence": 0.8777,
+      "category": "disease",
+      "pathogen_or_agent": "Bipolaris oryzae (fungus)",
+      "top_3_predictions": [
+        {
+          "condition": "rice__brown_spot",
+          "category": "disease",
+          "pathogen_or_agent": "Bipolaris oryzae (fungus)",
+          "confidence": 0.8777
+        },
+        {
+          "condition": "rice__pest_leaf_folder",
+          "category": "insect_pest",
+          "pathogen_or_agent": "Cnaphalocrocis medinalis (insect pest)",
+          "confidence": 0.0897
+        },
+        {
+          "condition": "rice__pest_yellow_stem_borer",
+          "category": "insect_pest",
+          "pathogen_or_agent": "Scirpophaga incertulas (insect pest)",
+          "confidence": 0.0172
+        }
+      ],
+      "warnings": [],
+      "note": "Confidence reflects model classification probability only, not disease severity."
+    }
+  },
+  {
+    "case": "4. Unseen Rice&Maize Test Insect Pest (maize__pest_fall_armyworm, crop_name='corn')",
+    "result": {
+      "image_path": "D:\\main\\all_projects\\Resume_Project1\\AgriClaim-AI\\Datasets\\processed\\crop_disease\\rice_and_maize\\test\\maize__pest_fall_armyworm\\Fall_Army_Worm150_0302.jpg",
+      "predicted_crop": "maize",
+      "predicted_crop_confidence": 0.6215,
+      "declared_crop": "maize",
+      "conditioning_crop_used": "maize",
+      "crop_disagreement": false,
+      "predicted_condition": "maize__pest_fall_armyworm",
+      "confidence": 0.7233,
+      "category": "insect_pest",
+      "pathogen_or_agent": "Spodoptera frugiperda (insect larva)",
+      "top_3_predictions": [
+        {
+          "condition": "maize__pest_fall_armyworm",
+          "category": "insect_pest",
+          "pathogen_or_agent": "Spodoptera frugiperda (insect larva)",
+          "confidence": 0.7233
+        },
+        {
+          "condition": "maize__northern_leaf_blight",
+          "category": "disease",
+          "pathogen_or_agent": "Exserohilum turcicum (fungus)",
+          "confidence": 0.1155
+        },
+        {
+          "condition": "maize__pest_aphid",
+          "category": "insect_pest",
+          "pathogen_or_agent": "Rhopalosiphum maidis / aphids (insect pest)",
+          "confidence": 0.0491
+        }
+      ],
+      "warnings": [],
+      "note": "Confidence reflects model classification probability only, not disease severity."
+    }
+  },
+  {
+    "case": "5. Real-World EotG Maize (damage='G', crop_name='maize')",
+    "result": {
+      "image_path": "D:\\main\\all_projects\\Resume_Project1\\AgriClaim-AI\\Datasets\\processed\\crop_damage\\test\\G\\101_initial_1_1309_1309.jpg",
+      "predicted_crop": "maize",
+      "predicted_crop_confidence": 0.4136,
+      "declared_crop": "maize",
+      "conditioning_crop_used": "maize",
+      "crop_disagreement": false,
+      "predicted_condition": "maize__healthy",
+      "confidence": 0.4161,
+      "category": "healthy",
+      "pathogen_or_agent": "nan",
+      "top_3_predictions": [
+        {
+          "condition": "maize__healthy",
+          "category": "healthy",
+          "pathogen_or_agent": "nan",
+          "confidence": 0.4161
+        },
+        {
+          "condition": "maize__sorghum_downy_mildew",
+          "category": "disease",
+          "pathogen_or_agent": "Peronosclerospora sorghi (oomycete)",
+          "confidence": 0.3834
+        },
+        {
+          "condition": "maize__pest_faw_symptoms",
+          "category": "insect_pest",
+          "pathogen_or_agent": "Spodoptera frugiperda (foliar feeding damage)",
+          "confidence": 0.0729
+        }
+      ],
+      "warnings": [
+        "Low prediction confidence (0.416 < 0.55); image may be out-of-distribution, blurry, or an unsupported condition."
+      ],
+      "note": "Confidence reflects model classification probability only, not disease severity."
+    }
+  },
+  {
+    "case": "6. Crop Disagreement Test (tomato__late_blight image, declared crop_name='rice')",
+    "result": {
+      "image_path": "D:\\main\\all_projects\\Resume_Project1\\AgriClaim-AI\\Datasets\\processed\\crop_disease\\plantvillage_color\\test\\tomato_late_blight\\00355ec2-f12c-4015-b8f9-94354f69ce22___RS_Late.B 5311.jpg",
+      "predicted_crop": "tomato",
+      "predicted_crop_confidence": 0.9354,
+      "declared_crop": "rice",
+      "conditioning_crop_used": "rice",
+      "crop_disagreement": true,
+      "predicted_condition": "rice__pest_rice_skipper",
+      "confidence": 0.402,
+      "category": "insect_pest",
+      "pathogen_or_agent": "Pelopidas mathias / Parnara guttata (insect pest)",
+      "top_3_predictions": [
+        {
+          "condition": "rice__pest_rice_skipper",
+          "category": "insect_pest",
+          "pathogen_or_agent": "Pelopidas mathias / Parnara guttata (insect pest)",
+          "confidence": 0.402
+        },
+        {
+          "condition": "rice__false_smut",
+          "category": "disease",
+          "pathogen_or_agent": "Ustilaginoidea virens (fungus)",
+          "confidence": 0.2377
+        },
+        {
+          "condition": "rice__leaf_sheath_blight",
+          "category": "disease",
+          "pathogen_or_agent": "Rhizoctonia solani (fungus)",
+          "confidence": 0.1032
+        }
+      ],
+      "warnings": [
+        "Crop disagreement: farmer declared 'rice' (used to constrain conditions), but image resembles 'tomato' (confidence=0.935).",
+        "Low prediction confidence (0.402 < 0.55); image may be out-of-distribution, blurry, or an unsupported condition."
+      ],
+      "note": "Confidence reflects model classification probability only, not disease severity."
+    }
+  },
+  {
+    "case": "7. Unsupported Crop Test (rice__brown_spot image, declared crop_name='wheat')",
+    "result": {
+      "image_path": "D:\\main\\all_projects\\Resume_Project1\\AgriClaim-AI\\Datasets\\processed\\crop_disease\\rice_and_maize\\test\\rice__brown_spot\\02_Brown_spot_018_0449.jpg",
+      "predicted_crop": "rice",
+      "predicted_crop_confidence": 0.9083,
+      "declared_crop": "wheat",
+      "conditioning_crop_used": "rice",
+      "crop_disagreement": false,
+      "predicted_condition": "rice__brown_spot",
+      "confidence": 0.8777,
+      "category": "disease",
+      "pathogen_or_agent": "Bipolaris oryzae (fungus)",
+      "top_3_predictions": [
+        {
+          "condition": "rice__brown_spot",
+          "category": "disease",
+          "pathogen_or_agent": "Bipolaris oryzae (fungus)",
+          "confidence": 0.8777
+        },
+        {
+          "condition": "rice__pest_leaf_folder",
+          "category": "insect_pest",
+          "pathogen_or_agent": "Cnaphalocrocis medinalis (insect pest)",
+          "confidence": 0.0897
+        },
+        {
+          "condition": "rice__pest_yellow_stem_borer",
+          "category": "insect_pest",
+          "pathogen_or_agent": "Scirpophaga incertulas (insect pest)",
+          "confidence": 0.0172
+        }
+      ],
+      "warnings": [
+        "Declared crop 'wheat' is outside the 15 supported crops ['apple', 'bell_pepper', 'blueberry', 'cherry', 'grape', 'maize', 'orange', 'peach', 'potato', 'raspberry', 'rice', 'soybean', 'squash', 'strawberry', 'tomato']; falling back to vision-predicted crop."
+      ],
+      "note": "Confidence reflects model classification probability only, not disease severity."
+    }
+  }
+]

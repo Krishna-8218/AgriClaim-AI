@@ -1,0 +1,591 @@
+[
+  {
+    "case": "maize_sowing_good",
+    "true_crop": "maize",
+    "true_growth_stage": "S",
+    "true_damage": "G",
+    "true_extent": 0.0,
+    "prediction": {
+      "image_path": "D:\\main\\all_projects\\Resume_Project1\\AgriClaim-AI\\Datasets\\processed\\crop_damage\\test\\G\\76_initial_1_1379_1379.jpg",
+      "growth_stage": {
+        "predicted_code": "S",
+        "label": "Sowing",
+        "confidence": 0.9836,
+        "top_3_stages": [
+          {
+            "code": "S",
+            "label": "Sowing",
+            "confidence": 0.9836
+          },
+          {
+            "code": "V",
+            "label": "Vegetative",
+            "confidence": 0.0137
+          },
+          {
+            "code": "M",
+            "label": "Maturity",
+            "confidence": 0.0014
+          }
+        ]
+      },
+      "drought": {
+        "predicted_drought": false,
+        "probability": 0.0,
+        "severity_applicable": false,
+        "estimated_drought_extent_pct": null,
+        "rounded_decile_extent_pct": null,
+        "severity_tier": null,
+        "ordinal_threshold_probabilities": null
+      },
+      "disturbances": {
+        "predicted_flags": [
+          "Weed Disturbance"
+        ],
+        "scores": {
+          "is_good_condition": 0.2484,
+          "is_weed_disturbance": 0.8755,
+          "is_drought_disturbance": 0.0001,
+          "is_nutrient_deficient": 0.0001
+        },
+        "details": [
+          {
+            "target": "is_good_condition",
+            "label": "None / Good Condition",
+            "predicted": false,
+            "confidence": 0.2484
+          },
+          {
+            "target": "is_weed_disturbance",
+            "label": "Weed Disturbance",
+            "predicted": true,
+            "confidence": 0.8755
+          },
+          {
+            "target": "is_drought_disturbance",
+            "label": "Drought Disturbance",
+            "predicted": false,
+            "confidence": 0.0001
+          },
+          {
+            "target": "is_nutrient_deficient",
+            "label": "Nutrient Deficit",
+            "predicted": false,
+            "confidence": 0.0001
+          }
+        ],
+        "all_four_negative_other_pattern": false
+      },
+      "warnings": [],
+      "unsupported_domain_notice": "Model C was trained exclusively on Eyes on the Ground (Kenya, 2020-2021) where 97.07% of images are maize; non-maize crops (sorghum/green gram/soybean/unseen crops) and out-of-region scenes carry higher uncertainty."
+    }
+  },
+  {
+    "case": "maize_vegetative_weed",
+    "true_crop": "maize",
+    "true_growth_stage": "V",
+    "true_damage": "WD",
+    "true_extent": 10.0,
+    "prediction": {
+      "image_path": "D:\\main\\all_projects\\Resume_Project1\\AgriClaim-AI\\Datasets\\processed\\crop_damage\\test\\WD\\10_repeat_2_1294_1190_894.jpg",
+      "growth_stage": {
+        "predicted_code": "V",
+        "label": "Vegetative",
+        "confidence": 0.9537,
+        "top_3_stages": [
+          {
+            "code": "V",
+            "label": "Vegetative",
+            "confidence": 0.9537
+          },
+          {
+            "code": "S",
+            "label": "Sowing",
+            "confidence": 0.0244
+          },
+          {
+            "code": "F",
+            "label": "Flowering",
+            "confidence": 0.0119
+          }
+        ]
+      },
+      "drought": {
+        "predicted_drought": false,
+        "probability": 0.0,
+        "severity_applicable": false,
+        "estimated_drought_extent_pct": null,
+        "rounded_decile_extent_pct": null,
+        "severity_tier": null,
+        "ordinal_threshold_probabilities": null
+      },
+      "disturbances": {
+        "predicted_flags": [
+          "Weed Disturbance"
+        ],
+        "scores": {
+          "is_good_condition": 0.2333,
+          "is_weed_disturbance": 0.8719,
+          "is_drought_disturbance": 0.0002,
+          "is_nutrient_deficient": 0.0001
+        },
+        "details": [
+          {
+            "target": "is_good_condition",
+            "label": "None / Good Condition",
+            "predicted": false,
+            "confidence": 0.2333
+          },
+          {
+            "target": "is_weed_disturbance",
+            "label": "Weed Disturbance",
+            "predicted": true,
+            "confidence": 0.8719
+          },
+          {
+            "target": "is_drought_disturbance",
+            "label": "Drought Disturbance",
+            "predicted": false,
+            "confidence": 0.0002
+          },
+          {
+            "target": "is_nutrient_deficient",
+            "label": "Nutrient Deficit",
+            "predicted": false,
+            "confidence": 0.0001
+          }
+        ],
+        "all_four_negative_other_pattern": false
+      },
+      "warnings": [],
+      "unsupported_domain_notice": "Model C was trained exclusively on Eyes on the Ground (Kenya, 2020-2021) where 97.07% of images are maize; non-maize crops (sorghum/green gram/soybean/unseen crops) and out-of-region scenes carry higher uncertainty."
+    }
+  },
+  {
+    "case": "maize_flowering_drought",
+    "true_crop": "maize",
+    "true_growth_stage": "F",
+    "true_damage": "DR",
+    "true_extent": 40.0,
+    "prediction": {
+      "image_path": "D:\\main\\all_projects\\Resume_Project1\\AgriClaim-AI\\Datasets\\processed\\crop_damage\\test\\DR\\10_repeat_2_1292_5210_3565.jpg",
+      "growth_stage": {
+        "predicted_code": "M",
+        "label": "Maturity",
+        "confidence": 0.6522,
+        "top_3_stages": [
+          {
+            "code": "M",
+            "label": "Maturity",
+            "confidence": 0.6522
+          },
+          {
+            "code": "F",
+            "label": "Flowering",
+            "confidence": 0.2551
+          },
+          {
+            "code": "V",
+            "label": "Vegetative",
+            "confidence": 0.0487
+          }
+        ]
+      },
+      "drought": {
+        "predicted_drought": false,
+        "probability": 0.1252,
+        "severity_applicable": false,
+        "estimated_drought_extent_pct": null,
+        "rounded_decile_extent_pct": null,
+        "severity_tier": null,
+        "ordinal_threshold_probabilities": null
+      },
+      "disturbances": {
+        "predicted_flags": [
+          "Weed Disturbance"
+        ],
+        "scores": {
+          "is_good_condition": 0.3133,
+          "is_weed_disturbance": 0.8407,
+          "is_drought_disturbance": 0.1328,
+          "is_nutrient_deficient": 0.0516
+        },
+        "details": [
+          {
+            "target": "is_good_condition",
+            "label": "None / Good Condition",
+            "predicted": false,
+            "confidence": 0.3133
+          },
+          {
+            "target": "is_weed_disturbance",
+            "label": "Weed Disturbance",
+            "predicted": true,
+            "confidence": 0.8407
+          },
+          {
+            "target": "is_drought_disturbance",
+            "label": "Drought Disturbance",
+            "predicted": false,
+            "confidence": 0.1328
+          },
+          {
+            "target": "is_nutrient_deficient",
+            "label": "Nutrient Deficit",
+            "predicted": false,
+            "confidence": 0.0516
+          }
+        ],
+        "all_four_negative_other_pattern": false
+      },
+      "warnings": [],
+      "unsupported_domain_notice": "Model C was trained exclusively on Eyes on the Ground (Kenya, 2020-2021) where 97.07% of images are maize; non-maize crops (sorghum/green gram/soybean/unseen crops) and out-of-region scenes carry higher uncertainty."
+    }
+  },
+  {
+    "case": "maize_maturity_drought_high",
+    "true_crop": "maize",
+    "true_growth_stage": "M",
+    "true_damage": "DR",
+    "true_extent": 60.0,
+    "prediction": {
+      "image_path": "D:\\main\\all_projects\\Resume_Project1\\AgriClaim-AI\\Datasets\\processed\\crop_damage\\test\\DR\\10_repeat_2_1292_6047_4409.jpg",
+      "growth_stage": {
+        "predicted_code": "M",
+        "label": "Maturity",
+        "confidence": 0.9677,
+        "top_3_stages": [
+          {
+            "code": "M",
+            "label": "Maturity",
+            "confidence": 0.9677
+          },
+          {
+            "code": "S",
+            "label": "Sowing",
+            "confidence": 0.0192
+          },
+          {
+            "code": "V",
+            "label": "Vegetative",
+            "confidence": 0.0097
+          }
+        ]
+      },
+      "drought": {
+        "predicted_drought": true,
+        "probability": 0.9961,
+        "severity_applicable": true,
+        "estimated_drought_extent_pct": 48.7,
+        "rounded_decile_extent_pct": 50,
+        "severity_tier": "moderate_30_50",
+        "ordinal_threshold_probabilities": {
+          ">=10%": 0.9998,
+          ">=20%": 0.9892,
+          ">=30%": 0.9053,
+          ">=40%": 0.7693,
+          ">=50%": 0.6492,
+          ">=60%": 0.3426,
+          ">=70%": 0.0929,
+          ">=80%": 0.0874,
+          ">=90%": 0.0339,
+          ">=100%": 0.0004
+        }
+      },
+      "disturbances": {
+        "predicted_flags": [
+          "Drought Disturbance"
+        ],
+        "scores": {
+          "is_good_condition": 0.0009,
+          "is_weed_disturbance": 0.0587,
+          "is_drought_disturbance": 0.9939,
+          "is_nutrient_deficient": 0.0226
+        },
+        "details": [
+          {
+            "target": "is_good_condition",
+            "label": "None / Good Condition",
+            "predicted": false,
+            "confidence": 0.0009
+          },
+          {
+            "target": "is_weed_disturbance",
+            "label": "Weed Disturbance",
+            "predicted": false,
+            "confidence": 0.0587
+          },
+          {
+            "target": "is_drought_disturbance",
+            "label": "Drought Disturbance",
+            "predicted": true,
+            "confidence": 0.9939
+          },
+          {
+            "target": "is_nutrient_deficient",
+            "label": "Nutrient Deficit",
+            "predicted": false,
+            "confidence": 0.0226
+          }
+        ],
+        "all_four_negative_other_pattern": false
+      },
+      "warnings": [],
+      "unsupported_domain_notice": "Model C was trained exclusively on Eyes on the Ground (Kenya, 2020-2021) where 97.07% of images are maize; non-maize crops (sorghum/green gram/soybean/unseen crops) and out-of-region scenes carry higher uncertainty."
+    }
+  },
+  {
+    "case": "maize_nutrient_def",
+    "true_crop": "maize",
+    "true_growth_stage": "M",
+    "true_damage": "ND",
+    "true_extent": 10.0,
+    "prediction": {
+      "image_path": "D:\\main\\all_projects\\Resume_Project1\\AgriClaim-AI\\Datasets\\processed\\crop_damage\\test\\ND\\126_repeat_2_2248_3568_2317.jpg",
+      "growth_stage": {
+        "predicted_code": "M",
+        "label": "Maturity",
+        "confidence": 0.8773,
+        "top_3_stages": [
+          {
+            "code": "M",
+            "label": "Maturity",
+            "confidence": 0.8773
+          },
+          {
+            "code": "F",
+            "label": "Flowering",
+            "confidence": 0.0681
+          },
+          {
+            "code": "S",
+            "label": "Sowing",
+            "confidence": 0.0383
+          }
+        ]
+      },
+      "drought": {
+        "predicted_drought": true,
+        "probability": 0.9983,
+        "severity_applicable": true,
+        "estimated_drought_extent_pct": 28.69,
+        "rounded_decile_extent_pct": 30,
+        "severity_tier": "moderate_30_50",
+        "ordinal_threshold_probabilities": {
+          ">=10%": 1.0,
+          ">=20%": 0.9402,
+          ">=30%": 0.7204,
+          ">=40%": 0.1513,
+          ">=50%": 0.0515,
+          ">=60%": 0.0045,
+          ">=70%": 0.0006,
+          ">=80%": 0.0002,
+          ">=90%": 0.0,
+          ">=100%": 0.0
+        }
+      },
+      "disturbances": {
+        "predicted_flags": [
+          "Drought Disturbance"
+        ],
+        "scores": {
+          "is_good_condition": 0.0036,
+          "is_weed_disturbance": 0.0074,
+          "is_drought_disturbance": 0.9984,
+          "is_nutrient_deficient": 0.0034
+        },
+        "details": [
+          {
+            "target": "is_good_condition",
+            "label": "None / Good Condition",
+            "predicted": false,
+            "confidence": 0.0036
+          },
+          {
+            "target": "is_weed_disturbance",
+            "label": "Weed Disturbance",
+            "predicted": false,
+            "confidence": 0.0074
+          },
+          {
+            "target": "is_drought_disturbance",
+            "label": "Drought Disturbance",
+            "predicted": true,
+            "confidence": 0.9984
+          },
+          {
+            "target": "is_nutrient_deficient",
+            "label": "Nutrient Deficit",
+            "predicted": false,
+            "confidence": 0.0034
+          }
+        ],
+        "all_four_negative_other_pattern": false
+      },
+      "warnings": [],
+      "unsupported_domain_notice": "Model C was trained exclusively on Eyes on the Ground (Kenya, 2020-2021) where 97.07% of images are maize; non-maize crops (sorghum/green gram/soybean/unseen crops) and out-of-region scenes carry higher uncertainty."
+    }
+  },
+  {
+    "case": "non_maize_sorghum",
+    "true_crop": "sorghum",
+    "true_growth_stage": "S",
+    "true_damage": "G",
+    "true_extent": 0.0,
+    "prediction": {
+      "image_path": "D:\\main\\all_projects\\Resume_Project1\\AgriClaim-AI\\Datasets\\processed\\crop_damage\\test\\G\\L1116F03178C02S09052Rp15889.jpg",
+      "growth_stage": {
+        "predicted_code": "S",
+        "label": "Sowing",
+        "confidence": 0.7543,
+        "top_3_stages": [
+          {
+            "code": "S",
+            "label": "Sowing",
+            "confidence": 0.7543
+          },
+          {
+            "code": "V",
+            "label": "Vegetative",
+            "confidence": 0.226
+          },
+          {
+            "code": "M",
+            "label": "Maturity",
+            "confidence": 0.0117
+          }
+        ]
+      },
+      "drought": {
+        "predicted_drought": false,
+        "probability": 0.0,
+        "severity_applicable": false,
+        "estimated_drought_extent_pct": null,
+        "rounded_decile_extent_pct": null,
+        "severity_tier": null,
+        "ordinal_threshold_probabilities": null
+      },
+      "disturbances": {
+        "predicted_flags": [
+          "Weed Disturbance"
+        ],
+        "scores": {
+          "is_good_condition": 0.1523,
+          "is_weed_disturbance": 0.9392,
+          "is_drought_disturbance": 0.0001,
+          "is_nutrient_deficient": 0.0001
+        },
+        "details": [
+          {
+            "target": "is_good_condition",
+            "label": "None / Good Condition",
+            "predicted": false,
+            "confidence": 0.1523
+          },
+          {
+            "target": "is_weed_disturbance",
+            "label": "Weed Disturbance",
+            "predicted": true,
+            "confidence": 0.9392
+          },
+          {
+            "target": "is_drought_disturbance",
+            "label": "Drought Disturbance",
+            "predicted": false,
+            "confidence": 0.0001
+          },
+          {
+            "target": "is_nutrient_deficient",
+            "label": "Nutrient Deficit",
+            "predicted": false,
+            "confidence": 0.0001
+          }
+        ],
+        "all_four_negative_other_pattern": false
+      },
+      "warnings": [],
+      "unsupported_domain_notice": "Model C was trained exclusively on Eyes on the Ground (Kenya, 2020-2021) where 97.07% of images are maize; non-maize crops (sorghum/green gram/soybean/unseen crops) and out-of-region scenes carry higher uncertainty."
+    }
+  },
+  {
+    "case": "non_maize_green_gram",
+    "true_crop": "green gram",
+    "true_growth_stage": "F",
+    "true_damage": "WD",
+    "true_extent": 30.0,
+    "prediction": {
+      "image_path": "D:\\main\\all_projects\\Resume_Project1\\AgriClaim-AI\\Datasets\\processed\\crop_damage\\test\\WD\\L134F00753C03S09768Rp23945.jpg",
+      "growth_stage": {
+        "predicted_code": "F",
+        "label": "Flowering",
+        "confidence": 0.7518,
+        "top_3_stages": [
+          {
+            "code": "F",
+            "label": "Flowering",
+            "confidence": 0.7518
+          },
+          {
+            "code": "V",
+            "label": "Vegetative",
+            "confidence": 0.1911
+          },
+          {
+            "code": "S",
+            "label": "Sowing",
+            "confidence": 0.0323
+          }
+        ]
+      },
+      "drought": {
+        "predicted_drought": false,
+        "probability": 0.2737,
+        "severity_applicable": false,
+        "estimated_drought_extent_pct": null,
+        "rounded_decile_extent_pct": null,
+        "severity_tier": null,
+        "ordinal_threshold_probabilities": null
+      },
+      "disturbances": {
+        "predicted_flags": [
+          "Weed Disturbance"
+        ],
+        "scores": {
+          "is_good_condition": 0.0795,
+          "is_weed_disturbance": 0.7068,
+          "is_drought_disturbance": 0.4408,
+          "is_nutrient_deficient": 0.0016
+        },
+        "details": [
+          {
+            "target": "is_good_condition",
+            "label": "None / Good Condition",
+            "predicted": false,
+            "confidence": 0.0795
+          },
+          {
+            "target": "is_weed_disturbance",
+            "label": "Weed Disturbance",
+            "predicted": true,
+            "confidence": 0.7068
+          },
+          {
+            "target": "is_drought_disturbance",
+            "label": "Drought Disturbance",
+            "predicted": false,
+            "confidence": 0.4408
+          },
+          {
+            "target": "is_nutrient_deficient",
+            "label": "Nutrient Deficit",
+            "predicted": false,
+            "confidence": 0.0016
+          }
+        ],
+        "all_four_negative_other_pattern": false
+      },
+      "warnings": [],
+      "unsupported_domain_notice": "Model C was trained exclusively on Eyes on the Ground (Kenya, 2020-2021) where 97.07% of images are maize; non-maize crops (sorghum/green gram/soybean/unseen crops) and out-of-region scenes carry higher uncertainty."
+    }
+  }
+]

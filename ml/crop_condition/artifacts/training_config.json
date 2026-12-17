@@ -1,0 +1,63 @@
+{
+  "agriclaim_root": "D:\\main\\all_projects\\Resume_Project1\\AgriClaim-AI",
+  "original_eotg_dir": "D:\\main\\all_projects\\Resume_Project1\\Datasets\\EotG_data_final\\EotG_data_final_no_git",
+  "image_size": 256,
+  "seed": 42,
+  "growth_stage_classes": [
+    "S",
+    "V",
+    "F",
+    "M"
+  ],
+  "disturbance_targets": [
+    "is_good_condition",
+    "is_weed_disturbance",
+    "is_drought_disturbance",
+    "is_nutrient_deficient"
+  ],
+  "drought_extent_thresholds": [
+    10,
+    20,
+    30,
+    40,
+    50,
+    60,
+    70,
+    80,
+    90,
+    100
+  ],
+  "drought_severity_enabled": true,
+  "allow_ml_proxy_experiment": false,
+  "proxy_safe_splits": [
+    "train",
+    "unassigned_unlabeled_farmer"
+  ],
+  "epochs": 8,
+  "batch_size": 48,
+  "lr": 0.0003,
+  "weight_decay": 0.0001,
+  "num_workers": 2,
+  "use_amp": true,
+  "dropout": 0.3,
+  "growth_loss_weight": 1.0,
+  "drought_loss_weight": 1.0,
+  "drought_severity_loss_weight": 0.5,
+  "disturbance_loss_weight": 1.0,
+  "label_smoothing": 0.05,
+  "sampling_alpha": 0.5,
+  "max_pos_weight": 15.0,
+  "drought_prob_threshold": 0.5,
+  "disturbance_threshold": 0.5,
+  "low_confidence_threshold": 0.55,
+  "crop_condition_dir": "D:\\main\\all_projects\\Resume_Project1\\AgriClaim-AI\\Datasets\\processed\\crop_condition",
+  "manual_dir": "D:\\main\\all_projects\\Resume_Project1\\AgriClaim-AI\\Datasets\\processed\\crop_condition\\manual_ground_truth",
+  "proxy_dir": "D:\\main\\all_projects\\Resume_Project1\\AgriClaim-AI\\Datasets\\processed\\crop_condition\\ml_generated_proxy",
+  "reports_dir": "D:\\main\\all_projects\\Resume_Project1\\AgriClaim-AI\\reports",
+  "artifacts_dir": "D:\\main\\all_projects\\Resume_Project1\\AgriClaim-AI\\ml\\crop_condition\\artifacts",
+  "checkpoints_dir": "D:\\main\\all_projects\\Resume_Project1\\AgriClaim-AI\\ml\\crop_condition\\artifacts\\checkpoints",
+  "eval_dir": "D:\\main\\all_projects\\Resume_Project1\\AgriClaim-AI\\ml\\crop_condition\\artifacts\\evaluation",
+  "audit_json_path": "D:\\main\\all_projects\\Resume_Project1\\AgriClaim-AI\\reports\\model_c_annotation_summary.json",
+  "audit_md_path": "D:\\main\\all_projects\\Resume_Project1\\AgriClaim-AI\\reports\\model_c_dataset_audit.md",
+  "audit_chart_path": "D:\\main\\all_projects\\Resume_Project1\\AgriClaim-AI\\reports\\model_c_class_distribution.png"
+}
