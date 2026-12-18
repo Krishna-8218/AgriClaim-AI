@@ -54,6 +54,56 @@ This guide explains how to deploy **AgriClaim AI** publicly with:
 
 ---
 
+## 2B. Free Backend Deployment ($0/month): Hugging Face Spaces (16 GB RAM)
+
+If you do not want to pay for Render Standard (`2 GB RAM`), **Hugging Face Spaces** offers a **free `CPU basic` Docker tier with `16 GB RAM` and `2 vCPU` (`$0/month`)**, which comfortably holds all three EfficientNet-B0 models (`~865 MB` RSS).
+
+1. Go to [Hugging Face Spaces](https://huggingface.co/new-space), create a new Space:
+   - **Space name**: e.g. `agriclaim-api`
+   - **SDK**: **Docker -> Blank**
+   - **Space hardware**: **CPU basic · 2 vCPU · 16 GB (`FREE`)**
+   - **Visibility**: Public (so Vercel can call the API over HTTPS)
+2. Inside the Space **Files** tab, edit `README.md` (keep the auto-generated YAML header and ensure `app_port: 7860` is set) and create `Dockerfile`:
+   ```dockerfile
+   FROM python:3.12-slim
+
+   RUN apt-get update && apt-get install -y --no-install-recommends git && rm -rf /var/lib/apt/lists/*
+   RUN useradd -m -u 1000 user
+
+   USER user
+   WORKDIR /home/user
+   RUN git clone --depth 1 https://github.com/Krishna-8218/AgriClaim-AI.git app
+
+   WORKDIR /home/user/app/backend
+   RUN pip install --no-cache-dir --user -r requirements.txt
+
+   ENV PATH="/home/user/.local/bin:$PATH" \
+       AGRICLAIM_DEVICE=cpu \
+       PORT=7860
+
+   EXPOSE 7860
+   CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "7860", "--workers", "1"]
+   ```
+   *(Pulling from your public GitHub repo avoids Hugging Face's 10 MB non-LFS Git file limit for `.pt` weights! Whenever you push updates to GitHub later, click **Settings -> Factory rebuild** in your Space to pull the latest code.)*
+3. In your Space **Settings -> Variables and secrets**, add:
+   - **Variables**:
+     - `AGRICLAIM_DEVICE=cpu`
+     - `CORS_ORIGINS=https://your-app.vercel.app`
+     - `SUPABASE_URL=https://<your-ref>.supabase.co`
+     - `SUPABASE_ANON_KEY=<your-supabase-anon-key>`
+     - `SUPABASE_STORAGE_BUCKET=crop-evidence`
+     - `GEMINI_MODEL=gemini-3.5-flash-lite`
+     - `GEMINI_EMBEDDING_MODEL=gemini-embedding-001`
+     - `GEMINI_EMBEDDING_DIM=768`
+   - **Secrets** (never share in frontend):
+     - `SUPABASE_SERVICE_ROLE_KEY=<your-supabase-service-role-key>`
+     - `GEMINI_API_KEY=<your-gemini-api-key>`
+4. Once the Space shows **Running**, test its direct Space URL:
+   `https://<your-hf-username>-agriclaim-api.hf.space/api/assessment/health`
+5. Set Vercel's **`VITE_API_BASE_URL`** to `https://<your-hf-username>-agriclaim-api.hf.space` and redeploy Vercel.
+
+---
+
 ## 3. Frontend Deployment on Vercel
 
 1. Log in to [Vercel](https://vercel.com/) and click **Add New... -> Project**.
