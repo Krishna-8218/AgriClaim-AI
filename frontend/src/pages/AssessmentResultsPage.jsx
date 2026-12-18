@@ -303,42 +303,42 @@ export default function AssessmentResultsPage({ latestAssessment }) {
 
               {/* Three High-Level Highlights */}
               <div className="grid gap-3 sm:grid-cols-3">
-                <div className="rounded-2xl border border-[#E7E4D9] bg-[#FAF8F1] p-4">
+                <div className="min-w-0 rounded-2xl border border-[#E7E4D9] bg-[#FAF8F1] p-4">
                   <p className="text-[11px] font-semibold uppercase tracking-wider text-[#65705F]">
                     Model A · Disease &amp; Pest
                   </p>
                   <p className="mt-1.5 text-sm font-semibold text-[#344536]">
                     {modelA ? formatLabel(modelA.predicted_condition) : 'Unavailable'}
                   </p>
-                  <p className="mt-1 text-xs text-[#65705F] tabular-nums">
+                  <p className="mt-1 text-xs text-[#65705F] tabular-nums [overflow-wrap:anywhere]">
                     {confs?.disease_detection?.condition_confidence != null
                       ? `Confidence: ${(confs.disease_detection.condition_confidence * 100).toFixed(1)}%`
                       : modelStatuses.disease_detection?.error || '—'}
                   </p>
                 </div>
 
-                <div className="rounded-2xl border border-[#E7E4D9] bg-[#FAF8F1] p-4">
+                <div className="min-w-0 rounded-2xl border border-[#E7E4D9] bg-[#FAF8F1] p-4">
                   <p className="text-[11px] font-semibold uppercase tracking-wider text-[#65705F]">
                     Model B · Damage
                   </p>
                   <p className="mt-1.5 text-sm font-semibold text-[#344536]">
                     {modelB ? modelB.damage_label : 'Unavailable'}
                   </p>
-                  <p className="mt-1 text-xs text-[#65705F] tabular-nums">
+                  <p className="mt-1 text-xs text-[#65705F] tabular-nums [overflow-wrap:anywhere]">
                     {modelB
                       ? `Extent: ${modelB.estimated_extent_pct}% (${modelB.rounded_decile_extent_pct}% decile)`
                       : modelStatuses.crop_damage?.error || '—'}
                   </p>
                 </div>
 
-                <div className="rounded-2xl border border-[#E7E4D9] bg-[#FAF8F1] p-4">
+                <div className="min-w-0 rounded-2xl border border-[#E7E4D9] bg-[#FAF8F1] p-4">
                   <p className="text-[11px] font-semibold uppercase tracking-wider text-[#65705F]">
                     Model C · Condition
                   </p>
                   <p className="mt-1.5 text-sm font-semibold text-[#344536]">
                     {modelC ? `${modelC.growth_stage?.label} Stage` : 'Unavailable'}
                   </p>
-                  <p className="mt-1 text-xs text-[#65705F] tabular-nums">
+                  <p className="mt-1 text-xs text-[#65705F] tabular-nums [overflow-wrap:anywhere]">
                     {modelC?.drought?.probability != null
                       ? `Drought Prob: ${(modelC.drought.probability * 100).toFixed(1)}%`
                       : modelStatuses.crop_condition?.error || '—'}

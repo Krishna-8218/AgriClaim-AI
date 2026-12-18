@@ -2,18 +2,59 @@
 
 from __future__ import annotations
 
+import logging
 import os
+import re
 from dataclasses import dataclass, field
 from pathlib import Path
 
 from dotenv import load_dotenv
 
+logger = logging.getLogger(__name__)
 DEFAULT_AGRICLAIM_ROOT = Path(__file__).resolve().parents[3]
 _BACKEND_ENV_PATH = Path(__file__).resolve().parents[2] / ".env"
 if _BACKEND_ENV_PATH.exists():
     load_dotenv(_BACKEND_ENV_PATH, override=False)
 
 _PLACEHOLDER_PREFIXES = ("your-", "<your-")
+_WINDOWS_PATH_RE = re.compile(r"^[A-Za-z]:[\\/]")
+
+
+def _resolve_agriclaim_root() -> Path:
+    raw = os.environ.get("AGRICLAIM_ROOT", "").strip()
+    if not raw:
+        return DEFAULT_AGRICLAIM_ROOT
+    if os.name != "nt" and (_WINDOWS_PATH_RE.match(raw) or "\\" in raw):
+        logger.warning(
+            "Ignoring Windows-style AGRICLAIM_ROOT=%r on non-Windows host; using %s",
+            raw,
+            DEFAULT_AGRICLAIM_ROOT,
+        )
+        return DEFAULT_AGRICLAIM_ROOT
+    candidate = Path(raw)
+    if not (candidate / "ml").is_dir() and (DEFAULT_AGRICLAIM_ROOT / "ml").is_dir():
+        logger.warning(
+            "AGRICLAIM_ROOT=%r has no 'ml' directory; falling back to %s",
+            raw,
+            DEFAULT_AGRICLAIM_ROOT,
+        )
+        return DEFAULT_AGRICLAIM_ROOT
+    return candidate
+
+
+def _resolve_policy_docs_dir() -> Path:
+    root = _resolve_agriclaim_root()
+    raw = os.environ.get("POLICY_DOCS_DIR", "").strip()
+    if not raw:
+        return root / "policy_documents"
+    if os.name != "nt" and (_WINDOWS_PATH_RE.match(raw) or "\\" in raw):
+        logger.warning(
+            "Ignoring Windows-style POLICY_DOCS_DIR=%r on non-Windows host; using %s",
+            raw,
+            root / "policy_documents",
+        )
+        return root / "policy_documents"
+    return Path(raw)
 
 
 def _clean_secret(val: str | None) -> str:
@@ -63,9 +104,7 @@ def _env_float(name: str, default: float) -> float:
 class BackendSettings:
     """Central settings for FastAPI API validation, paths, ML device, Supabase, and Gemini RAG."""
 
-    agriclaim_root: Path = field(
-        default_factory=lambda: Path(os.environ.get("AGRICLAIM_ROOT", "").strip() or str(DEFAULT_AGRICLAIM_ROOT))
-    )
+    agriclaim_root: Path = field(default_factory=_resolve_agriclaim_root)
     device_preference: str = field(
         default_factory=lambda: os.environ.get("AGRICLAIM_DEVICE", "auto").strip().lower()
     )
@@ -107,11 +146,7 @@ class BackendSettings:
     rag_min_similarity: float = field(default_factory=lambda: _env_float("RAG_MIN_SIMILARITY", 0.45))
     rag_chunk_size: int = field(default_factory=lambda: _env_int("RAG_CHUNK_SIZE", 1000))
     rag_chunk_overlap: int = field(default_factory=lambda: _env_int("RAG_CHUNK_OVERLAP", 180))
-    policy_docs_dir: Path = field(
-        default_factory=lambda: Path(
-            os.environ.get("POLICY_DOCS_DIR", "").strip() or str(DEFAULT_AGRICLAIM_ROOT / "policy_documents")
-        )
-    )
+    policy_docs_dir: Path = field(default_factory=_resolve_policy_docs_dir)
 
     @property
     def ml_root(self) -> Path:

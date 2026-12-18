@@ -32,7 +32,7 @@ export default function WarningBanner({
           {items.length > 0 && (
             <ul className="list-disc space-y-1 pl-4 text-xs text-[#65705F] sm:text-sm">
               {items.map((msg, idx) => (
-                <li key={idx} className="leading-relaxed">
+                <li key={idx} className="leading-relaxed [overflow-wrap:anywhere]">
                   {msg}
                 </li>
               ))}
