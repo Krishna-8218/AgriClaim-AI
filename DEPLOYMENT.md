@@ -104,6 +104,25 @@ If you do not want to pay for Render Standard (`2 GB RAM`), **Hugging Face Space
 
 ---
 
+## 2C. Recommended Free Backend ($0/month, No Credit Card): Modal (`modal.com`)
+
+Hugging Face now gates Docker/Gradio Spaces behind a paid PRO plan, and Render Free (`512 MiB`) runs out of memory loading 3 PyTorch models. **Modal's Starter Plan (`$0/month`, `$30/month` recurring free credits, no credit card required)** hosts FastAPI (`@modal.asgi_app()`) with **`4 GB RAM` / `2 vCPU`** and scales to zero when idle.
+
+1. Install Modal (already installed in `.venv` or via `pip install modal`) and sign in once:
+   ```powershell
+   cd D:\main\all_projects\Resume_Project1\AgriClaim-AI
+   .\.venv\Scripts\python.exe -m modal setup
+   ```
+2. Create the Modal secret `agriclaim-secrets` containing your backend environment variables:
+   `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_STORAGE_BUCKET`, `GEMINI_API_KEY`, `GEMINI_MODEL`, `GEMINI_EMBEDDING_MODEL`, `GEMINI_EMBEDDING_DIM`, `CORS_ORIGINS`.
+3. Deploy from `AgriClaim-AI/`:
+   ```powershell
+   .\.venv\Scripts\python.exe -m modal deploy backend/modal_app.py
+   ```
+4. Modal prints your permanent HTTPS URL (e.g. `https://<username>--agriclaim-api-fastapi-app.modal.run`). Verify `<url>/api/assessment/health`, set `VITE_API_BASE_URL` in Vercel to that URL, and redeploy Vercel.
+
+---
+
 ## 3. Frontend Deployment on Vercel
 
 1. Log in to [Vercel](https://vercel.com/) and click **Add New... -> Project**.
