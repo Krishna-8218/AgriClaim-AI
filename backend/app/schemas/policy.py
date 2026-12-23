@@ -16,6 +16,9 @@ class PolicyCitation(BaseModel):
     excerpt: str
 
 
+SupportedPolicyLanguage = Literal["en", "hi", "mr", "kn"]
+
+
 class PolicyChatRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -23,6 +26,7 @@ class PolicyChatRequest(BaseModel):
     conversation_id: str | None = Field(default=None, min_length=8)
     top_k: int | None = Field(default=None, ge=1, le=20)
     document_name: str | None = Field(default=None, max_length=255)
+    language: SupportedPolicyLanguage = Field(default="en")
 
 
 class PolicyChatResponse(BaseModel):
@@ -37,6 +41,7 @@ class PolicyChatResponse(BaseModel):
     documents_indexed: int
     model_used: str
     disclaimer: str
+    language: str = "en"
     created_at: str | None = None
 
 

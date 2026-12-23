@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react'
 import { Activity, AlertCircle, CheckCircle2, RefreshCw } from 'lucide-react'
 import { fetchBackendHealth } from '../services/assessmentApi'
+import { useLanguage } from '../context/LanguageContext'
 
 export default function BackendStatusPill({ onStatusChange }) {
+  const { t } = useLanguage()
   const [state, setState] = useState({
     loading: true,
     health: null,
@@ -28,23 +30,23 @@ export default function BackendStatusPill({ onStatusChange }) {
 
   if (state.loading) {
     return (
-      <div className="inline-flex items-center gap-2 rounded-full border border-[#E7E4D9] bg-white px-3 py-1.5 text-xs font-medium text-[#65705F]">
-        <Activity className="h-3.5 w-3.5 animate-pulse text-[#87977A]" />
-        <span>Checking AI...</span>
+      <div className="inline-flex items-center gap-2 rounded-full border border-[#e5e7eb] bg-white px-3 py-1.5 text-xs font-medium text-[#556254] dark:border-[#2a332a] dark:bg-[#111311] dark:text-[#a8b5a6]">
+        <Activity className="h-3.5 w-3.5 animate-pulse text-[#2d5016] dark:text-[#86efac]" />
+        <span>{t('backendStatus.checking')}</span>
       </div>
     )
   }
 
   if (state.error || !state.health) {
     return (
-      <div className="inline-flex items-center gap-2 rounded-full border border-[#B9785E]/40 bg-white px-3 py-1.5 text-xs font-medium text-[#B9785E]">
+      <div className="inline-flex items-center gap-2 rounded-full border border-[#e5c983] bg-[#f4e4bc]/50 px-3 py-1.5 text-xs font-medium text-[#8a6d3b] dark:border-[#fde68a]/40 dark:bg-[#111311] dark:text-[#fde68a]">
         <AlertCircle className="h-3.5 w-3.5 shrink-0" />
-        <span>Backend Offline</span>
+        <span>{t('backendStatus.offline')}</span>
         <button
           type="button"
           onClick={checkHealth}
-          className="ml-0.5 inline-flex items-center rounded-full p-0.5 hover:bg-[#E9E8DC]"
-          title="Retry backend connection"
+          className="ml-0.5 inline-flex items-center rounded-full p-0.5 hover:bg-white/60"
+          title={t('backendStatus.retryTitle')}
         >
           <RefreshCw className="h-3 w-3" />
         </button>
@@ -55,26 +57,19 @@ export default function BackendStatusPill({ onStatusChange }) {
   const healthy = state.health.status === 'healthy'
   return (
     <div
-      className={`inline-flex items-center gap-2 rounded-full border bg-white px-3 py-1.5 text-xs font-medium ${
+      className={`inline-flex items-center gap-2 rounded-full border bg-white px-3 py-1.5 text-xs font-medium dark:bg-[#111311] ${
         healthy
-          ? 'border-[#A9B69A]/70 text-[#344536]'
-          : 'border-[#B9785E]/50 text-[#B9785E]'
+          ? 'border-[#2d5016]/30 text-[#2d5016] dark:border-[#86efac]/35 dark:text-[#86efac]'
+          : 'border-[#e5c983] text-[#8a6d3b] dark:text-[#fde68a]'
       }`}
     >
-      <CheckCircle2
-        className={`h-3.5 w-3.5 shrink-0 ${
-          healthy ? 'text-[#75896B]' : 'text-[#B9785E]'
-        }`}
-      />
-      <span>
-        Models {healthy ? 'Ready' : state.health.status} ·{' '}
-        <span className="uppercase">{state.health.active_device}</span>
-      </span>
+      <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
+      <span>{healthy ? t('backendStatus.ready') : state.health.status}</span>
       <button
         type="button"
         onClick={checkHealth}
-        className="ml-0.5 inline-flex items-center rounded-full p-0.5 text-[#65705F] hover:bg-[#E9E8DC]"
-        title="Refresh model health status"
+        className="ml-0.5 inline-flex items-center rounded-full p-0.5 text-[#556254] hover:bg-[#f9fafb] dark:text-[#a8b5a6]"
+        title={t('backendStatus.refreshTitle')}
       >
         <RefreshCw className="h-3 w-3" />
       </button>

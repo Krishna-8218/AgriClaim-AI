@@ -82,6 +82,61 @@ STRICT GROUNDING & SAFETY RULES:
 7. Keep tone supportive, concise, structured with short headings or bullet points, and easy for a smallholder farmer to read."""
 
 
+_LANGUAGE_LABELS = {
+    "en": "English",
+    "hi": "Hindi (Devanagari script)",
+    "mr": "Marathi (Devanagari script)",
+    "kn": "Kannada (Kannada script)",
+}
+
+_NO_DOCS_MESSAGES = {
+    "en": (
+        "No insurance policy documents have been indexed in the AgriClaim AI knowledge base yet. "
+        "I cannot answer policy coverage, documentation, claim process, or exclusion questions until real policy PDF, DOCX, or TXT files are uploaded and ingested."
+    ),
+    "hi": (
+        "AgriClaim AI ज्ञान आधार में अभी तक कोई फसल बीमा पॉलिसी दस्तावेज़ अनुक्रमित नहीं किया गया है। "
+        "जब तक वास्तविक पॉलिसी PDF, DOCX या TXT फ़ाइलें अपलोड और संसाधित नहीं की जातीं, मैं कवरेज, दस्तावेज़, दावा प्रक्रिया या अपवादों के प्रश्नों का उत्तर नहीं दे सकता।"
+    ),
+    "mr": (
+        "AgriClaim AI ज्ञान भांडारात अद्याप कोणताही पीक विमा पॉलिसी दस्तऐवज अनुक्रमित केलेला नाही. "
+        "वास्तविक पॉलिसी PDF, DOCX किंवा TXT फायली अपलोड आणि समाविष्ट केल्याशिवाय मी विमा संरक्षण, आवश्यक कागदपत्रे, दावा प्रक्रिया किंवा अपवादांविषयी उत्तर देऊ शकत नाही."
+    ),
+    "kn": (
+        "AgriClaim AI ಜ್ಞಾನ ಕೋಶದಲ್ಲಿ ಇದುವರೆಗೆ ಯಾವುದೇ ಬೆಳೆ ವಿಮಾ ಪಾಲಿಸಿ ದಾಖಲೆಗಳನ್ನು ಸೇರಿಸಲಾಗಿಲ್ಲ. "
+        "ನಿಜವಾದ ಪಾಲಿಸಿ PDF, DOCX ಅಥವಾ TXT ಫೈಲ್‌ಗಳನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಿ ಇಂಡೆಕ್ಸ್ ಮಾಡುವವರೆಗೆ ವ್ಯಾಪ್ತಿ, ದಾಖಲೆಗಳು, ಕ್ಲೈಮ್ ಪ್ರಕ್ರಿಯೆ ಅಥವಾ ವಿನಾಯಿತಿಗಳ ಬಗ್ಗೆ ನಾನು ಉತ್ತರಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ."
+    ),
+}
+
+_NO_MATCH_MESSAGES = {
+    "en": (
+        "This question cannot be established from the available insurance policy documents. "
+        "No policy sections met the relevance threshold for your query. Please rephrase your question, "
+        "specify a policy document term, or contact your insurance provider for official clarification."
+    ),
+    "hi": (
+        "उपलब्ध बीमा पॉलिसी दस्तावेज़ों से इस प्रश्न का उत्तर प्रमाणित नहीं किया जा सकता। "
+        "आपके प्रश्न के लिए किसी भी पॉलिसी अनुभाग में पर्याप्त प्रासंगिक मिलान नहीं मिला। कृपया प्रश्न को दूसरे शब्दों में पूछें "
+        "या आधिकारिक स्पष्टीकरण के लिए अपने बीमा प्रदाता से संपर्क करें।"
+    ),
+    "mr": (
+        "उपलब्ध विमा पॉलिसी दस्तऐवजांमधून या प्रश्नाचे उत्तर निश्चित करता येत नाही. "
+        "तुमच्या प्रश्नाशी संबंधित कोणताही पॉलिसी विभाग पुरेसा जुळला नाही. कृपया प्रश्न वेगळ्या शब्दांत विचारा "
+        "किंवा अधिकृत स्पष्टीकरणासाठी तुमच्या विमा प्रदात्याशी संपर्क साधा."
+    ),
+    "kn": (
+        "ಲಭ್ಯವಿರುವ ವಿಮಾ ಪಾಲಿಸಿ ದಾಖಲೆಗಳಿಂದ ಈ ಪ್ರಶ್ನೆಗೆ ಉತ್ತರವನ್ನು ದೃಢೀಕರಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ. "
+        "ನಿಮ್ಮ ಪ್ರಶ್ನೆಗೆ ಸೂಕ್ತವಾದ ಯಾವುದೇ ಪಾಲಿಸಿ ವಿಭಾಗವು ಕಂಡುಬಂದಿಲ್ಲ. ದಯವಿಟ್ಟು ಪ್ರಶ್ನೆಯನ್ನು ಬೇರೆ ರೀತಿಯಲ್ಲಿ ಕೇಳಿ "
+        "ಅಥವಾ ಅಧಿಕೃತ ಸ್ಪಷ್ಟನೆಗಾಗಿ ನಿಮ್ಮ ವಿಮಾ ಪೂರೈಕೆದಾರರನ್ನು ಸಂಪರ್ಕಿಸಿ."
+    ),
+}
+
+
+def _normalize_language(language: str | None) -> str:
+    code = (language or "en").strip().lower()
+    return code if code in _LANGUAGE_LABELS else "en"
+
+
 def _short_excerpt(text: str, max_chars: int = 260) -> str:
     compact = " ".join(text.split())
     if len(compact) <= max_chars:
@@ -192,8 +247,11 @@ class PolicyRagService:
         question: str,
         chunks: list[dict[str, Any]],
         recent_history: list[dict[str, Any]],
+        language: str = "en",
     ) -> str:
         client = self._get_genai_client()
+        lang_code = _normalize_language(language)
+        lang_label = _LANGUAGE_LABELS[lang_code]
 
         context_blocks: list[str] = []
         for idx, ch in enumerate(chunks, start=1):
@@ -222,7 +280,12 @@ class PolicyRagService:
             [
                 "\nFARMER QUESTION:",
                 question,
-                "\nRespond using clear structure: 'Policy Facts', 'Plain-Language Explanation', and (only if any part cannot be confirmed) 'Missing or Unclear Information'. Include inline citations like (document.pdf, Page X).",
+                f"\nOUTPUT LANGUAGE: {lang_label} (language code: {lang_code}).",
+                (
+                    "\nRespond using clear structure: 'Policy Facts', 'Plain-Language Explanation', and (only if any part cannot be confirmed) 'Missing or Unclear Information'. Include inline citations like (document.pdf, Page X)."
+                    if lang_code == "en"
+                    else f"\nWrite the entire response in plain, farmer-friendly {lang_label}, translating section headings naturally while strictly using ONLY facts from the retrieved excerpts above and keeping exact document filenames, numbers, and inline citations like (document.pdf, Page X) unchanged."
+                ),
             ]
         )
 
@@ -297,7 +360,9 @@ class PolicyRagService:
         conversation_id: str | None = None,
         top_k: int | None = None,
         document_name: str | None = None,
+        language: str = "en",
     ) -> dict[str, Any]:
+        lang_code = _normalize_language(language)
         clean_q = " ".join((message or "").split()).strip()
         if len(clean_q) < 2:
             raise ValueError("Please enter a policy question.")
@@ -317,17 +382,10 @@ class PolicyRagService:
         model_used = self.settings.gemini_model
 
         if docs_count == 0:
-            answer = (
-                "No insurance policy documents have been indexed in the AgriClaim AI knowledge base yet. "
-                "I cannot answer policy coverage, documentation, claim process, or exclusion questions until real policy PDF, DOCX, or TXT files are uploaded and ingested."
-            )
+            answer = _NO_DOCS_MESSAGES[lang_code]
             model_used = "grounding-guardrail"
         elif not chunks:
-            answer = (
-                "This question cannot be established from the available insurance policy documents. "
-                "No policy sections met the relevance threshold for your query. Please rephrase your question, "
-                "specify a policy document term, or contact your insurance provider for official clarification."
-            )
+            answer = _NO_MATCH_MESSAGES[lang_code]
             model_used = "grounding-guardrail"
         else:
             citations = [
@@ -345,6 +403,7 @@ class PolicyRagService:
                 question=clean_q,
                 chunks=chunks,
                 recent_history=history_before,
+                language=lang_code,
             )
             grounded = True
 
@@ -404,6 +463,7 @@ class PolicyRagService:
             "documents_indexed": docs_count,
             "model_used": model_used,
             "disclaimer": POLICY_ASSISTANT_DISCLAIMER,
+            "language": lang_code,
             "created_at": assistant_row.get("created_at"),
         }
 

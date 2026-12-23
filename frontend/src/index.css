@@ -1,38 +1,54 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
-  --font-serif: "Lora", Georgia, "Times New Roman", serif;
-  --font-sans: "DM Sans", "Inter", system-ui, -apple-system, sans-serif;
+  --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
 }
 
 @layer base {
   :root {
-    --sage-primary: #87977A;
-    --sage-secondary: #A9B69A;
-    --sage-button: #75896B;
-    --ivory-bg: #FAF8F1;
-    --card-bg: #FFFFFF;
-    --beige-soft: #E9E8DC;
-    --text-main: #344536;
-    --text-secondary: #65705F;
-    --border-warm: #E7E4D9;
-    --terracotta: #B9785E;
+    --forest-primary: #2d5016;
+    --forest-hover: #234010;
+    --soft-gold-bg: #f4e4bc;
+    --soft-gold-text: #8a6d3b;
+    --earth-brown: #8b4513;
+    --sky-blue-bg: #87ceeb;
+    --sky-blue-text: #087ec3;
+    --surface-ivory: #fafaf7;
+    --surface-section: #f9fafb;
+    --card-bg: #ffffff;
+    --border-subtle: #e5e7eb;
+    --text-main: #1f291e;
+    --text-secondary: #556254;
+  }
+
+  .dark {
+    --forest-primary: #166534;
+    --forest-hover: #14532d;
+    --surface-ivory: #111311;
+    --surface-section: #181c18;
+    --card-bg: #181c18;
+    --border-subtle: #2a332a;
+    --text-main: #eef2ec;
+    --text-secondary: #a8b5a6;
   }
 
   html {
-    font-family: "DM Sans", "Inter", system-ui, -apple-system, sans-serif;
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
     scroll-behavior: smooth;
-    color: #344536;
-    background-color: #FAF8F1;
+    color: var(--text-main);
+    background-color: var(--surface-ivory);
   }
 
   body {
-    background-color: #FAF8F1;
-    color: #344536;
+    background-color: var(--surface-ivory);
+    color: var(--text-main);
     -webkit-font-smoothing: antialiased;
   }
 
-  h1, h2, .font-heading {
-    font-family: "Lora", Georgia, serif;
+  h1, h2, h3, .font-heading {
+    font-family: "Playfair Display", Georgia, "Times New Roman", serif;
   }
 }

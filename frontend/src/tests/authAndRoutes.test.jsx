@@ -111,21 +111,21 @@ describe('Phase 4A Frontend Auth, Session Persistence & Protected Routes', () =>
     render(<App />)
 
     await waitFor(() => {
-      expect(screen.getByText(/Farmer Account Registration/i)).toBeInTheDocument()
+      expect(screen.getByText(/Create Your Farmer Account/i)).toBeInTheDocument()
     })
 
     // Switching to Officer tab removes public registration
     fireEvent.click(screen.getByRole('button', { name: /Insurance Officer/i }))
-    expect(screen.queryByRole('button', { name: /Farmer Register/i })).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /^Sign Up$/i })).not.toBeInTheDocument()
     expect(screen.getByText(/Officer accounts cannot be created via public signup/i)).toBeInTheDocument()
 
-    // Switch back to Farmer Register
-    fireEvent.click(screen.getByRole('button', { name: /Farmer/i }))
-    fireEvent.click(screen.getByRole('button', { name: /Farmer Register/i }))
+    // Switch back to Farmer Sign Up
+    fireEvent.click(screen.getByRole('button', { name: /^Farmer$/i }))
+    fireEvent.click(screen.getByRole('button', { name: /^Sign Up$/i }))
 
     fireEvent.change(screen.getByPlaceholderText(/Daniel Mwangi/i), { target: { value: 'Daniel Mwangi' } })
     fireEvent.change(screen.getByPlaceholderText(/farmer@example\.com/i), { target: { value: 'daniel@example.com' } })
-    fireEvent.change(screen.getByPlaceholderText(/Minimum 8 characters/i), { target: { value: 'onlyletters' } })
+    fireEvent.change(screen.getByPlaceholderText(/At least 8 characters/i), { target: { value: 'onlyletters' } })
     fireEvent.change(screen.getByPlaceholderText(/Re-enter password/i), { target: { value: 'onlyletters' } })
     fireEvent.click(screen.getByRole('button', { name: /Create Farmer Account/i }))
 
@@ -133,7 +133,7 @@ describe('Phase 4A Frontend Auth, Session Persistence & Protected Routes', () =>
     expect(mockSignUp).not.toHaveBeenCalled()
 
     // Valid strong password submits signup WITHOUT any role field in options.data
-    fireEvent.change(screen.getByPlaceholderText(/Minimum 8 characters/i), { target: { value: 'Farmer2026!' } })
+    fireEvent.change(screen.getByPlaceholderText(/At least 8 characters/i), { target: { value: 'Farmer2026!' } })
     fireEvent.change(screen.getByPlaceholderText(/Re-enter password/i), { target: { value: 'Farmer2026!' } })
     fireEvent.click(screen.getByRole('button', { name: /Create Farmer Account/i }))
 
@@ -171,7 +171,7 @@ describe('Phase 4A Frontend Auth, Session Persistence & Protected Routes', () =>
 
     // Log back in cleanly
     fireEvent.change(screen.getByPlaceholderText(/farmer@example\.com/i), { target: { value: 'daniel@example.com' } })
-    fireEvent.change(screen.getByPlaceholderText(/Minimum 8 characters/i), { target: { value: 'Farmer2026!' } })
+    fireEvent.change(screen.getByPlaceholderText(/At least 8 characters/i), { target: { value: 'Farmer2026!' } })
     fireEvent.click(screen.getByRole('button', { name: /Sign In as Farmer/i }))
 
     await waitFor(() => {

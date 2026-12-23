@@ -11,23 +11,40 @@ export const SUPPORTED_MIME_TYPES = [
 ]
 
 // Matches the 15 audited crops in Model A (taxonomy_registry.json)
+// Keep `value` in English when sending requests to the backend API; use `labelKey` for UI display.
 export const SUPPORTED_CROPS = [
-  { value: 'maize', label: 'Maize (Corn)' },
-  { value: 'rice', label: 'Rice (Paddy)' },
-  { value: 'tomato', label: 'Tomato' },
-  { value: 'potato', label: 'Potato' },
-  { value: 'soybean', label: 'Soybean' },
-  { value: 'bell_pepper', label: 'Bell Pepper' },
-  { value: 'apple', label: 'Apple' },
-  { value: 'blueberry', label: 'Blueberry' },
-  { value: 'cherry', label: 'Cherry' },
-  { value: 'grape', label: 'Grape' },
-  { value: 'orange', label: 'Orange' },
-  { value: 'peach', label: 'Peach' },
-  { value: 'raspberry', label: 'Raspberry' },
-  { value: 'squash', label: 'Squash' },
-  { value: 'strawberry', label: 'Strawberry' },
+  { value: 'maize', label: 'Maize (Corn)', labelKey: 'crops.maize' },
+  { value: 'rice', label: 'Rice (Paddy)', labelKey: 'crops.rice' },
+  { value: 'tomato', label: 'Tomato', labelKey: 'crops.tomato' },
+  { value: 'potato', label: 'Potato', labelKey: 'crops.potato' },
+  { value: 'soybean', label: 'Soybean', labelKey: 'crops.soybean' },
+  { value: 'bell_pepper', label: 'Bell Pepper', labelKey: 'crops.bell_pepper' },
+  { value: 'apple', label: 'Apple', labelKey: 'crops.apple' },
+  { value: 'blueberry', label: 'Blueberry', labelKey: 'crops.blueberry' },
+  { value: 'cherry', label: 'Cherry', labelKey: 'crops.cherry' },
+  { value: 'grape', label: 'Grape', labelKey: 'crops.grape' },
+  { value: 'orange', label: 'Orange', labelKey: 'crops.orange' },
+  { value: 'peach', label: 'Peach', labelKey: 'crops.peach' },
+  { value: 'raspberry', label: 'Raspberry', labelKey: 'crops.raspberry' },
+  { value: 'squash', label: 'Squash', labelKey: 'crops.squash' },
+  { value: 'strawberry', label: 'Strawberry', labelKey: 'crops.strawberry' },
 ]
+
+export function getLocalizedCropLabel(cropValue, t) {
+  if (!cropValue) return t ? t('common.unknown') : 'Unknown'
+  const normalized = String(cropValue).toLowerCase()
+  const key = `crops.${normalized}`
+  if (typeof t === 'function') {
+    const translated = t(key)
+    if (translated && translated !== key) return translated
+  }
+  const match = SUPPORTED_CROPS.find((c) => c.value === normalized)
+  if (match) return match.label
+  return String(cropValue)
+    .replaceAll('__', ' — ')
+    .replaceAll('_', ' ')
+    .replace(/\b\w/g, (m) => m.toUpperCase())
+}
 
 // Clearly labelled static demo claims shown ONLY in Farmer Dashboard (not persisted in DB)
 export const DEMO_FARMER_PROFILE = {

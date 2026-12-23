@@ -148,15 +148,15 @@ describe('Phase 4B Farmer Assessment History, Comparison, Detail & PDF', () => {
     vi.clearAllMocks()
   })
 
-  it('displays actual Supabase assessment stats and crop-wise counts on Farmer Dashboard', async () => {
+  it('displays actual saved report stats and crop-wise counts on Farmer Dashboard', async () => {
     window.history.pushState({}, '', '/dashboard')
     render(<App />)
 
     await waitFor(() => {
-      expect(screen.getByText(/Total Assessments/i)).toBeInTheDocument()
+      expect(screen.getAllByText(/Saved Reports/i).length).toBeGreaterThan(0)
       expect(screen.getByText('3')).toBeInTheDocument()
     })
-    expect(screen.getByText(/Crop-Wise Assessment Count/i)).toBeInTheDocument()
+    expect(screen.getByText(/Checks by Crop/i)).toBeInTheDocument()
     expect(screen.getAllByText('Maize').length).toBeGreaterThan(0)
     expect(screen.getAllByText('Tomato').length).toBeGreaterThan(0)
   })
@@ -166,41 +166,43 @@ describe('Phase 4B Farmer Assessment History, Comparison, Detail & PDF', () => {
     render(<App />)
 
     await waitFor(() => {
-      expect(screen.getByText(/Showing 3 of 3 assessment/i)).toBeInTheDocument()
+      expect(screen.getByText(/Showing 3 of 3 report/i)).toBeInTheDocument()
     })
 
     // Filter by crop search
-    const searchInput = screen.getByLabelText(/Search assessments by crop name/i)
+    const searchInput = screen.getByLabelText(/Search reports by crop name/i)
     fireEvent.change(searchInput, { target: { value: 'tomato' } })
-    expect(screen.getByText(/Showing 1 of 3 assessment/i)).toBeInTheDocument()
+    expect(screen.getByText(/Showing 1 of 3 report/i)).toBeInTheDocument()
 
     // Clear search and verify cross-crop comparison is rejected cleanly
     fireEvent.change(searchInput, { target: { value: '' } })
-    expect(screen.getByText(/Showing 3 of 3 assessment/i)).toBeInTheDocument()
+    expect(screen.getByText(/Showing 3 of 3 report/i)).toBeInTheDocument()
 
-    const cbTomato = screen.getByLabelText(/Select assessment cccccccc/i)
-    const cbMaize1 = screen.getByLabelText(/Select assessment aaaaaaaa/i)
-    const cbMaize2 = screen.getByLabelText(/Select assessment bbbbbbbb/i)
+    const cbTomato = screen.getByLabelText(/Select report cccccccc/i)
+    const cbMaize1 = screen.getByLabelText(/Select report aaaaaaaa/i)
+    const cbMaize2 = screen.getByLabelText(/Select report bbbbbbbb/i)
 
     fireEvent.click(cbMaize1)
     fireEvent.click(cbTomato)
-    expect(screen.getByText(/Comparison requires two assessments of the same crop/i)).toBeInTheDocument()
+    expect(screen.getByText(/Please choose two reports for the same crop/i)).toBeInTheDocument()
 
     fireEvent.click(cbMaize2)
-    expect(screen.getByText(/Same-Crop Comparison/i)).toBeInTheDocument()
-    expect(screen.getByText(/do not prove actual crop improvement or deterioration/i)).toBeInTheDocument()
+    expect(screen.getByText(/Side-by-Side Crop Comparison/i)).toBeInTheDocument()
+    expect(screen.getByText(/do not prove that your field improved or worsened/i)).toBeInTheDocument()
   })
 
-  it('loads a stored report without re-running models and triggers PDF download', async () => {
+  it('loads a stored report without re-running checks and triggers PDF download', async () => {
     window.history.pushState({}, '', '/assessment/history/aaaaaaaa-1111-4111-8111-111111111111')
     render(<App />)
 
     await waitFor(() => {
-      expect(screen.getByText(/Preliminary Crop Assessment Report/i)).toBeInTheDocument()
+      expect(screen.getByText(/Crop Condition Report/i)).toBeInTheDocument()
     })
 
     expect(mockFetchById).toHaveBeenCalledWith('aaaaaaaa-1111-4111-8111-111111111111', 'jwt-farmer-1')
-    expect(screen.getByText(/not a verified agricultural diagnosis/i)).toBeInTheDocument()
+    expect(screen.getByText(/Your Crop Summary/i)).toBeInTheDocument()
+    expect(screen.getByText(/Please consult a qualified agriculture officer for confirmation/i)).toBeInTheDocument()
+    expect(screen.queryByText(/624 ms|Check time:|Low Certainty|Helpful Notices & Warnings|Important Scope Note|Eyes on the Ground/i)).not.toBeInTheDocument()
     expect(screen.getAllByText(/Maize — Northern Leaf Blight/i).length).toBeGreaterThan(0)
 
     fireEvent.click(screen.getByRole('button', { name: /Download PDF Report/i }))

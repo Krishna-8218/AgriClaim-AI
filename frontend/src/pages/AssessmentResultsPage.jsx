@@ -5,7 +5,6 @@ import {
   ArrowLeft,
   Camera,
   CheckCircle2,
-  Clock,
   CloudRain,
   Download,
   Loader2,
@@ -13,15 +12,25 @@ import {
   ShieldAlert,
   ShieldCheck,
   Sprout,
+  Square,
+  Volume2,
 } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
+import { useLanguage } from '../context/LanguageContext'
+import { getLocalizedCropLabel } from '../constants/crops'
 import {
   downloadAssessmentPdf,
   fetchAssessmentById,
   historyRowToBundle,
 } from '../services/assessmentApi'
+import {
+  isSpeechSynthesisSupported,
+  speakText,
+  stopSpeaking,
+} from '../utils/speech'
 import DashboardLayout from '../components/DashboardLayout'
 import ConfidenceBar from '../components/ConfidenceBar'
+import CropDoctorSection from '../components/CropDoctorSection'
 import WarningBanner from '../components/WarningBanner'
 
 function formatLabel(str) {
@@ -32,27 +41,27 @@ function formatLabel(str) {
     .replace(/\b\w/g, (m) => m.toUpperCase())
 }
 
-function StatusPill({ status }) {
+function StatusPill({ status, t }) {
   if (status === 'success') {
     return (
-      <span className="inline-flex items-center gap-1 rounded-full border border-[#A9B69A] bg-[#FAF8F1] px-3 py-1 text-xs font-medium text-[#344536]">
-        <CheckCircle2 className="h-3.5 w-3.5 text-[#75896B]" />
-        Complete
+      <span className="inline-flex items-center gap-1 rounded-full border border-[#2d5016]/30 bg-[#f9fafb] px-3 py-1 text-xs font-semibold text-[#2d5016] dark:border-[#86efac]/35 dark:bg-[#111311] dark:text-[#86efac]">
+        <CheckCircle2 className="h-3.5 w-3.5" />
+        {t('common.complete')}
       </span>
     )
   }
   if (status === 'partial_success') {
     return (
-      <span className="inline-flex items-center gap-1 rounded-full border border-[#B9785E]/50 bg-[#FDF9F5] px-3 py-1 text-xs font-medium text-[#B9785E]">
+      <span className="inline-flex items-center gap-1 rounded-full border border-[#e5c983] bg-[#f4e4bc]/50 px-3 py-1 text-xs font-semibold text-[#8a6d3b] dark:border-[#fde68a]/35 dark:bg-[#111311] dark:text-[#fde68a]">
         <AlertCircle className="h-3.5 w-3.5" />
-        Partial Success
+        {t('common.partialSuccess')}
       </span>
     )
   }
   return (
-    <span className="inline-flex items-center gap-1 rounded-full border border-[#B9785E] bg-[#FDF6F3] px-3 py-1 text-xs font-medium text-[#B9785E]">
+    <span className="inline-flex items-center gap-1 rounded-full border border-[#8b4513]/45 bg-[#fdf6f3] px-3 py-1 text-xs font-semibold text-[#8b4513] dark:border-[#f87171]/40 dark:bg-[#221616] dark:text-[#fca5a5]">
       <AlertCircle className="h-3.5 w-3.5" />
-      Failed
+      {t('common.failed')}
     </span>
   )
 }
@@ -61,6 +70,7 @@ export default function AssessmentResultsPage({ latestAssessment }) {
   const { assessmentId } = useParams()
   const { state } = useLocation()
   const { session } = useAuth()
+  const { t, speechLocale } = useLanguage()
 
   const initialBundle =
     state?.result && (!assessmentId || state.result.assessment_id === assessmentId)
@@ -74,6 +84,19 @@ export default function AssessmentResultsPage({ latestAssessment }) {
   const [fetchError, setFetchError] = useState(null)
   const [pdfLoading, setPdfLoading] = useState(false)
   const [pdfError, setPdfError] = useState(null)
+  const [isSpeaking, setIsSpeaking] = useState(false)
+  const [ttsNotice, setTtsNotice] = useState(null)
+
+  const ttsSupported = isSpeechSynthesisSupported()
+
+  useEffect(() => {
+    stopSpeaking()
+    setIsSpeaking(false)
+    setTtsNotice(null)
+    return () => {
+      stopSpeaking()
+    }
+  }, [speechLocale, assessmentId])
 
   useEffect(() => {
     if (state?.result) {
@@ -99,7 +122,7 @@ export default function AssessmentResultsPage({ latestAssessment }) {
       })
       .catch((err) => {
         if (!active) return
-        setFetchError(err?.message || 'Unable to load assessment report.')
+        setFetchError(err?.message || t('results.accessErrorTitle'))
       })
       .finally(() => {
         if (active) setLoading(false)
@@ -107,17 +130,43 @@ export default function AssessmentResultsPage({ latestAssessment }) {
     return () => {
       active = false
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [assessmentId, state, latestAssessment, session?.access_token])
+
+  const getDamageDisplay = (code, fallback) => {
+    if (code) {
+      const key = `mlCodes.damage.${code}`
+      const translated = t(key)
+      if (translated !== key) return translated
+    }
+    return fallback || '—'
+  }
+
+  const getGrowthDisplay = (code, fallback) => {
+    if (code) {
+      const key = `mlCodes.growthStage.${code}`
+      const translated = t(key)
+      if (translated !== key) return translated
+    }
+    return fallback || '—'
+  }
+
+  const getSeverityTierDisplay = (tier) => {
+    if (!tier) return '—'
+    const key = `mlCodes.severityTier.${tier}`
+    const translated = t(key)
+    return translated !== key ? translated : formatLabel(tier)
+  }
 
   if (loading) {
     return (
       <DashboardLayout
-        title="Assessment Report"
-        subtitle="Loading saved predictions from Supabase..."
+        title={t('results.pageTitle')}
+        subtitle={t('results.loadingSubtitle')}
       >
-        <div className="flex items-center justify-center gap-3 rounded-2xl border border-[#E7E4D9] bg-white py-16 text-sm text-[#65705F]">
-          <Loader2 className="h-5 w-5 animate-spin text-[#75896B]" />
-          <span>Loading stored assessment report...</span>
+        <div className="flex items-center justify-center gap-3 rounded-2xl border border-[#e5e7eb] bg-white py-16 text-sm text-[#556254] dark:border-[#2a332a] dark:bg-[#181c18] dark:text-[#a8b5a6]">
+          <Loader2 className="h-5 w-5 animate-spin text-[#2d5016] dark:text-[#86efac]" />
+          <span>{t('results.loadingMsg')}</span>
         </div>
       </DashboardLayout>
     )
@@ -126,17 +175,17 @@ export default function AssessmentResultsPage({ latestAssessment }) {
   if (fetchError) {
     return (
       <DashboardLayout
-        title="Assessment Report Unavailable"
-        subtitle="Could not retrieve this stored report"
+        title={t('results.unavailableTitle')}
+        subtitle={t('results.unavailableSub')}
       >
         <div className="space-y-4">
-          <WarningBanner variant="error" title="Report Access Error" items={[fetchError]} />
+          <WarningBanner variant="error" title={t('results.accessErrorTitle')} items={[fetchError]} />
           <Link
             to="/assessment/history"
-            className="inline-flex items-center gap-2 rounded-xl border border-[#E7E4D9] bg-white px-4 py-2 text-xs font-medium text-[#344536] hover:bg-[#E9E8DC]/50"
+            className="inline-flex items-center gap-2 rounded-xl border border-[#e5e7eb] bg-white px-4 py-2 text-xs font-medium text-[#1f291e] hover:bg-[#f9fafb] dark:border-[#2a332a] dark:bg-[#181c18] dark:text-white"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
-            Back to Assessment History
+            {t('results.backToHistory')}
           </Link>
         </div>
       </DashboardLayout>
@@ -146,32 +195,32 @@ export default function AssessmentResultsPage({ latestAssessment }) {
   if (!bundle?.result) {
     return (
       <DashboardLayout
-        title="Assessment Report"
-        subtitle="Inspect AI predictions returned by Models A, B, and C"
+        title={t('results.pageTitle')}
+        subtitle={t('results.emptySubtitle')}
       >
-        <div className="rounded-2xl border border-[#E7E4D9] bg-white p-10 text-center shadow-[0_1px_3px_rgba(52,69,54,0.03)]">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#E9E8DC] text-[#75896B]">
+        <div className="rounded-2xl border border-[#e5e7eb] bg-white p-10 text-center shadow-xs dark:border-[#2a332a] dark:bg-[#181c18]">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#f4e4bc] text-[#2d5016] dark:bg-[#166534] dark:text-white">
             <Camera className="h-6 w-6" />
           </div>
-          <h2 className="font-heading mt-4 text-xl font-semibold text-[#344536]">
-            No Crop Assessment Selected
+          <h2 className="font-heading mt-4 text-xl font-bold text-[#1f291e] dark:text-white">
+            {t('results.emptyHeading')}
           </h2>
-          <p className="mx-auto mt-1.5 max-w-md text-sm text-[#65705F]">
-            Select an assessment from your history or upload a new photograph to inspect stored predictions and download a PDF report.
+          <p className="mx-auto mt-1.5 max-w-md text-sm text-[#556254] dark:text-[#a8b5a6]">
+            {t('results.emptyDesc')}
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <Link
               to="/assessment/history"
-              className="inline-flex items-center gap-2 rounded-xl border border-[#E7E4D9] bg-white px-5 py-2.5 text-sm font-medium text-[#344536] hover:bg-[#E9E8DC]/50"
+              className="inline-flex items-center gap-2 rounded-xl border border-[#e5e7eb] bg-white px-5 py-2.5 text-sm font-medium text-[#1f291e] hover:bg-[#f9fafb] dark:border-[#2a332a] dark:bg-[#111311] dark:text-white"
             >
-              View Assessment History
+              {t('results.viewHistoryBtn')}
             </Link>
             <Link
               to="/assessment/new"
-              className="inline-flex items-center gap-2 rounded-xl bg-[#75896B] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#66785D]"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#2d5016] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#234010] dark:bg-[#166534]"
             >
               <Camera className="h-4 w-4" />
-              Start New Assessment
+              {t('nav.startAssessment')}
             </Link>
           </div>
         </div>
@@ -189,13 +238,15 @@ export default function AssessmentResultsPage({ latestAssessment }) {
     damage_assessment: modelB,
     condition_assessment: modelC,
     model_confidences: confs,
-    warnings = [],
     processing_status: proc,
   } = data
 
   const reportId = assessment_id || image_id
-  const modelStatuses = proc?.models || {}
   const previewSrc = bundle.previewUrl || data.signed_image_url
+  const approxDamagePct =
+    modelB?.estimated_extent_pct != null
+      ? Math.round(Number(modelB.estimated_extent_pct))
+      : null
 
   const handleDownloadPdf = async () => {
     if (!reportId || !session?.access_token) return
@@ -204,219 +255,297 @@ export default function AssessmentResultsPage({ latestAssessment }) {
     try {
       await downloadAssessmentPdf(reportId, session.access_token)
     } catch (err) {
-      setPdfError(err?.message || 'Failed to generate PDF report.')
+      setPdfError(err?.message || t('results.pdfErrorTitle'))
     } finally {
       setPdfLoading(false)
     }
   }
 
+  const buildSummarySpeechText = () => {
+    const cropLabel = getLocalizedCropLabel(crop_name || modelA?.predicted_crop, t)
+    const parts = [`${t('results.loadedTitle')}. ${t('results.cropInfoLabel')}: ${cropLabel}.`]
+    if (modelA) {
+      const confVal = confs?.disease_detection?.condition_confidence ?? modelA.confidence
+      const confPct = confVal != null ? `${(confVal * 100).toFixed(0)}%` : ''
+      parts.push(
+        `${t('results.modelACard')}: ${formatLabel(modelA.predicted_condition)}. ${confPct}.`
+      )
+    }
+    if (modelB) {
+      const dmg = getDamageDisplay(modelB.predicted_class, modelB.damage_label)
+      parts.push(
+        `${t('results.modelBCard')}: ${dmg}. ${t('results.extentPrefix')} ${approxDamagePct ?? modelB.estimated_extent_pct}% ${t('results.damagedSuffix')}.`
+      )
+    }
+    if (modelC) {
+      const gs = getGrowthDisplay(modelC.growth_stage?.predicted_code, modelC.growth_stage?.label)
+      const dr =
+        modelC.drought?.probability != null
+          ? `${(modelC.drought.probability * 100).toFixed(0)}%`
+          : ''
+      parts.push(
+        `${t('results.modelCCard')}: ${gs}. ${t('results.droughtProbPrefix')} ${dr}.`
+      )
+    }
+    parts.push(t('results.disclaimerBody'))
+    return parts.join(' ')
+  }
+
+  const handleToggleListen = () => {
+    setTtsNotice(null)
+    if (!ttsSupported) {
+      setTtsNotice(t('common.voiceUnavailable'))
+      return
+    }
+    if (isSpeaking) {
+      stopSpeaking()
+      setIsSpeaking(false)
+      return
+    }
+
+    const res = speakText(buildSummarySpeechText(), speechLocale, {
+      onStart: () => setIsSpeaking(true),
+      onEnd: () => setIsSpeaking(false),
+      onError: (reason) => {
+        setIsSpeaking(false)
+        setTtsNotice(
+          reason === 'missing-voice'
+            ? t('common.voiceMissingPack')
+            : t('common.voiceUnavailable')
+        )
+      },
+    })
+    if (!res.started && res.reason === 'unsupported') {
+      setTtsNotice(t('common.voiceUnavailable'))
+    }
+  }
+
+  const confAVal = confs?.disease_detection?.condition_confidence ?? modelA?.confidence
+
   return (
     <DashboardLayout
-      title="Preliminary Crop Assessment Report"
-      subtitle={`Assessment ID: ${reportId}${created_at ? ` · ${new Date(created_at).toLocaleString()}` : ''}`}
+      title={t('results.loadedTitle')}
+      subtitle={`${t('results.assessmentIdPrefix')} ${reportId}${created_at ? ` · ${new Date(created_at).toLocaleString(speechLocale)}` : ''}`}
       actions={
         <div className="flex flex-wrap items-center gap-2">
           <Link
             to="/assessment/history"
-            className="inline-flex items-center gap-1.5 rounded-xl border border-[#E7E4D9] bg-white px-3.5 py-2 text-xs font-medium text-[#344536] hover:bg-[#E9E8DC]/50"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#e5e7eb] bg-white px-3.5 py-2 text-xs font-medium text-[#1f291e] hover:bg-[#f9fafb] dark:border-[#2a332a] dark:bg-[#111311] dark:text-white"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
-            History
+            {t('results.historyBtn')}
           </Link>
+          <button
+            type="button"
+            onClick={handleToggleListen}
+            disabled={!ttsSupported}
+            aria-pressed={isSpeaking}
+            title={!ttsSupported ? t('common.voiceUnavailable') : t('results.listenSummary')}
+            className={`inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-semibold transition disabled:cursor-not-allowed disabled:opacity-50 ${
+              isSpeaking
+                ? 'border-[#8b4513] bg-[#fdf6f3] text-[#8b4513] dark:border-[#fde68a] dark:bg-[#181c18] dark:text-[#fde68a]'
+                : 'border-[#e5e7eb] bg-white text-[#1f291e] hover:border-[#2d5016] dark:border-[#2a332a] dark:bg-[#111311] dark:text-white'
+            }`}
+          >
+            {isSpeaking ? (
+              <>
+                <Square className="h-3.5 w-3.5 fill-current" />
+                {t('common.stopListening')}
+              </>
+            ) : (
+              <>
+                <Volume2 className="h-3.5 w-3.5 text-[#2d5016] dark:text-[#86efac]" />
+                {t('results.listenSummary')}
+              </>
+            )}
+          </button>
           {reportId && (
             <button
               type="button"
               onClick={handleDownloadPdf}
               disabled={pdfLoading}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[#E7E4D9] bg-white px-4 py-2 text-xs font-semibold text-[#344536] transition hover:border-[#87977A] hover:bg-[#E9E8DC]/40 disabled:opacity-60"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[#2d5016] bg-white px-4 py-2 text-xs font-semibold text-[#2d5016] transition hover:bg-[#f9fafb] disabled:opacity-60 dark:border-[#86efac] dark:bg-[#111311] dark:text-[#86efac]"
             >
-              <Download className="h-3.5 w-3.5 text-[#75896B]" />
-              {pdfLoading ? 'Generating PDF...' : 'Download PDF Report'}
+              <Download className="h-3.5 w-3.5" />
+              {pdfLoading ? t('results.generatingPdf') : t('results.downloadPdf')}
             </button>
           )}
           <Link
             to="/assessment/new"
-            className="inline-flex items-center gap-1.5 rounded-xl bg-[#75896B] px-4 py-2 text-xs font-medium text-white transition hover:bg-[#66785D]"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-[#2d5016] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#234010] dark:bg-[#166534]"
           >
             <Camera className="h-3.5 w-3.5" />
-            New Assessment
+            {t('nav.newAssessment')}
           </Link>
         </div>
       }
     >
       <div className="space-y-6">
-        {/* Mandatory Disclaimer */}
-        <WarningBanner
-          variant="info"
-          title="Preliminary Crop-Condition Information — Not a Verified Diagnosis"
-          items={[
-            'This report contains preliminary AI-generated crop-condition assessments based on uploaded photographs. It is not a verified agricultural diagnosis, physical farm inspection, insurance eligibility determination, or guarantee of crop loss or compensation. Consult a qualified agricultural expert for further evaluation.',
-          ]}
-        />
+        {ttsNotice && <WarningBanner variant="warning" items={[ttsNotice]} />}
 
         {pdfError && (
-          <WarningBanner variant="error" title="PDF Export Error" items={[pdfError]} />
+          <WarningBanner variant="error" title={t('results.pdfErrorTitle')} items={[pdfError]} />
         )}
 
-        {/* Top Row: Photo Card + Crop Metadata & Overall Summary */}
-        <div className="rounded-3xl border border-[#E7E4D9] bg-white p-5 shadow-[0_2px_10px_rgba(52,69,54,0.04)] sm:p-6">
+        {/* Top Card: Photo + "Your Crop Summary" 3-Card Row */}
+        <div className="rounded-2xl border border-[#e5e7eb] bg-white p-5 shadow-xs dark:border-[#2a332a] dark:bg-[#181c18] sm:p-6">
           <div className="grid gap-6 lg:grid-cols-12">
             {/* Uploaded Photograph */}
             <div className="lg:col-span-5">
-              <div className="overflow-hidden rounded-2xl border border-[#E7E4D9] bg-[#FAF8F1]">
+              <div className="overflow-hidden rounded-2xl border border-[#e5e7eb] bg-[#f9fafb] dark:border-[#2a332a] dark:bg-[#111311]">
                 {previewSrc ? (
                   <img
                     src={previewSrc}
-                    alt={bundle.fileName || 'Assessed crop'}
+                    alt={bundle.fileName || getLocalizedCropLabel(crop_name, t)}
                     className="h-64 w-full object-cover sm:h-72"
                   />
                 ) : (
-                  <div className="flex h-64 items-center justify-center text-xs text-[#65705F] sm:h-72">
-                    Private image preview unavailable
+                  <div className="flex h-64 items-center justify-center text-xs text-[#556254] dark:text-[#a8b5a6] sm:h-72">
+                    {t('results.previewUnavailable')}
                   </div>
                 )}
               </div>
-              <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-[#65705F]">
-                <span>{bundle.fileName || 'Stored field photograph'}</span>
-                {data.image_path && <span>Stored privately via Signed URL</span>}
+              <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-[#556254] dark:text-[#a8b5a6]">
+                <span>{bundle.fileName || t('results.storedPhotoFallback')}</span>
+                {data.image_path && <span>{t('results.signedUrlNote')}</span>}
               </div>
             </div>
 
-            {/* Crop Info & Compact 3-Model Summary Strip */}
+            {/* Crop Summary Header & 3 Clean Farmer-Friendly Cards */}
             <div className="flex flex-col justify-between space-y-5 lg:col-span-7">
-              <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#E7E4D9] pb-4">
+              <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#e5e7eb] pb-4 dark:border-[#2a332a]">
                 <div>
-                  <p className="text-xs font-medium text-[#65705F]">Crop Information</p>
-                  <h2 className="font-heading mt-0.5 text-2xl font-semibold text-[#344536]">
-                    {formatLabel(crop_name || modelA?.predicted_crop)}
+                  <p className="text-xs font-semibold uppercase tracking-wide text-[#556254] dark:text-[#a8b5a6]">
+                    {t('results.summaryHeading')} · {t('results.cropInfoLabel')}
+                  </p>
+                  <h2 className="font-heading mt-0.5 text-2xl font-bold text-[#1f291e] dark:text-white">
+                    {getLocalizedCropLabel(crop_name || modelA?.predicted_crop, t)}
                   </h2>
-                  <p className="mt-1 text-xs text-[#65705F]">
-                    Assessed:{' '}
-                    {created_at ? new Date(created_at).toLocaleString() : 'Current session'}
-                    {proc?.total_latency_ms != null
-                      ? ` · Processing time: ${(proc.total_latency_ms / 1000).toFixed(2)}s (${proc.total_latency_ms.toFixed(0)} ms)`
-                      : ''}
+                  <p className="mt-1 text-xs text-[#556254] dark:text-[#a8b5a6]">
+                    {t('results.assessedLabel')}{' '}
+                    {created_at
+                      ? new Date(created_at).toLocaleString(speechLocale)
+                      : t('results.currentSession')}
                   </p>
                 </div>
-                <StatusPill status={proc?.overall_status} />
+                <StatusPill status={proc?.overall_status} t={t} />
               </div>
 
-              {/* Three High-Level Highlights */}
+              {/* Clean 3-Card "Your Crop Summary" without technical jargon or low certainty labels */}
               <div className="grid gap-3 sm:grid-cols-3">
-                <div className="min-w-0 rounded-2xl border border-[#E7E4D9] bg-[#FAF8F1] p-4">
-                  <p className="text-[11px] font-semibold uppercase tracking-wider text-[#65705F]">
-                    Model A · Disease &amp; Pest
+                <div className="min-w-0 rounded-2xl border border-[#e5e7eb] bg-[#f9fafb] p-4 dark:border-[#2a332a] dark:bg-[#111311]">
+                  <p className="text-[11px] font-semibold uppercase tracking-wider text-[#556254] dark:text-[#a8b5a6]">
+                    {t('results.modelACard')}
                   </p>
-                  <p className="mt-1.5 text-sm font-semibold text-[#344536]">
-                    {modelA ? formatLabel(modelA.predicted_condition) : 'Unavailable'}
+                  <p className="mt-1.5 text-sm font-bold text-[#1f291e] dark:text-white">
+                    {modelA ? formatLabel(modelA.predicted_condition) : t('common.unavailable')}
                   </p>
-                  <p className="mt-1 text-xs text-[#65705F] tabular-nums [overflow-wrap:anywhere]">
-                    {confs?.disease_detection?.condition_confidence != null
-                      ? `Confidence: ${(confs.disease_detection.condition_confidence * 100).toFixed(1)}%`
-                      : modelStatuses.disease_detection?.error || '—'}
+                  <p className="mt-1 text-xs text-[#556254] tabular-nums [overflow-wrap:anywhere] dark:text-[#a8b5a6]">
+                    {confAVal != null ? `${(confAVal * 100).toFixed(0)}%` : '—'}
                   </p>
                 </div>
 
-                <div className="min-w-0 rounded-2xl border border-[#E7E4D9] bg-[#FAF8F1] p-4">
-                  <p className="text-[11px] font-semibold uppercase tracking-wider text-[#65705F]">
-                    Model B · Damage
+                <div className="min-w-0 rounded-2xl border border-[#e5e7eb] bg-[#f9fafb] p-4 dark:border-[#2a332a] dark:bg-[#111311]">
+                  <p className="text-[11px] font-semibold uppercase tracking-wider text-[#556254] dark:text-[#a8b5a6]">
+                    {t('results.modelBCard')}
                   </p>
-                  <p className="mt-1.5 text-sm font-semibold text-[#344536]">
-                    {modelB ? modelB.damage_label : 'Unavailable'}
-                  </p>
-                  <p className="mt-1 text-xs text-[#65705F] tabular-nums [overflow-wrap:anywhere]">
+                  <p className="mt-1.5 text-sm font-bold text-[#1f291e] dark:text-white">
                     {modelB
-                      ? `Extent: ${modelB.estimated_extent_pct}% (${modelB.rounded_decile_extent_pct}% decile)`
-                      : modelStatuses.crop_damage?.error || '—'}
+                      ? getDamageDisplay(modelB.predicted_class, modelB.damage_label)
+                      : t('common.unavailable')}
+                  </p>
+                  <p className="mt-1 text-xs text-[#556254] tabular-nums [overflow-wrap:anywhere] dark:text-[#a8b5a6]">
+                    {modelB ? (
+                      <>
+                        {t('results.extentPrefix')}{' '}
+                        <strong className="text-[#1f291e] dark:text-white">
+                          {approxDamagePct}%
+                        </strong>{' '}
+                        {t('results.damagedSuffix')}
+                      </>
+                    ) : (
+                      t('common.unavailable')
+                    )}
                   </p>
                 </div>
 
-                <div className="min-w-0 rounded-2xl border border-[#E7E4D9] bg-[#FAF8F1] p-4">
-                  <p className="text-[11px] font-semibold uppercase tracking-wider text-[#65705F]">
-                    Model C · Condition
+                <div className="min-w-0 rounded-2xl border border-[#e5e7eb] bg-[#f9fafb] p-4 dark:border-[#2a332a] dark:bg-[#111311]">
+                  <p className="text-[11px] font-semibold uppercase tracking-wider text-[#556254] dark:text-[#a8b5a6]">
+                    {t('results.modelCCard')}
                   </p>
-                  <p className="mt-1.5 text-sm font-semibold text-[#344536]">
-                    {modelC ? `${modelC.growth_stage?.label} Stage` : 'Unavailable'}
+                  <p className="mt-1.5 text-sm font-bold text-[#1f291e] dark:text-white">
+                    {modelC
+                      ? `${getGrowthDisplay(modelC.growth_stage?.predicted_code, modelC.growth_stage?.label)} ${t('results.stageSuffix')}`
+                      : t('common.unavailable')}
                   </p>
-                  <p className="mt-1 text-xs text-[#65705F] tabular-nums [overflow-wrap:anywhere]">
-                    {modelC?.drought?.probability != null
-                      ? `Drought Prob: ${(modelC.drought.probability * 100).toFixed(1)}%`
-                      : modelStatuses.crop_condition?.error || '—'}
+                  <p className="mt-1 text-xs text-[#556254] tabular-nums [overflow-wrap:anywhere] dark:text-[#a8b5a6]">
+                    {modelC?.drought?.probability != null ? (
+                      <>
+                        {t('results.droughtProbPrefix')}{' '}
+                        <strong className="text-[#087ec3] dark:text-[#87ceeb]">
+                          {(modelC.drought.probability * 100).toFixed(0)}%
+                        </strong>
+                      </>
+                    ) : (
+                      t('common.unavailable')
+                    )}
                   </p>
                 </div>
               </div>
-
-              {warnings.length > 0 && (
-                <WarningBanner
-                  variant={proc?.overall_status === 'success' ? 'warning' : 'error'}
-                  title={`Important Warnings & Notices (${warnings.length})`}
-                  items={warnings}
-                />
-              )}
             </div>
           </div>
         </div>
 
-        {/* Distinct Model A Section */}
-        <section className="rounded-2xl border border-[#E7E4D9] bg-white p-6 shadow-[0_1px_3px_rgba(52,69,54,0.03)]">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E7E4D9] pb-4">
-            <div className="flex items-center gap-2.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#E9E8DC] text-[#75896B]">
-                <Microscope className="h-5 w-5" />
-              </div>
-              <div>
-                <h3 className="font-heading text-lg font-semibold text-[#344536]">
-                  Model A — Disease and Pest Classification
-                </h3>
-                <p className="text-xs text-[#65705F]">
-                  Leaf pathology &amp; insect-pest identification across 15 crop classes
-                </p>
-              </div>
+        {/* Leaf & Crop Health Check Detail Section */}
+        <section className="rounded-2xl border border-[#e5e7eb] bg-white p-6 shadow-xs dark:border-[#2a332a] dark:bg-[#181c18]">
+          <div className="flex flex-wrap items-center gap-2.5 border-b border-[#e5e7eb] pb-4 dark:border-[#2a332a]">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#f4e4bc] text-[#2d5016] dark:bg-[#166534]/40 dark:text-[#86efac]">
+              <Microscope className="h-5 w-5" />
             </div>
-            {modelStatuses.disease_detection?.latency_ms != null && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-[#FAF8F1] px-3 py-1 text-xs text-[#65705F] border border-[#E7E4D9]">
-                <Clock className="h-3 w-3" />
-                {modelStatuses.disease_detection.latency_ms.toFixed(0)} ms
-              </span>
-            )}
+            <div>
+              <h3 className="font-heading text-lg font-bold text-[#1f291e] dark:text-white">
+                {t('results.modelAHeading')}
+              </h3>
+              <p className="text-xs text-[#556254] dark:text-[#a8b5a6]">{t('results.modelASub')}</p>
+            </div>
           </div>
 
           {modelA ? (
             <div className="mt-5 grid gap-6 md:grid-cols-2">
               <div className="space-y-4">
-                <div className="rounded-2xl border border-[#E7E4D9] bg-[#FAF8F1] p-4">
+                <div className="rounded-2xl border border-[#e5e7eb] bg-[#f9fafb] p-4 dark:border-[#2a332a] dark:bg-[#111311]">
                   <div className="flex items-center justify-between gap-2">
                     <span
                       className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
                         modelA.category === 'healthy'
-                          ? 'bg-[#E9E8DC] text-[#344536]'
-                          : 'bg-[#FDF6F3] text-[#B9785E] border border-[#B9785E]/40'
+                          ? 'bg-[#f4e4bc]/75 text-[#2d5016] dark:bg-[#166534] dark:text-white'
+                          : 'bg-[#f4e4bc] text-[#8a6d3b] dark:bg-[#fde68a]/20 dark:text-[#fde68a]'
                       }`}
                     >
                       {formatLabel(modelA.category)}
                     </span>
-                    <span className="text-xs text-[#65705F]">
-                      Conditioning crop: {formatLabel(modelA.conditioning_crop_used)}
+                    <span className="text-xs text-[#556254] dark:text-[#a8b5a6]">
+                      {t('results.conditioningCrop')} {getLocalizedCropLabel(modelA.conditioning_crop_used, t)}
                     </span>
                   </div>
-                  <p className="font-heading mt-2.5 text-xl font-semibold text-[#344536]">
+                  <p className="font-heading mt-2.5 text-xl font-bold text-[#1f291e] dark:text-white">
                     {formatLabel(modelA.predicted_condition)}
                   </p>
                   {modelA.pathogen_or_agent && modelA.pathogen_or_agent !== 'None' && (
-                    <p className="mt-1 text-xs text-[#65705F]">
-                      Suspected agent: {modelA.pathogen_or_agent}
+                    <p className="mt-1 text-xs text-[#556254] dark:text-[#a8b5a6]">
+                      {t('results.suspectedAgent')} {modelA.pathogen_or_agent}
                     </p>
                   )}
                 </div>
 
                 <div className="space-y-3">
                   <ConfidenceBar
-                    label="Primary Condition Confidence"
+                    label={t('results.primaryCondConf')}
                     value={modelA.confidence}
-                    tone={modelA.confidence < 0.55 ? 'terracotta' : 'sage'}
+                    tone="forest"
                   />
                   <ConfidenceBar
-                    label={`Vision Crop Prediction (${formatLabel(modelA.predicted_crop)})`}
+                    label={`${t('results.visionCropPred')} (${getLocalizedCropLabel(modelA.predicted_crop, t)})`}
                     value={modelA.predicted_crop_confidence}
                     tone="secondary"
                   />
@@ -425,233 +554,198 @@ export default function AssessmentResultsPage({ latestAssessment }) {
                 {modelA.crop_disagreement && (
                   <WarningBanner
                     variant="warning"
-                    title="Crop Disagreement Detected"
+                    title={t('results.cropDisagreementTitle')}
                     items={[
-                      `Declared crop "${modelA.declared_crop}" differs from vision prediction "${modelA.predicted_crop}".`,
+                      `${getLocalizedCropLabel(modelA.declared_crop, t)} vs ${getLocalizedCropLabel(modelA.predicted_crop, t)}`,
                     ]}
                   />
                 )}
               </div>
 
               <div className="space-y-3">
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#65705F]">
-                  Top-3 Disease &amp; Pest Candidates
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#556254] dark:text-[#a8b5a6]">
+                  {t('results.top3Disease')}
                 </p>
-                <div className="space-y-3 rounded-2xl border border-[#E7E4D9] bg-[#FAF8F1] p-4">
+                <div className="space-y-3 rounded-2xl border border-[#e5e7eb] bg-[#f9fafb] p-4 dark:border-[#2a332a] dark:bg-[#111311]">
                   {(modelA.top_3_predictions || []).map((cand) => (
                     <ConfidenceBar
                       key={cand.condition}
                       label={formatLabel(cand.condition)}
                       value={cand.confidence}
                       sublabel={formatLabel(cand.category)}
-                      tone="sage"
+                      tone="forest"
                     />
                   ))}
                 </div>
-                {modelA.note && (
-                  <p className="text-xs text-[#65705F]">{modelA.note}</p>
-                )}
               </div>
             </div>
           ) : (
-            <p className="mt-4 text-sm text-[#B9785E]">
-              Model A results unavailable: {modelStatuses.disease_detection?.error || 'Not recorded'}
+            <p className="mt-4 text-sm text-[#8b4513] dark:text-[#fca5a5]">
+              {t('results.modelAUnavailable')}
             </p>
           )}
         </section>
 
-        {/* Distinct Model B Section */}
-        <section className="rounded-2xl border border-[#E7E4D9] bg-white p-6 shadow-[0_1px_3px_rgba(52,69,54,0.03)]">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E7E4D9] pb-4">
-            <div className="flex items-center gap-2.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#E9E8DC] text-[#75896B]">
-                <ShieldAlert className="h-5 w-5" />
-              </div>
-              <div>
-                <h3 className="font-heading text-lg font-semibold text-[#344536]">
-                  Model B — Damage Category and Estimated Extent
-                </h3>
-                <p className="text-xs text-[#65705F]">
-                  Physical plot damage classification &amp; ordinal severity estimation
-                </p>
-              </div>
+        {/* Crop Damage Check Detail Section */}
+        <section className="rounded-2xl border border-[#e5e7eb] bg-white p-6 shadow-xs dark:border-[#2a332a] dark:bg-[#181c18]">
+          <div className="flex flex-wrap items-center gap-2.5 border-b border-[#e5e7eb] pb-4 dark:border-[#2a332a]">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#f4e4bc] text-[#8a6d3b] dark:bg-[#fde68a]/20 dark:text-[#fde68a]">
+              <ShieldAlert className="h-5 w-5" />
             </div>
-            {modelStatuses.crop_damage?.latency_ms != null && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-[#FAF8F1] px-3 py-1 text-xs text-[#65705F] border border-[#E7E4D9]">
-                <Clock className="h-3 w-3" />
-                {modelStatuses.crop_damage.latency_ms.toFixed(0)} ms
-              </span>
-            )}
+            <div>
+              <h3 className="font-heading text-lg font-bold text-[#1f291e] dark:text-white">
+                {t('results.modelBHeading')}
+              </h3>
+              <p className="text-xs text-[#556254] dark:text-[#a8b5a6]">{t('results.modelBSub')}</p>
+            </div>
           </div>
 
           {modelB ? (
             <div className="mt-5 grid gap-6 md:grid-cols-2">
               <div className="space-y-4">
                 <div className="grid grid-cols-2 gap-3">
-                  <div className="rounded-2xl border border-[#E7E4D9] bg-[#FAF8F1] p-4">
-                    <p className="text-xs text-[#65705F]">Predicted Category</p>
-                    <p className="font-heading mt-1 text-lg font-semibold text-[#344536]">
-                      {modelB.damage_label}
+                  <div className="rounded-2xl border border-[#e5e7eb] bg-[#f9fafb] p-4 dark:border-[#2a332a] dark:bg-[#111311]">
+                    <p className="text-xs text-[#556254] dark:text-[#a8b5a6]">
+                      {t('results.predictedCategory')}
                     </p>
-                    <p className="mt-0.5 text-xs text-[#65705F]">Code: {modelB.predicted_class}</p>
+                    <p className="font-heading mt-1 text-lg font-bold text-[#1f291e] dark:text-white">
+                      {getDamageDisplay(modelB.predicted_class, modelB.damage_label)}
+                    </p>
                   </div>
-                  <div className="rounded-2xl border border-[#E7E4D9] bg-[#FAF8F1] p-4">
-                    <p className="text-xs text-[#65705F]">Estimated Extent</p>
-                    <p className="font-heading mt-1 text-2xl font-semibold text-[#344536] tabular-nums">
-                      {modelB.estimated_extent_pct}%
+                  <div className="rounded-2xl border border-[#e5e7eb] bg-[#f9fafb] p-4 dark:border-[#2a332a] dark:bg-[#111311]">
+                    <p className="text-xs text-[#556254] dark:text-[#a8b5a6]">
+                      {t('results.estimatedExtent')}
                     </p>
-                    <p className="mt-0.5 text-xs text-[#65705F]">
-                      {modelB.rounded_decile_extent_pct}% decile · {formatLabel(modelB.extent_severity_tier)}
+                    <p className="font-heading mt-1 text-2xl font-bold text-[#1f291e] tabular-nums dark:text-white">
+                      ~{approxDamagePct}%
+                    </p>
+                    <p className="mt-0.5 text-xs text-[#556254] dark:text-[#a8b5a6]">
+                      {getSeverityTierDisplay(modelB.extent_severity_tier)}
                     </p>
                   </div>
                 </div>
 
                 <ConfidenceBar
-                  label="Damage Category Confidence"
+                  label={t('results.damageConfLabel')}
                   value={modelB.confidence}
-                  tone={modelB.confidence < 0.55 ? 'terracotta' : 'sage'}
+                  tone="forest"
                 />
                 <ConfidenceBar
-                  label="Estimated Affected Area"
+                  label={t('results.affectedAreaLabel')}
                   value={(Number(modelB.estimated_extent_pct) || 0) / 100}
-                  sublabel={`${modelB.rounded_decile_extent_pct}% decile`}
+                  sublabel={getSeverityTierDisplay(modelB.extent_severity_tier)}
                   tone={modelB.estimated_extent_pct >= 50 ? 'terracotta' : 'secondary'}
                 />
               </div>
 
               <div className="space-y-3">
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#65705F]">
-                  Top-3 Damage Categories
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#556254] dark:text-[#a8b5a6]">
+                  {t('results.top3Damage')}
                 </p>
-                <div className="space-y-3 rounded-2xl border border-[#E7E4D9] bg-[#FAF8F1] p-4">
+                <div className="space-y-3 rounded-2xl border border-[#e5e7eb] bg-[#f9fafb] p-4 dark:border-[#2a332a] dark:bg-[#111311]">
                   {(modelB.top_3_predictions || []).map((cand) => (
                     <ConfidenceBar
                       key={cand.code}
-                      label={`${cand.label} (${cand.code})`}
+                      label={getDamageDisplay(cand.code, cand.label)}
                       value={cand.confidence}
                       tone="secondary"
                     />
                   ))}
                 </div>
-                {modelB.unsupported_classes_notice && (
-                  <p className="rounded-xl border border-[#B9785E]/30 bg-[#FDF9F5] p-3 text-xs leading-relaxed text-[#65705F]">
-                    <strong className="font-semibold text-[#344536]">Domain Limitation:</strong>{' '}
-                    {modelB.unsupported_classes_notice}
-                  </p>
-                )}
               </div>
             </div>
           ) : (
-            <p className="mt-4 text-sm text-[#B9785E]">
-              Model B results unavailable: {modelStatuses.crop_damage?.error || 'Not recorded'}
+            <p className="mt-4 text-sm text-[#8b4513] dark:text-[#fca5a5]">
+              {t('results.modelBUnavailable')}
             </p>
           )}
         </section>
 
-        {/* Distinct Model C Section */}
-        <section className="rounded-2xl border border-[#E7E4D9] bg-white p-6 shadow-[0_1px_3px_rgba(52,69,54,0.03)]">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E7E4D9] pb-4">
-            <div className="flex items-center gap-2.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#E9E8DC] text-[#75896B]">
-                <CloudRain className="h-5 w-5" />
-              </div>
-              <div>
-                <h3 className="font-heading text-lg font-semibold text-[#344536]">
-                  Model C — Growth Stage, Drought and Disturbance Assessment
-                </h3>
-                <p className="text-xs text-[#65705F]">
-                  Crop phenology stage, binary drought probability, and 4 field disturbance signals
-                </p>
-              </div>
+        {/* Growth Stage & Drought Check Detail Section */}
+        <section className="rounded-2xl border border-[#e5e7eb] bg-white p-6 shadow-xs dark:border-[#2a332a] dark:bg-[#181c18]">
+          <div className="flex flex-wrap items-center gap-2.5 border-b border-[#e5e7eb] pb-4 dark:border-[#2a332a]">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#87ceeb]/35 text-[#087ec3] dark:bg-[#087ec3]/25 dark:text-[#87ceeb]">
+              <CloudRain className="h-5 w-5" />
             </div>
-            {modelStatuses.crop_condition?.latency_ms != null && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-[#FAF8F1] px-3 py-1 text-xs text-[#65705F] border border-[#E7E4D9]">
-                <Clock className="h-3 w-3" />
-                {modelStatuses.crop_condition.latency_ms.toFixed(0)} ms
-              </span>
-            )}
+            <div>
+              <h3 className="font-heading text-lg font-bold text-[#1f291e] dark:text-white">
+                {t('results.modelCHeading')}
+              </h3>
+              <p className="text-xs text-[#556254] dark:text-[#a8b5a6]">{t('results.modelCSub')}</p>
+            </div>
           </div>
 
           {modelC ? (
             <div className="mt-5 grid gap-6 md:grid-cols-2">
-              <div className="space-y-4">
-                <div className="grid grid-cols-2 gap-3">
-                  <div className="rounded-2xl border border-[#E7E4D9] bg-[#FAF8F1] p-4">
-                    <p className="flex items-center gap-1 text-xs text-[#65705F]">
-                      <Sprout className="h-3.5 w-3.5 text-[#75896B]" />
-                      Growth Stage
-                    </p>
-                    <p className="font-heading mt-1 text-lg font-semibold text-[#344536]">
-                      {modelC.growth_stage?.label} ({modelC.growth_stage?.predicted_code})
-                    </p>
-                    <p className="mt-0.5 text-xs text-[#65705F] tabular-nums">
-                      Confidence:{' '}
-                      {modelC.growth_stage?.confidence != null
-                        ? `${(modelC.growth_stage.confidence * 100).toFixed(1)}%`
-                        : '—'}
-                    </p>
-                  </div>
-
-                  <div className="rounded-2xl border border-[#E7E4D9] bg-[#FAF8F1] p-4">
-                    <p className="flex items-center gap-1 text-xs text-[#65705F]">
-                      <CloudRain className="h-3.5 w-3.5 text-[#B9785E]" />
-                      Drought Signal
-                    </p>
-                    <p className="font-heading mt-1 text-lg font-semibold text-[#344536] tabular-nums">
-                      {modelC.drought?.probability != null
-                        ? `${(modelC.drought.probability * 100).toFixed(1)}%`
-                        : '—'}
-                    </p>
-                    <p className="mt-0.5 text-xs text-[#65705F]">
-                      {modelC.drought?.severity_applicable &&
-                      modelC.drought?.estimated_drought_extent_pct != null
-                        ? `Severity: ${modelC.drought.estimated_drought_extent_pct}%`
-                        : modelC.drought?.predicted_drought
-                          ? 'Drought indicated'
-                          : 'Below 50% threshold'}
-                    </p>
-                  </div>
+              <div className="grid grid-cols-2 gap-3 self-start">
+                <div className="rounded-2xl border border-[#e5e7eb] bg-[#f9fafb] p-4 dark:border-[#2a332a] dark:bg-[#111311]">
+                  <p className="flex items-center gap-1 text-xs text-[#556254] dark:text-[#a8b5a6]">
+                    <Sprout className="h-3.5 w-3.5 text-[#2d5016] dark:text-[#86efac]" />
+                    {t('results.growthStageLabel')}
+                  </p>
+                  <p className="font-heading mt-1 text-lg font-bold text-[#1f291e] dark:text-white">
+                    {getGrowthDisplay(modelC.growth_stage?.predicted_code, modelC.growth_stage?.label)}
+                  </p>
                 </div>
 
-                {modelC.unsupported_domain_notice && (
-                  <p className="rounded-xl border border-[#B9785E]/30 bg-[#FDF9F5] p-3 text-xs leading-relaxed text-[#65705F]">
-                    <strong className="font-semibold text-[#344536]">Domain Limitation:</strong>{' '}
-                    {modelC.unsupported_domain_notice}
+                <div className="rounded-2xl border border-[#e5e7eb] bg-[#f9fafb] p-4 dark:border-[#2a332a] dark:bg-[#111311]">
+                  <p className="flex items-center gap-1 text-xs text-[#556254] dark:text-[#a8b5a6]">
+                    <CloudRain className="h-3.5 w-3.5 text-[#087ec3] dark:text-[#87ceeb]" />
+                    {t('results.droughtSignalLabel')}
                   </p>
-                )}
+                  <p className="font-heading mt-1 text-lg font-bold text-[#1f291e] tabular-nums dark:text-white">
+                    {modelC.drought?.probability != null
+                      ? `${(modelC.drought.probability * 100).toFixed(0)}%`
+                      : '—'}
+                  </p>
+                  <p className="mt-0.5 text-xs text-[#556254] dark:text-[#a8b5a6]">
+                    {modelC.drought?.severity_applicable &&
+                    modelC.drought?.estimated_drought_extent_pct != null
+                      ? `${t('results.severityPrefix')} ~${Math.round(modelC.drought.estimated_drought_extent_pct)}%`
+                      : modelC.drought?.predicted_drought
+                        ? t('results.droughtIndicated')
+                        : t('results.belowThreshold')}
+                  </p>
+                </div>
               </div>
 
               <div className="space-y-3">
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#65705F]">
-                  Crop Disturbance Signals
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#556254] dark:text-[#a8b5a6]">
+                  {t('results.disturbancesTitle')}
                 </p>
-                <div className="space-y-3 rounded-2xl border border-[#E7E4D9] bg-[#FAF8F1] p-4">
+                <div className="space-y-3 rounded-2xl border border-[#e5e7eb] bg-[#f9fafb] p-4 dark:border-[#2a332a] dark:bg-[#111311]">
                   {(modelC.disturbances?.details || []).map((d) => (
                     <ConfidenceBar
                       key={d.target}
                       label={d.label}
                       value={d.confidence}
-                      sublabel={d.predicted ? 'Active' : 'Low'}
-                      tone={d.predicted && d.target !== 'is_good_condition' ? 'terracotta' : 'sage'}
+                      sublabel={d.predicted ? t('common.active') : t('common.low')}
+                      tone={d.predicted && d.target !== 'is_good_condition' ? 'terracotta' : 'forest'}
                     />
                   ))}
                 </div>
               </div>
             </div>
           ) : (
-            <p className="mt-4 text-sm text-[#B9785E]">
-              Model C results unavailable: {modelStatuses.crop_condition?.error || 'Not recorded'}
+            <p className="mt-4 text-sm text-[#8b4513] dark:text-[#fca5a5]">
+              {t('results.modelCUnavailable')}
             </p>
           )}
         </section>
 
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#E7E4D9] bg-white px-5 py-3.5 text-xs text-[#65705F]">
+        {/* AI Crop Doctor & Personalized 7-Day Action Plan */}
+        {reportId && <CropDoctorSection assessmentId={reportId} resultData={data} />}
+
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#e5e7eb] bg-white px-5 py-3.5 text-xs text-[#556254] dark:border-[#2a332a] dark:bg-[#181c18] dark:text-[#a8b5a6]">
           <div className="flex items-center gap-2">
-            <ShieldCheck className="h-4 w-4 text-[#75896B]" />
-            <span>AgriClaim AI · Stored Predictions (Models not re-run on view)</span>
+            <ShieldCheck className="h-4 w-4 shrink-0 text-[#2d5016] dark:text-[#86efac]" />
+            <span>{t('results.disclaimerBody')}</span>
           </div>
-          <Link to="/policy-assistant" className="font-semibold text-[#75896B] hover:text-[#344536]">
-            Ask Policy Assistant about next steps →
+          <Link
+            to="/policy-assistant"
+            className="font-semibold text-[#2d5016] hover:underline dark:text-[#86efac]"
+          >
+            {t('results.askPolicyNext')}
           </Link>
         </div>
       </div>

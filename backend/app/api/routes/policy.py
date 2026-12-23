@@ -37,6 +37,7 @@ async def chat_with_policy_assistant(
             conversation_id=payload.conversation_id,
             top_k=payload.top_k,
             document_name=payload.document_name,
+            language=payload.language,
         )
         return PolicyChatResponse(**result)
     except ValueError as exc:

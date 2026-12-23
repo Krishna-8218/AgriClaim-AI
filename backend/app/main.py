@@ -11,6 +11,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.api.routes.assessment import router as assessment_router
 from app.api.routes.auth import router as auth_router
 from app.api.routes.claims import router as claims_router
+from app.api.routes.crop_doctor import router as crop_doctor_router
 from app.api.routes.policy import router as policy_router
 from app.core.config import get_settings
 from app.services.crop_assessment_service import get_assessment_service
@@ -18,8 +19,7 @@ from app.services.crop_assessment_service import get_assessment_service
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    svc = get_assessment_service()
-    svc.load_models()
+    print("AgriClaim AI backend starting...")
     yield
     if torch.cuda.is_available():
         torch.cuda.empty_cache()
@@ -46,6 +46,7 @@ def create_app() -> FastAPI:
     app.include_router(assessment_router)
     app.include_router(auth_router)
     app.include_router(claims_router)
+    app.include_router(crop_doctor_router)
     app.include_router(policy_router)
 
     @app.get("/", tags=["Health"])

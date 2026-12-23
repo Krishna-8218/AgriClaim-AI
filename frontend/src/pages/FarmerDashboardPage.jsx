@@ -12,16 +12,18 @@ import {
   Upload,
 } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
+import { useLanguage } from '../context/LanguageContext'
 import DashboardLayout from '../components/DashboardLayout'
 import WarningBanner from '../components/WarningBanner'
 import wheatBannerImg from '../assets/wheat-field-banner.jpg'
+import { getLocalizedCropLabel } from '../constants/crops'
 import {
   fetchAssessmentHistory,
   historyRowToBundle,
 } from '../services/assessmentApi'
 
-function fmtLabel(val) {
-  if (!val) return 'Unknown'
+function fmtLabel(val, fallback = 'Unknown') {
+  if (!val) return fallback
   return String(val)
     .replaceAll('__', ' — ')
     .replaceAll('_', ' ')
@@ -31,10 +33,22 @@ function fmtLabel(val) {
 export default function FarmerDashboardPage({ onSelectAssessment }) {
   const navigate = useNavigate()
   const { session, profile, user } = useAuth()
+  const { t, speechLocale } = useLanguage()
 
   const [assessments, setAssessments] = useState([])
   const [loadingData, setLoadingData] = useState(true)
   const [dataError, setDataError] = useState(null)
+
+  const getDamageLabel = (modelB) => {
+    if (!modelB) return t('dashboard.assessedFallback')
+    const code = modelB.predicted_class || modelB.predicted_damage_code
+    if (code) {
+      const key = `mlCodes.damage.${code}`
+      const translated = t(key)
+      if (translated !== key) return `${translated} (${code})`
+    }
+    return modelB.damage_label || t('dashboard.assessedFallback')
+  }
 
   useEffect(() => {
     let active = true
@@ -49,7 +63,7 @@ export default function FarmerDashboardPage({ onSelectAssessment }) {
         const rows = await fetchAssessmentHistory(session.access_token)
         if (active) setAssessments(rows || [])
       } catch (err) {
-        if (active) setDataError(err?.message || 'Failed to load dashboard assessments.')
+        if (active) setDataError(err?.message || t('dashboard.loadErrorTitle'))
       } finally {
         if (active) setLoadingData(false)
       }
@@ -58,17 +72,18 @@ export default function FarmerDashboardPage({ onSelectAssessment }) {
     return () => {
       active = false
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [session?.access_token])
 
   const totalAssessments = assessments.length
   const latestAssessment = assessments[0] || null
   const mostRecentDate = latestAssessment?.created_at
-    ? new Date(latestAssessment.created_at).toLocaleDateString(undefined, {
+    ? new Date(latestAssessment.created_at).toLocaleDateString(speechLocale, {
         month: 'short',
         day: '2-digit',
         year: 'numeric',
       })
-    : 'No assessments yet'
+    : t('dashboard.noAssessmentsYet')
 
   const cropWiseCounts = useMemo(() => {
     const map = new Map()
@@ -89,15 +104,15 @@ export default function FarmerDashboardPage({ onSelectAssessment }) {
 
   return (
     <DashboardLayout
-      title={`Welcome, ${profile?.full_name || user?.email || 'Farmer'}`}
-      subtitle="Good morning! Welcome to AgriClaim AI — here is an overview of your crop assessments."
+      title={`${t('dashboard.welcomePrefix')} ${profile?.full_name || user?.email || t('nav.farmerFallback')}`}
+      subtitle={t('dashboard.subtitle')}
       actions={
         <Link
           to="/assessment/new"
-          className="inline-flex items-center gap-2 rounded-xl bg-[#75896B] px-4 py-2 text-xs font-medium text-white shadow-2xs transition hover:bg-[#66785D] sm:text-sm"
+          className="inline-flex items-center gap-2 rounded-xl bg-[#2d5016] px-4 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-[#234010] sm:text-sm dark:bg-[#166534] dark:hover:bg-[#14532d]"
         >
           <Upload className="h-3.5 w-3.5" />
-          New Assessment
+          {t('nav.newAssessment')}
         </Link>
       }
     >
@@ -105,111 +120,119 @@ export default function FarmerDashboardPage({ onSelectAssessment }) {
         {dataError && (
           <WarningBanner
             variant="warning"
-            title="Could not load Supabase assessments"
+            title={t('dashboard.loadErrorTitle')}
             items={[dataError]}
           />
         )}
 
         {/* 4 Spacious Overview Cards */}
         <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="rounded-2xl border border-[#E7E4D9] bg-white p-5 shadow-[0_1px_3px_rgba(52,69,54,0.03)]">
+          <div className="group rounded-2xl border border-[#e5e7eb] bg-white p-5 shadow-xs transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md dark:border-[#2a332a] dark:bg-[#181c18]">
             <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E9E8DC] text-[#75896B]">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#f4e4bc] text-[#2d5016] transition-transform duration-300 group-hover:scale-110 dark:bg-[#166534]/40 dark:text-[#86efac]">
                 <Sprout className="h-5 w-5" />
               </div>
               <div>
-                <p className="font-heading text-2xl font-semibold text-[#344536] tabular-nums">
+                <p className="font-heading text-2xl font-bold text-[#1f291e] tabular-nums dark:text-white">
                   {loadingData ? '—' : totalAssessments}
                 </p>
-                <p className="text-xs text-[#65705F]">Total Assessments</p>
+                <p className="text-xs text-[#556254] dark:text-[#a8b5a6]">
+                  {t('dashboard.totalAssessments')}
+                </p>
               </div>
             </div>
           </div>
 
-          <div className="rounded-2xl border border-[#E7E4D9] bg-white p-5 shadow-[0_1px_3px_rgba(52,69,54,0.03)]">
+          <div className="group rounded-2xl border border-[#e5e7eb] bg-white p-5 shadow-xs transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md dark:border-[#2a332a] dark:bg-[#181c18]">
             <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E9E8DC] text-[#75896B]">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#f4e4bc] text-[#8a6d3b] transition-transform duration-300 group-hover:scale-110 dark:bg-[#fde68a]/20 dark:text-[#fde68a]">
                 <Layers className="h-5 w-5" />
               </div>
               <div>
-                <p className="font-heading text-2xl font-semibold text-[#344536] tabular-nums">
+                <p className="font-heading text-2xl font-bold text-[#1f291e] tabular-nums dark:text-white">
                   {loadingData ? '—' : cropWiseCounts.length}
                 </p>
-                <p className="text-xs text-[#65705F]">Crops Analyzed</p>
+                <p className="text-xs text-[#556254] dark:text-[#a8b5a6]">
+                  {t('dashboard.cropsAnalyzed')}
+                </p>
               </div>
             </div>
           </div>
 
-          <div className="rounded-2xl border border-[#E7E4D9] bg-white p-5 shadow-[0_1px_3px_rgba(52,69,54,0.03)]">
+          <div className="group rounded-2xl border border-[#e5e7eb] bg-white p-5 shadow-xs transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md dark:border-[#2a332a] dark:bg-[#181c18]">
             <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E9E8DC] text-[#75896B]">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#87ceeb]/35 text-[#087ec3] transition-transform duration-300 group-hover:scale-110 dark:bg-[#087ec3]/25 dark:text-[#87ceeb]">
                 <Calendar className="h-5 w-5" />
               </div>
               <div className="min-w-0">
-                <p className="font-heading truncate text-lg font-semibold text-[#344536]">
+                <p className="font-heading truncate text-lg font-bold text-[#1f291e] dark:text-white">
                   {loadingData ? '—' : mostRecentDate}
                 </p>
-                <p className="text-xs text-[#65705F]">Last Assessment</p>
+                <p className="text-xs text-[#556254] dark:text-[#a8b5a6]">
+                  {t('dashboard.lastAssessment')}
+                </p>
               </div>
             </div>
           </div>
 
           <Link
             to="/policy-assistant"
-            className="group flex items-center justify-between rounded-2xl border border-[#E7E4D9] bg-white p-5 shadow-[0_1px_3px_rgba(52,69,54,0.03)] transition hover:border-[#A9B69A]"
+            className="group flex items-center justify-between rounded-2xl border border-[#e5e7eb] bg-white p-5 shadow-xs transition-all duration-300 hover:-translate-y-0.5 hover:border-[#2d5016] hover:shadow-md dark:border-[#2a332a] dark:bg-[#181c18] dark:hover:border-[#86efac]"
           >
             <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E9E8DC] text-[#75896B]">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#f4e4bc]/75 text-[#2d5016] transition-transform duration-300 group-hover:scale-110 dark:bg-[#166534]/40 dark:text-[#86efac]">
                 <ShieldCheck className="h-5 w-5" />
               </div>
               <div>
-                <p className="text-sm font-semibold text-[#344536]">Policy Assistant</p>
-                <p className="text-xs text-[#65705F]">Ask about insurance</p>
+                <p className="text-sm font-semibold text-[#1f291e] dark:text-white">
+                  {t('dashboard.policyAssistantCardTitle')}
+                </p>
+                <p className="text-xs text-[#556254] dark:text-[#a8b5a6]">
+                  {t('dashboard.policyAssistantCardSub')}
+                </p>
               </div>
             </div>
-            <ChevronRight className="h-4 w-4 text-[#65705F] transition group-hover:translate-x-0.5 group-hover:text-[#344536]" />
+            <ChevronRight className="h-4 w-4 text-[#556254] transition group-hover:translate-x-0.5 group-hover:text-[#2d5016] dark:text-[#a8b5a6] dark:group-hover:text-[#86efac]" />
           </Link>
         </section>
 
-        {/* Main Content Split: Recent Assessments + Photographic Start Assessment Banner */}
+        {/* Main Content Split */}
         <div className="grid gap-6 lg:grid-cols-12">
-          {/* Recent Assessments */}
           <div className="space-y-5 lg:col-span-7">
-            <section className="rounded-2xl border border-[#E7E4D9] bg-white p-5 shadow-[0_1px_3px_rgba(52,69,54,0.03)] sm:p-6">
-              <div className="mb-4 flex items-center justify-between border-b border-[#E7E4D9] pb-3">
-                <h2 className="font-heading text-lg font-semibold text-[#344536]">
-                  Recent Assessments
+            <section className="rounded-2xl border border-[#e5e7eb] bg-white p-5 shadow-xs dark:border-[#2a332a] dark:bg-[#181c18] sm:p-6">
+              <div className="mb-4 flex items-center justify-between border-b border-[#e5e7eb] pb-3 dark:border-[#2a332a]">
+                <h2 className="font-heading text-lg font-bold text-[#1f291e] dark:text-white">
+                  {t('dashboard.recentAssessments')}
                 </h2>
                 <Link
                   to="/assessment/history"
-                  className="inline-flex items-center gap-1 text-xs font-medium text-[#75896B] hover:text-[#344536]"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#2d5016] hover:underline dark:text-[#86efac]"
                 >
-                  View All <ArrowRight className="h-3.5 w-3.5" />
+                  {t('dashboard.viewAll')} <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
               </div>
 
               {loadingData ? (
-                <div className="flex items-center gap-2.5 py-10 text-xs text-[#65705F]">
-                  <Loader2 className="h-4 w-4 animate-spin text-[#75896B]" />
-                  Loading your stored assessments...
+                <div className="flex items-center gap-2.5 py-10 text-xs text-[#556254] dark:text-[#a8b5a6]">
+                  <Loader2 className="h-4 w-4 animate-spin text-[#2d5016] dark:text-[#86efac]" />
+                  {t('dashboard.loadingStored')}
                 </div>
               ) : assessments.length === 0 ? (
-                <div className="rounded-xl border border-dashed border-[#E7E4D9] bg-[#FAF8F1] px-5 py-8 text-center">
-                  <FileBarChart2 className="mx-auto h-7 w-7 text-[#87977A]" />
-                  <p className="mt-2.5 text-sm font-medium text-[#344536]">
-                    No crop assessments recorded yet
+                <div className="rounded-xl border border-dashed border-[#e5e7eb] bg-[#f9fafb] px-5 py-8 text-center dark:border-[#2a332a] dark:bg-[#111311]">
+                  <FileBarChart2 className="mx-auto h-7 w-7 text-[#2d5016] dark:text-[#86efac]" />
+                  <p className="mt-2.5 text-sm font-semibold text-[#1f291e] dark:text-white">
+                    {t('dashboard.emptyTitle')}
                   </p>
-                  <p className="mt-1 text-xs text-[#65705F]">
-                    Upload your first crop photograph to store results privately and view preliminary reports.
+                  <p className="mt-1 text-xs text-[#556254] dark:text-[#a8b5a6]">
+                    {t('dashboard.emptyDesc')}
                   </p>
                 </div>
               ) : (
-                <div className="divide-y divide-[#E7E4D9]">
+                <div className="divide-y divide-[#e5e7eb] dark:divide-[#2a332a]">
                   {assessments.slice(0, 4).map((row) => {
-                    const mainPred =
-                      row.model_a_result?.predicted_condition
-                        ? fmtLabel(row.model_a_result.predicted_condition)
-                        : row.model_b_result?.damage_label || 'Assessed'
+                    const mainPred = row.model_a_result?.predicted_condition
+                      ? fmtLabel(row.model_a_result.predicted_condition)
+                      : getDamageLabel(row.model_b_result)
                     const confPct =
                       row.model_a_result?.confidence != null
                         ? `${(row.model_a_result.confidence * 100).toFixed(1)}%`
@@ -224,19 +247,19 @@ export default function FarmerDashboardPage({ onSelectAssessment }) {
                           {row.signed_image_url ? (
                             <img
                               src={row.signed_image_url}
-                              alt={row.crop_name || 'Assessed crop'}
-                              className="h-12 w-14 shrink-0 rounded-xl border border-[#E7E4D9] object-cover"
+                              alt={getLocalizedCropLabel(row.crop_name, t)}
+                              className="h-12 w-14 shrink-0 rounded-xl border border-[#e5e7eb] object-cover dark:border-[#2a332a]"
                             />
                           ) : (
-                            <div className="flex h-12 w-14 shrink-0 items-center justify-center rounded-xl border border-[#E7E4D9] bg-[#FAF8F1] text-[10px] text-[#65705F]">
-                              No Photo
+                            <div className="flex h-12 w-14 shrink-0 items-center justify-center rounded-xl border border-[#e5e7eb] bg-[#f9fafb] text-[10px] text-[#556254] dark:border-[#2a332a] dark:bg-[#111311]">
+                              {t('dashboard.noPhoto')}
                             </div>
                           )}
                           <div className="min-w-0">
-                            <p className="truncate text-sm font-semibold text-[#344536]">
-                              {fmtLabel(row.crop_name)}
+                            <p className="truncate text-sm font-semibold text-[#1f291e] dark:text-white">
+                              {getLocalizedCropLabel(row.crop_name, t)}
                             </p>
-                            <p className="truncate text-xs text-[#65705F]">
+                            <p className="truncate text-xs text-[#556254] dark:text-[#a8b5a6]">
                               {mainPred}
                               {confPct ? ` · ${confPct}` : ''}
                             </p>
@@ -244,15 +267,15 @@ export default function FarmerDashboardPage({ onSelectAssessment }) {
                         </div>
 
                         <div className="flex items-center gap-3">
-                          <span className="text-xs text-[#65705F]">
-                            {new Date(row.created_at).toLocaleDateString()}
+                          <span className="text-xs text-[#556254] dark:text-[#a8b5a6]">
+                            {new Date(row.created_at).toLocaleDateString(speechLocale)}
                           </span>
                           <button
                             type="button"
                             onClick={() => handleInspectAssessment(row)}
-                            className="inline-flex items-center gap-1 rounded-lg border border-[#E7E4D9] bg-[#FAF8F1] px-2.5 py-1.5 text-xs font-medium text-[#344536] transition hover:border-[#87977A] hover:bg-[#E9E8DC]/60"
+                            className="inline-flex items-center gap-1 rounded-xl border border-[#e5e7eb] bg-[#f9fafb] px-3 py-1.5 text-xs font-semibold text-[#2d5016] transition hover:border-[#2d5016] hover:bg-white dark:border-[#2a332a] dark:bg-[#111311] dark:text-[#86efac]"
                           >
-                            View Report
+                            {t('dashboard.viewReport')}
                             <ChevronRight className="h-3.5 w-3.5" />
                           </button>
                         </div>
@@ -263,27 +286,31 @@ export default function FarmerDashboardPage({ onSelectAssessment }) {
               )}
             </section>
 
-            {/* Real Crop-Wise Breakdown */}
-            <section className="rounded-2xl border border-[#E7E4D9] bg-white p-5 shadow-[0_1px_3px_rgba(52,69,54,0.03)]">
+            {/* Checks by Crop */}
+            <section className="rounded-2xl border border-[#e5e7eb] bg-white p-5 shadow-xs dark:border-[#2a332a] dark:bg-[#181c18]">
               <div className="mb-3 flex items-center justify-between">
-                <h3 className="text-xs font-semibold uppercase tracking-wider text-[#65705F]">
-                  Crop-Wise Assessment Count
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-[#556254] dark:text-[#a8b5a6]">
+                  {t('dashboard.cropWiseTitle')}
                 </h3>
-                <span className="text-xs text-[#65705F]">Live Supabase records</span>
+                <span className="text-xs text-[#556254] dark:text-[#a8b5a6]">
+                  {t('dashboard.liveRecords')}
+                </span>
               </div>
               {cropWiseCounts.length === 0 ? (
-                <p className="text-xs text-[#65705F]">No crops analyzed yet.</p>
+                <p className="text-xs text-[#556254] dark:text-[#a8b5a6]">
+                  {t('dashboard.noCropsYet')}
+                </p>
               ) : (
                 <div className="flex flex-wrap gap-2">
                   {cropWiseCounts.map((item) => (
                     <div
                       key={item.crop}
-                      className="inline-flex items-center gap-2 rounded-full border border-[#E7E4D9] bg-[#FAF8F1] px-3.5 py-1.5 text-xs"
+                      className="inline-flex items-center gap-2 rounded-full border border-[#e5e7eb] bg-[#f9fafb] px-3.5 py-1.5 text-xs dark:border-[#2a332a] dark:bg-[#111311]"
                     >
-                      <span className="font-medium text-[#344536]">
-                        {fmtLabel(item.crop)}
+                      <span className="font-semibold text-[#1f291e] dark:text-white">
+                        {getLocalizedCropLabel(item.crop, t)}
                       </span>
-                      <span className="rounded-full bg-[#E9E8DC] px-2 py-0.5 font-semibold text-[#344536] tabular-nums">
+                      <span className="rounded-full bg-[#f4e4bc] px-2 py-0.5 font-bold text-[#8a6d3b] tabular-nums dark:bg-[#166534] dark:text-white">
                         {item.count}
                       </span>
                     </div>
@@ -293,49 +320,50 @@ export default function FarmerDashboardPage({ onSelectAssessment }) {
             </section>
           </div>
 
-          {/* Right: Photographic Start New Assessment Banner + Preliminary Notice */}
+          {/* Right: Photographic Start New Assessment Banner */}
           <div className="space-y-5 lg:col-span-5">
-            <div className="relative min-h-[260px] overflow-hidden rounded-2xl border border-[#E7E4D9] shadow-[0_4px_20px_rgba(52,69,54,0.07)]">
+            <div className="relative min-h-[260px] overflow-hidden rounded-2xl border border-[#e5e7eb] shadow-md dark:border-[#2a332a]">
               <img
                 src={wheatBannerImg}
-                alt="Sunlit crop field at morning light"
+                alt={t('dashboard.bannerImgAlt')}
                 className="absolute inset-0 h-full w-full object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-r from-[#344536]/90 via-[#344536]/70 to-[#344536]/25" />
+              <div
+                className="absolute inset-0"
+                style={{
+                  background:
+                    'linear-gradient(rgba(45, 80, 22, 0.58), rgba(20, 38, 12, 0.78))',
+                }}
+              />
 
               <div className="relative z-10 flex h-full min-h-[260px] flex-col justify-between p-6 text-white sm:p-7">
                 <div className="max-w-xs space-y-2.5">
-                  <span className="inline-block rounded-full bg-white/20 px-3 py-1 text-[11px] font-medium backdrop-blur-xs">
-                    Models A · B · C
+                  <span className="inline-block rounded-full bg-white/20 px-3 py-1 text-[11px] font-semibold backdrop-blur-xs">
+                    {t('dashboard.bannerBadge')}
                   </span>
-                  <h2 className="font-heading text-2xl leading-snug font-semibold text-white">
-                    Start a New Assessment
+                  <h2 className="font-heading text-2xl leading-snug font-bold text-white">
+                    {t('dashboard.bannerTitle')}
                   </h2>
                   <p className="text-xs leading-relaxed text-white/90 sm:text-sm">
-                    Upload a crop photograph to analyze disease, physical damage, growth
-                    stage, and drought condition.
+                    {t('dashboard.bannerDesc')}
                   </p>
                 </div>
 
                 <div className="pt-5">
                   <Link
                     to="/assessment/new"
-                    className="inline-flex items-center gap-2 rounded-xl bg-[#FAF8F1] px-4 py-2.5 text-xs font-semibold text-[#344536] shadow-xs transition hover:bg-white sm:text-sm"
+                    className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-xs font-semibold text-[#2d5016] shadow-xs transition hover:bg-[#fafaf7] sm:text-sm"
                   >
-                    Upload Image
-                    <ArrowRight className="h-4 w-4 text-[#75896B]" />
+                    {t('dashboard.uploadImageCta')}
+                    <ArrowRight className="h-4 w-4" />
                   </Link>
                 </div>
               </div>
             </div>
 
-            <div className="rounded-2xl border border-[#E7E4D9] bg-white p-5 text-xs leading-relaxed text-[#65705F]">
-              <p className="font-semibold text-[#344536]">Preliminary Guidance Only</p>
-              <p className="mt-1.5">
-                AgriClaim AI assessments help you spot potential crop issues and prepare
-                records for qualified agricultural advisors or insurance officers. They
-                are not verified diagnoses or claim approvals.
-              </p>
+            <div className="rounded-2xl border border-[#e5c983] bg-[#f4e4bc]/45 p-5 text-xs leading-relaxed text-[#8a6d3b] dark:border-[#fde68a]/30 dark:bg-[#181c18] dark:text-[#fde68a]">
+              <p className="font-semibold">{t('dashboard.advisoryTitle')}</p>
+              <p className="mt-1.5">{t('dashboard.advisoryDesc')}</p>
             </div>
           </div>
         </div>

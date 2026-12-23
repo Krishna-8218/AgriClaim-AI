@@ -57,6 +57,21 @@ def _resolve_policy_docs_dir() -> Path:
     return Path(raw)
 
 
+def _resolve_agri_docs_dir() -> Path:
+    root = _resolve_agriclaim_root()
+    raw = os.environ.get("AGRI_DOCS_DIR", "").strip()
+    if not raw:
+        return root / "agricultural_knowledge"
+    if os.name != "nt" and (_WINDOWS_PATH_RE.match(raw) or "\\" in raw):
+        logger.warning(
+            "Ignoring Windows-style AGRI_DOCS_DIR=%r on non-Windows host; using %s",
+            raw,
+            root / "agricultural_knowledge",
+        )
+        return root / "agricultural_knowledge"
+    return Path(raw)
+
+
 def _clean_secret(val: str | None) -> str:
     s = (val or "").strip()
     if not s or any(s.lower().startswith(p) for p in _PLACEHOLDER_PREFIXES):
@@ -147,6 +162,9 @@ class BackendSettings:
     rag_chunk_size: int = field(default_factory=lambda: _env_int("RAG_CHUNK_SIZE", 1000))
     rag_chunk_overlap: int = field(default_factory=lambda: _env_int("RAG_CHUNK_OVERLAP", 180))
     policy_docs_dir: Path = field(default_factory=_resolve_policy_docs_dir)
+    agri_docs_dir: Path = field(default_factory=_resolve_agri_docs_dir)
+    agri_rag_top_k: int = field(default_factory=lambda: _env_int("AGRI_RAG_TOP_K", 5))
+    agri_rag_min_similarity: float = field(default_factory=lambda: _env_float("AGRI_RAG_MIN_SIMILARITY", 0.45))
 
     @property
     def ml_root(self) -> Path:

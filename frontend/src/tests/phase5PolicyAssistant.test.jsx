@@ -129,17 +129,17 @@ describe('Phase 5 Policy Assistant RAG UI', () => {
     })
 
     for (const q of DEFAULT_SUGGESTED_QUESTIONS) {
-      expect(screen.getByRole('button', { name: q })).toBeInTheDocument()
+      expect(screen.getAllByRole('button', { name: q }).length).toBeGreaterThan(0)
     }
 
     fireEvent.click(
-      screen.getByRole('button', { name: 'What types of crop losses are covered?' })
+      screen.getAllByRole('button', { name: 'What crop losses are covered?' })[0]
     )
 
     await waitFor(() => {
       expect(mockSendPolicyQuestion).toHaveBeenCalledWith(
         {
-          message: 'What types of crop losses are covered?',
+          message: 'What crop losses are covered?',
           conversationId: null,
         },
         'jwt-farmer-1'
@@ -149,9 +149,10 @@ describe('Phase 5 Policy Assistant RAG UI', () => {
     expect(
       await screen.findByText(/Policy Facts: Covered causes appear in Section 2/i)
     ).toBeInTheDocument()
-    expect(screen.getByText('Page 3 · 87%')).toBeInTheDocument()
+    expect(screen.getByText(/Source: sample_policy\.pdf/i)).toBeInTheDocument()
+    expect(screen.getByText('Page 3')).toBeInTheDocument()
     expect(screen.getByText('Section 2 Coverage')).toBeInTheDocument()
-    expect(screen.getByText('Grounded in Policy Sources')).toBeInTheDocument()
+    expect(screen.getByText('Based on Policy Documents')).toBeInTheDocument()
 
     fireEvent.click(screen.getByRole('button', { name: 'Mark answer helpful' }))
 
@@ -177,16 +178,16 @@ describe('Phase 5 Policy Assistant RAG UI', () => {
     )
 
     await waitFor(() => {
-      expect(screen.getByPlaceholderText(/Ask about crop insurance coverage/i)).toBeInTheDocument()
+      expect(screen.getByPlaceholderText(/Ask about covered crop losses/i)).toBeInTheDocument()
     })
 
-    const input = screen.getByPlaceholderText(/Ask about crop insurance coverage/i)
+    const input = screen.getByPlaceholderText(/Ask about covered crop losses/i)
     fireEvent.change(input, { target: { value: 'What exclusions are mentioned in the policy?' } })
     fireEvent.click(screen.getByRole('button', { name: /Send/i }))
 
     expect(
       await screen.findByText(/Gemini answer generation failed: service unavailable/i)
     ).toBeInTheDocument()
-    expect(screen.queryByText(/Grounded in Policy Sources/i)).not.toBeInTheDocument()
+    expect(screen.queryByText(/Based on Policy Documents/i)).not.toBeInTheDocument()
   })
 })

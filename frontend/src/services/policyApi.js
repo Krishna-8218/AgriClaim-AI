@@ -56,7 +56,7 @@ export async function fetchPolicyHistory(accessToken, conversationId = null) {
 }
 
 export async function sendPolicyQuestion(
-  { message, conversationId = null, documentName = null },
+  { message, conversationId = null, documentName = null, language = 'en' },
   accessToken
 ) {
   const baseUrl = ensureApiConfigured()
@@ -69,6 +69,7 @@ export async function sendPolicyQuestion(
         message,
         conversation_id: conversationId || null,
         document_name: documentName || null,
+        language: language || 'en',
       }),
     })
   } catch {

@@ -176,24 +176,37 @@ class SupabaseService:
         model_b_result: dict[str, Any] | None,
         model_c_result: dict[str, Any] | None,
         assessment_status: str,
+        previous_assessment_id: str | None = None,
+        farmer_location: str | None = None,
+        farmer_symptoms: str | None = None,
     ) -> dict[str, Any]:
         client = self._get_client()
-        resp = (
-            client.table("assessments")
-            .insert(
-                {
-                    "id": assessment_id,
-                    "farmer_id": farmer_id,
-                    "image_path": image_path,
-                    "crop_name": crop_name,
-                    "model_a_result": model_a_result,
-                    "model_b_result": model_b_result,
-                    "model_c_result": model_c_result,
-                    "assessment_status": assessment_status,
-                }
-            )
-            .execute()
-        )
+        base_payload = {
+            "id": assessment_id,
+            "farmer_id": farmer_id,
+            "image_path": image_path,
+            "crop_name": crop_name,
+            "model_a_result": model_a_result,
+            "model_b_result": model_b_result,
+            "model_c_result": model_c_result,
+            "assessment_status": assessment_status,
+        }
+        extended_payload = dict(base_payload)
+        if previous_assessment_id:
+            extended_payload["previous_assessment_id"] = previous_assessment_id
+        if farmer_location:
+            extended_payload["farmer_location"] = farmer_location
+        if farmer_symptoms:
+            extended_payload["farmer_symptoms"] = farmer_symptoms
+
+        try:
+            resp = client.table("assessments").insert(extended_payload).execute()
+        except Exception:
+            # Backward-compatible fallback if migration 005 columns have not yet been applied
+            if extended_payload == base_payload:
+                raise
+            resp = client.table("assessments").insert(base_payload).execute()
+
         rows = getattr(resp, "data", None) or []
         return rows[0] if rows else {"id": assessment_id, "created_at": None}
 

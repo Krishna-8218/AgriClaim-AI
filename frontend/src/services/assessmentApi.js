@@ -101,12 +101,26 @@ export async function predictCropAssessment(file, cropName = null) {
   return response.json()
 }
 
-export async function submitPersistedAssessment(file, cropName, accessToken) {
+export async function submitPersistedAssessment(
+  file,
+  cropName,
+  accessToken,
+  extra = {}
+) {
   const baseUrl = ensureApiConfigured()
   const formData = new FormData()
   formData.append('file', file)
   if (cropName && cropName.trim() !== '') {
     formData.append('crop_name', cropName.trim())
+  }
+  if (extra?.farmerLocation && String(extra.farmerLocation).trim() !== '') {
+    formData.append('farmer_location', String(extra.farmerLocation).trim())
+  }
+  if (extra?.farmerSymptoms && String(extra.farmerSymptoms).trim() !== '') {
+    formData.append('farmer_symptoms', String(extra.farmerSymptoms).trim())
+  }
+  if (extra?.previousAssessmentId && String(extra.previousAssessmentId).trim() !== '') {
+    formData.append('previous_assessment_id', String(extra.previousAssessmentId).trim())
   }
 
   let response
@@ -267,6 +281,9 @@ export function historyRowToBundle(row) {
       signed_image_url: row.signed_image_url,
       created_at: row.created_at,
       crop_name: row.crop_name,
+      previous_assessment_id: row.previous_assessment_id || null,
+      farmer_location: row.farmer_location || null,
+      farmer_symptoms: row.farmer_symptoms || null,
       disease_assessment: ma,
       damage_assessment: mb,
       condition_assessment: mc,

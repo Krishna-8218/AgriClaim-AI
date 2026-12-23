@@ -477,6 +477,103 @@ def test_policy_endpoints_failures_and_farmer_isolation(tmp_path: Path):
         app.dependency_overrides.clear()
 
 
+def test_multilingual_policy_chat_languages_and_citations(tmp_path: Path):
+    txt_path = tmp_path / "neutral_multi.txt"
+    txt_path.write_text(
+        "SECTION 1 OVERVIEW\nNeutral reference item alpha appears on page one for multilingual testing.",
+        encoding="utf-8",
+    )
+
+    fake_sb = _FakePgvectorSupabaseClient()
+    fake_genai = _FakeGenAIClient()
+    settings = BackendSettings(
+        supabase_url="https://example.supabase.co",
+        supabase_service_role_key="service-role-test",
+        gemini_api_key="gemini-test-key",
+        rag_min_similarity=0.50,
+    )
+    ingestion = PolicyIngestionService(
+        settings=settings,
+        supabase_service=_FakeSupabaseServiceWrapper(fake_sb),
+        embed_fn=lambda texts, task: [fake_genai._keyword_vector(t) for t in texts],
+    )
+    ingestion.ingest_file(txt_path)
+
+    rag = PolicyRagService(
+        settings=settings,
+        supabase_service=_FakeSupabaseServiceWrapper(fake_sb),
+        genai_client=fake_genai,
+    )
+
+    farmer = AuthenticatedUser(
+        id="uid-multi", email="multi@example.com", full_name="Multi Farmer", phone=None, role="farmer"
+    )
+    app.dependency_overrides[get_current_user] = lambda: farmer
+
+    import app.api.routes.policy as policy_route
+
+    orig_getter = policy_route.get_policy_rag_service
+    policy_route.get_policy_rag_service = lambda: rag
+    try:
+        client = TestClient(app)
+
+        # Default omits language -> defaults to "en" cleanly
+        r_default = client.post("/api/policy/chat", json={"message": "Explain overview alpha"})
+        assert r_default.status_code == 200, r_default.text
+        d_default = r_default.json()
+        assert d_default["language"] == "en"
+        assert d_default["grounded"] is True
+        assert d_default["citations"][0]["document_name"] == "neutral_multi.txt"
+        assert "OUTPUT LANGUAGE: English" in (fake_genai.last_prompt or "")
+
+        # Explicit hi / mr / kn pass target language instructions while keeping citations intact
+        expected_labels = {
+            "hi": "Hindi (Devanagari script)",
+            "mr": "Marathi (Devanagari script)",
+            "kn": "Kannada (Kannada script)",
+        }
+        for lang_code, lang_label in expected_labels.items():
+            r_lang = client.post(
+                "/api/policy/chat",
+                json={"message": "Explain overview alpha", "language": lang_code},
+            )
+            assert r_lang.status_code == 200, r_lang.text
+            payload = r_lang.json()
+            assert payload["language"] == lang_code
+            assert payload["grounded"] is True
+            assert payload["citations"][0]["document_name"] == "neutral_multi.txt"
+            assert lang_label in (fake_genai.last_prompt or "")
+
+        # Invalid language code is rejected by Pydantic
+        r_bad = client.post(
+            "/api/policy/chat",
+            json={"message": "Explain overview alpha", "language": "fr"},
+        )
+        assert r_bad.status_code == 422
+
+        # Empty knowledge base returns localized guardrail notice in Hindi without calling Gemini generate
+        empty_sb = _FakePgvectorSupabaseClient()
+        empty_rag = PolicyRagService(
+            settings=settings,
+            supabase_service=_FakeSupabaseServiceWrapper(empty_sb),
+            genai_client=fake_genai,
+        )
+        policy_route.get_policy_rag_service = lambda: empty_rag
+        calls_before = fake_genai.generate_calls
+        r_empty_hi = client.post(
+            "/api/policy/chat",
+            json={"message": "Explain overview alpha", "language": "hi"},
+        )
+        assert r_empty_hi.status_code == 200
+        assert r_empty_hi.json()["grounded"] is False
+        assert r_empty_hi.json()["language"] == "hi"
+        assert "AgriClaim AI ज्ञान आधार" in r_empty_hi.json()["answer"]
+        assert fake_genai.generate_calls == calls_before
+    finally:
+        policy_route.get_policy_rag_service = orig_getter
+        app.dependency_overrides.clear()
+
+
 def test_pgvector_migration_and_rls_present():
     mig_path = (
         Path(__file__).resolve().parents[2]

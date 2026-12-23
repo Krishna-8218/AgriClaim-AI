@@ -112,6 +112,9 @@ async def predict_assessment(
 async def submit_and_persist_assessment(
     file: UploadFile = File(..., description="Crop/leaf photograph (JPEG, PNG, WEBP, BMP)"),
     crop_name: str | None = Form(default=None, description="Optional farmer-declared crop name passed to Model A"),
+    farmer_location: str | None = Form(default=None, description="Optional farmer village/district"),
+    farmer_symptoms: str | None = Form(default=None, description="Optional farmer-observed symptoms"),
+    previous_assessment_id: str | None = Form(default=None, description="Optional earlier assessment ID for follow-up tracking"),
     current_user: AuthenticatedUser = Depends(get_current_user),
 ) -> PersistedAssessmentResponse:
     """Authenticated crop assessment: validates image, uploads privately to crop-evidence, runs Models A/B/C, and persists to Supabase."""
@@ -153,6 +156,15 @@ async def submit_and_persist_assessment(
             ) from exc
 
         supa = get_supabase_service()
+        clean_prev_id = (previous_assessment_id or "").strip() or None
+        if clean_prev_id:
+            try:
+                supa.get_assessment_for_owner(clean_prev_id, current_user.id)
+            except LookupError as exc:
+                raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(exc)) from exc
+            except PermissionError as exc:
+                raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail=str(exc)) from exc
+
         mime_type = ctype if ctype and ctype != "application/octet-stream" else f"image/{ext.lstrip('.').replace('jpg', 'jpeg')}"
         storage_info = supa.upload_private_image(
             farmer_id=current_user.id,
@@ -177,6 +189,9 @@ async def submit_and_persist_assessment(
             copied["image_path"] = storage_info["image_path"]
             return copied
 
+        clean_loc = (farmer_location or "").strip() or None
+        clean_sym = (farmer_symptoms or "").strip() or None
+
         saved = supa.save_assessment(
             assessment_id=assessment_id,
             farmer_id=current_user.id,
@@ -186,6 +201,9 @@ async def submit_and_persist_assessment(
             model_b_result=_clean_json(result.get("damage_assessment")),
             model_c_result=_clean_json(result.get("condition_assessment")),
             assessment_status=result["processing_status"]["overall_status"],
+            previous_assessment_id=clean_prev_id,
+            farmer_location=clean_loc,
+            farmer_symptoms=clean_sym,
         )
 
         return PersistedAssessmentResponse(
@@ -194,6 +212,9 @@ async def submit_and_persist_assessment(
             farmer_id=current_user.id,
             image_path=str(storage_info["image_path"]),
             signed_image_url=storage_info.get("signed_image_url"),
+            previous_assessment_id=clean_prev_id,
+            farmer_location=clean_loc,
+            farmer_symptoms=clean_sym,
             created_at=saved.get("created_at"),
         )
     finally:

@@ -33,6 +33,9 @@ class PersistedAssessmentResponse(CropAssessmentResponse):
     farmer_id: str
     image_path: str
     signed_image_url: str | None = None
+    previous_assessment_id: str | None = None
+    farmer_location: str | None = None
+    farmer_symptoms: str | None = None
     created_at: str | None = None
 
 
@@ -42,6 +45,9 @@ class AssessmentHistoryItem(BaseModel):
     image_path: str
     signed_image_url: str | None = None
     crop_name: str | None = None
+    previous_assessment_id: str | None = None
+    farmer_location: str | None = None
+    farmer_symptoms: str | None = None
     model_a_result: dict[str, Any] | None = None
     model_b_result: dict[str, Any] | None = None
     model_c_result: dict[str, Any] | None = None

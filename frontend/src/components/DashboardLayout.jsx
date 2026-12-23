@@ -4,49 +4,29 @@ import {
   Camera,
   FileBarChart2,
   Home,
+  Leaf,
   LogOut,
   Menu,
+  Moon,
   ShieldCheck,
-  Sprout,
+  Sun,
   User,
   X,
 } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
+import { useLanguage } from '../context/LanguageContext'
+import { useTheme } from '../context/ThemeContext'
 import BackendStatusPill from './BackendStatusPill'
-
-function SidebarHillsIllustration() {
-  return (
-    <svg
-      viewBox="0 0 260 110"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className="pointer-events-none w-full select-none opacity-25"
-      aria-hidden="true"
-    >
-      <path
-        d="M0 78C38 56 84 52 130 68C176 84 218 78 260 58V110H0V78Z"
-        fill="#FFFFFF"
-        fillOpacity="0.35"
-      />
-      <path
-        d="M0 90C52 68 112 72 162 88C202 100 232 95 260 82V110H0V90Z"
-        fill="#FFFFFF"
-        fillOpacity="0.55"
-      />
-      <path
-        d="M16 96C62 84 114 86 168 99C204 108 236 104 260 95V110H0V100C5 98 10 97 16 96Z"
-        fill="#FAF8F1"
-        fillOpacity="0.35"
-      />
-    </svg>
-  )
-}
+import LanguageSwitcher from './LanguageSwitcher'
+import VoiceControl from './VoiceControl'
 
 export default function DashboardLayout({ title, subtitle, actions, children }) {
   const [mobileOpen, setMobileOpen] = useState(false)
   const { pathname } = useLocation()
   const navigate = useNavigate()
   const { profile, user, signOut } = useAuth()
+  const { t } = useLanguage()
+  const { isDark, toggleTheme } = useTheme()
 
   const handleSignOut = async () => {
     await signOut()
@@ -56,31 +36,36 @@ export default function DashboardLayout({ title, subtitle, actions, children }) 
 
   const navLinks = [
     {
-      label: 'Dashboard',
+      key: 'dashboard',
+      label: t('nav.dashboard'),
       to: '/dashboard',
       icon: Home,
       active: pathname === '/dashboard',
     },
     {
-      label: 'New Assessment',
+      key: 'newAssessment',
+      label: t('nav.newAssessment'),
       to: '/assessment/new',
       icon: Camera,
       active: pathname === '/assessment/new',
     },
     {
-      label: 'Assessment History',
+      key: 'assessmentHistory',
+      label: t('nav.assessmentHistory'),
       to: '/assessment/history',
       icon: FileBarChart2,
       active: pathname.startsWith('/assessment/history') || pathname === '/results',
     },
     {
-      label: 'Policy Assistant',
+      key: 'policyAssistant',
+      label: t('nav.policyAssistant'),
       to: '/policy-assistant',
       icon: ShieldCheck,
       active: pathname === '/policy-assistant',
     },
     {
-      label: 'Profile',
+      key: 'profile',
+      label: t('nav.profile'),
       to: '/profile',
       icon: User,
       active: pathname === '/profile',
@@ -100,18 +85,18 @@ export default function DashboardLayout({ title, subtitle, actions, children }) 
         const Icon = item.icon
         return (
           <Link
-            key={item.label}
+            key={item.key}
             to={item.to}
             onClick={onItemClick || undefined}
             className={`flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm transition ${
               item.active
-                ? 'bg-[#FAF8F1] font-semibold text-[#344536] shadow-[0_1px_3px_rgba(52,69,54,0.08)]'
-                : 'font-medium text-white/95 hover:bg-white/15 hover:text-white'
+                ? 'bg-white font-semibold text-[#2d5016] shadow-xs dark:bg-[#166534] dark:text-white'
+                : 'font-medium text-white/90 hover:bg-white/15 hover:text-white'
             }`}
           >
             <Icon
               className={`h-4 w-4 shrink-0 ${
-                item.active ? 'text-[#344536]' : 'text-white'
+                item.active ? 'text-[#2d5016] dark:text-white' : 'text-white'
               }`}
             />
             <span className="truncate">{item.label}</span>
@@ -122,18 +107,18 @@ export default function DashboardLayout({ title, subtitle, actions, children }) 
   )
 
   return (
-    <div className="min-h-screen bg-[#FAF8F1] text-[#344536]">
+    <div className="min-h-screen bg-[#fafaf7] text-[#1f291e] dark:bg-[#111311] dark:text-[#eef2ec]">
       <div className="flex min-h-screen">
-        {/* Desktop Muted Sage Sidebar */}
-        <aside className="relative hidden w-64 shrink-0 flex-col justify-between overflow-hidden bg-[#87977A] text-white lg:flex">
+        {/* Desktop Forest Green Sidebar */}
+        <aside className="relative hidden w-64 shrink-0 flex-col justify-between bg-[#2d5016] text-white dark:border-r dark:border-[#2a332a] dark:bg-[#181c18] lg:flex">
           <div>
             <div className="px-5 pt-6 pb-7">
               <Link to="/" className="flex items-center gap-2.5">
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/20 text-white">
-                  <Sprout className="h-5 w-5" />
+                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/15 text-white">
+                  <Leaf className="h-5 w-5" />
                 </div>
-                <span className="font-heading text-xl font-semibold tracking-tight text-white">
-                  AgriClaim AI
+                <span className="font-heading text-xl font-bold tracking-tight text-white dark:text-[#86efac]">
+                  {t('common.brand')}
                 </span>
               </Link>
             </div>
@@ -141,19 +126,17 @@ export default function DashboardLayout({ title, subtitle, actions, children }) 
             {renderSidebarLinks()}
           </div>
 
-          <div className="relative z-10 flex flex-col">
-            <div className="px-3 pb-3">
-              <button
-                type="button"
-                onClick={handleSignOut}
-                aria-label="Sign Out"
-                className="flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-white/90 transition hover:bg-white/15 hover:text-white"
-              >
-                <LogOut className="h-4 w-4 shrink-0 text-white" />
-                <span>Sign Out</span>
-              </button>
-            </div>
-            <SidebarHillsIllustration />
+          <div className="space-y-2 border-t border-white/15 p-3">
+            <VoiceControl variant="sidebar" />
+            <button
+              type="button"
+              onClick={handleSignOut}
+              aria-label={t('common.signOut')}
+              className="flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-white/90 transition hover:bg-white/15 hover:text-white"
+            >
+              <LogOut className="h-4 w-4 shrink-0 text-white" />
+              <span>{t('common.signOut')}</span>
+            </button>
           </div>
         </aside>
 
@@ -161,10 +144,10 @@ export default function DashboardLayout({ title, subtitle, actions, children }) 
         {mobileOpen && (
           <div className="fixed inset-0 z-50 flex lg:hidden">
             <div
-              className="fixed inset-0 bg-[#344536]/35 backdrop-blur-[1px]"
+              className="fixed inset-0 bg-black/40 backdrop-blur-[1px]"
               onClick={() => setMobileOpen(false)}
             />
-            <div className="relative z-10 flex w-68 max-w-[82vw] flex-col justify-between overflow-hidden bg-[#87977A] text-white shadow-xl">
+            <div className="relative z-10 flex w-68 max-w-[82vw] flex-col justify-between bg-[#2d5016] text-white shadow-xl dark:bg-[#181c18]">
               <div>
                 <div className="flex items-center justify-between px-5 pt-5 pb-6">
                   <Link
@@ -172,17 +155,17 @@ export default function DashboardLayout({ title, subtitle, actions, children }) 
                     onClick={() => setMobileOpen(false)}
                     className="flex items-center gap-2.5"
                   >
-                    <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-white/20 text-white">
-                      <Sprout className="h-4 w-4" />
+                    <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-white/15 text-white">
+                      <Leaf className="h-4 w-4" />
                     </div>
-                    <span className="font-heading text-lg font-semibold text-white">
-                      AgriClaim AI
+                    <span className="font-heading text-lg font-bold text-white dark:text-[#86efac]">
+                      {t('common.brand')}
                     </span>
                   </Link>
                   <button
                     type="button"
                     onClick={() => setMobileOpen(false)}
-                    aria-label="Close navigation menu"
+                    aria-label={t('nav.closeMenu')}
                     className="rounded-lg p-1.5 text-white/90 hover:bg-white/15"
                   >
                     <X className="h-5 w-5" />
@@ -192,42 +175,41 @@ export default function DashboardLayout({ title, subtitle, actions, children }) 
                 {renderSidebarLinks(() => setMobileOpen(false))}
               </div>
 
-              <div className="flex flex-col">
-                <div className="px-3 pb-3">
-                  <button
-                    type="button"
-                    onClick={handleSignOut}
-                    className="flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-white/95 transition hover:bg-white/15"
-                  >
-                    <LogOut className="h-4 w-4 shrink-0" />
-                    <span>Sign Out</span>
-                  </button>
-                </div>
-                <SidebarHillsIllustration />
+              <div className="space-y-2.5 border-t border-white/15 p-3">
+                <LanguageSwitcher variant="sidebar" />
+                <VoiceControl variant="sidebar" />
+                <button
+                  type="button"
+                  onClick={handleSignOut}
+                  className="flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-white/95 transition hover:bg-white/15"
+                >
+                  <LogOut className="h-4 w-4 shrink-0" />
+                  <span>{t('common.signOut')}</span>
+                </button>
               </div>
             </div>
           </div>
         )}
 
-        {/* Right Warm Ivory Content Area */}
-        <div className="flex min-w-0 flex-1 flex-col bg-[#FAF8F1]">
-          <header className="border-b border-[#E7E4D9] bg-[#FAF8F1]/95 px-4 py-4 backdrop-blur sm:px-8">
+        {/* Right Clean Content Area */}
+        <div className="flex min-w-0 flex-1 flex-col bg-[#fafaf7] dark:bg-[#111311]">
+          <header className="border-b border-[#e5e7eb] bg-white/95 px-4 py-4 backdrop-blur dark:border-[#2a332a] dark:bg-[#181c18]/95 sm:px-8">
             <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4">
               <div className="flex min-w-0 items-center gap-3">
                 <button
                   type="button"
                   onClick={() => setMobileOpen(true)}
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#E7E4D9] bg-white text-[#344536] hover:bg-[#E9E8DC]/50 lg:hidden"
-                  aria-label="Open navigation menu"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#e5e7eb] bg-white text-[#1f291e] hover:bg-[#f9fafb] dark:border-[#2a332a] dark:bg-[#111311] dark:text-white lg:hidden"
+                  aria-label={t('nav.openMenu')}
                 >
                   <Menu className="h-5 w-5" />
                 </button>
                 <div className="min-w-0">
-                  <h1 className="font-heading truncate text-xl font-semibold tracking-tight text-[#344536] sm:text-2xl">
+                  <h1 className="font-heading truncate text-xl font-bold tracking-tight text-[#1f291e] dark:text-white sm:text-2xl">
                     {title}
                   </h1>
                   {subtitle && (
-                    <p className="mt-0.5 truncate text-xs text-[#65705F] sm:text-sm">
+                    <p className="mt-0.5 truncate text-xs text-[#556254] dark:text-[#a8b5a6] sm:text-sm">
                       {subtitle}
                     </p>
                   )}
@@ -236,13 +218,22 @@ export default function DashboardLayout({ title, subtitle, actions, children }) 
 
               <div className="flex flex-wrap items-center gap-2.5">
                 {actions}
+                <LanguageSwitcher variant="light" />
+                <button
+                  type="button"
+                  onClick={toggleTheme}
+                  aria-label={isDark ? t('common.toggleThemeLight') : t('common.toggleThemeDark')}
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#e5e7eb] bg-[#f9fafb] text-[#556254] transition hover:border-[#2d5016] hover:text-[#2d5016] dark:border-[#2a332a] dark:bg-[#111311] dark:text-[#fde68a]"
+                >
+                  {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+                </button>
                 <div className="hidden sm:block">
                   <BackendStatusPill />
                 </div>
                 <Link
                   to="/profile"
-                  title={`${profile?.full_name || user?.email || 'Farmer'} (${profile?.role || 'farmer'})`}
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-[#E7E4D9] bg-[#E9E8DC] text-xs font-semibold text-[#344536] transition hover:border-[#87977A] hover:bg-white"
+                  title={`${profile?.full_name || user?.email || t('nav.farmerFallback')} (${profile?.role || 'farmer'})`}
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-[#e5e7eb] bg-[#f4e4bc] text-xs font-bold text-[#2d5016] transition hover:border-[#2d5016] dark:border-[#2a332a] dark:bg-[#166534] dark:text-white"
                 >
                   {initials}
                 </Link>
